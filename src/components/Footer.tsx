@@ -33,7 +33,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
 
             <div className="flex items-center gap-2 text-xs text-slate-400 pt-1">
               <MapPin className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-              <span>Town Campus, Faculty of Law, University of Uyo, Akwa Ibom State, Nigeria</span>
+              <span>Main Campus, Faculty of Law, University of Uyo, Akwa Ibom State, Nigeria</span>
             </div>
           </div>
 
@@ -96,7 +96,12 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               Excellence in Advocacy
             </span>
             <span>•</span>
-            <span className="text-slate-400">Unity, Faith, Peace and Progress</span>
+            <button
+              onClick={() => onNavigate('admin-login')}
+              className="hover:text-amber-300 transition-colors text-slate-400 hover:underline cursor-pointer"
+            >
+              Board Administration
+            </button>
           </div>
         </div>
       </div>

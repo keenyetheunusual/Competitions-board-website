@@ -1,7 +1,13 @@
 import React, { useState } from 'react';
-import { Competition, ViewMode } from '../types/competition';
+import {
+  Competition,
+  CompetitionDocument,
+  PublicInterestSettings,
+  ViewMode,
+} from '../types/competition';
 import { StatusBadge } from '../components/StatusBadge';
 import { DocumentCard } from '../components/DocumentCard';
+import { ExpressionOfInterestSection } from '../components/ExpressionOfInterestSection';
 import {
   ArrowLeft,
   Calendar,
@@ -12,32 +18,83 @@ import {
   Users,
   ExternalLink,
   CheckCircle2,
-  AlertCircle,
   FileCheck,
   Building,
   Scale,
   Award,
-  ChevronRight,
-  ShieldAlert,
-  Download,
   Share2,
+  Gift,
+  Eye,
+  EyeOff,
 } from 'lucide-react';
+
+function getRegistrationFeePresentation(rawFee: string): {
+  displayFee: string;
+  note: string;
+  isStudentExempt: boolean;
+} {
+  const fee = (rawFee || '').trim();
+  if (!fee || fee.toLowerCase() === 'not specified') {
+    return {
+      displayFee: 'Not specified',
+      note: 'Confirm fee requirements on the official competition page.',
+      isStudentExempt: false,
+    };
+  }
+
+  const isSponsoredOrExempt =
+    /\$\s*135\b/i.test(fee) ||
+    /\b135\s*usd\b/i.test(fee) ||
+    /\bsponsored\b/i.test(fee) ||
+    /\bfree\b/i.test(fee) ||
+    /\bwaived\b/i.test(fee) ||
+    /\bno\s*fee\b/i.test(fee) ||
+    /^(\$|₦|€|£)?\s*0(\.00)?$/i.test(fee);
+
+  if (isSponsoredOrExempt) {
+    const sanitized = fee
+      .replace(/\s*\([^)]*(?:sponsor|bursary|faculty)[^)]*\)/gi, '')
+      .trim();
+    return {
+      displayFee: sanitized || fee,
+      note: 'No payment is required from participating students.',
+      isStudentExempt: true,
+    };
+  }
+
+  return {
+    displayFee: fee,
+    note: 'Standard competition registration terms apply.',
+    isStudentExempt: false,
+  };
+}
 
 interface CompetitionDetailsViewProps {
   competition: Competition;
   onBack: () => void;
   onNavigate: (view: ViewMode) => void;
+  isAdminPreview?: boolean;
+  previewInterestSettings?: PublicInterestSettings;
+  onAdminResolveDocumentUrl?: (
+    doc: CompetitionDocument,
+    download?: boolean
+  ) => Promise<string | null>;
 }
 
 export const CompetitionDetailsView: React.FC<CompetitionDetailsViewProps> = ({
   competition,
   onBack,
   onNavigate,
+  isAdminPreview = false,
+  previewInterestSettings,
+  onAdminResolveDocumentUrl,
 }) => {
   const [copyFeedback, setCopyFeedback] = useState(false);
 
   const handleCopyLink = () => {
-    navigator.clipboard.writeText(window.location.href);
+    const shareUrl = new URL(window.location.href);
+    shareUrl.searchParams.set('competition', competition.id);
+    navigator.clipboard.writeText(shareUrl.toString());
     setCopyFeedback(true);
     setTimeout(() => setCopyFeedback(false), 2500);
   };
@@ -49,49 +106,103 @@ export const CompetitionDetailsView: React.FC<CompetitionDetailsViewProps> = ({
   const competitionRules = competition.documents.filter(
     (d) => d.type === 'Competition Rules' || d.type === 'Memorial Template' || d.type === 'Scoresheet Guidelines'
   );
+  const otherDocuments = competition.documents.filter(
+    (d) => d.type === 'Other'
+  );
 
   return (
     <div className="space-y-8 animate-fadeIn">
-      {/* Navigation and Breadcrumbs */}
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <div className="flex items-center gap-2 text-xs text-slate-500 font-medium">
-          <button
-            onClick={() => onNavigate('dashboard')}
-            className="hover:text-[#0B2545] transition-colors"
-          >
-            Dashboard
-          </button>
-          <span>/</span>
-          <button
-            onClick={() => onNavigate('competitions')}
-            className="hover:text-[#0B2545] transition-colors"
-          >
-            All Competitions
-          </button>
-          <span>/</span>
-          <span className="text-slate-800 font-bold truncate max-w-[200px]">
-            {competition.abbreviation}
-          </span>
-        </div>
+      {/* Admin Preview Banner */}
+      {isAdminPreview && (
+        <div
+          className={`rounded-2xl border p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${
+            competition.isPublished
+              ? 'bg-emerald-50 border-emerald-200 text-emerald-950'
+              : 'bg-amber-50 border-amber-300 text-amber-950'
+          }`}
+        >
+          <div className="flex items-start gap-2.5 text-xs">
+            {competition.isPublished ? (
+              <Eye className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" />
+            ) : (
+              <EyeOff className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />
+            )}
+            <div className="space-y-0.5">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="font-extrabold uppercase tracking-wider text-[11px]">
+                  Administrator Preview Mode
+                </span>
+                <span
+                  className={`px-2 py-0.5 rounded-full text-[10px] font-bold border ${
+                    competition.isPublished
+                      ? 'bg-emerald-100 text-emerald-800 border-emerald-300'
+                      : 'bg-amber-100 text-amber-900 border-amber-300'
+                  }`}
+                >
+                  {competition.isPublished ? 'Published (Publicly Visible)' : 'Draft (Unpublished — Hidden from Students)'}
+                </span>
+              </div>
+              <p className="text-[11px] opacity-90">
+                {competition.isPublished
+                  ? 'You are previewing how this published competition appears to students.'
+                  : 'This competition is currently unpublished. Only verified administrators can preview this page and test document downloads.'}
+              </p>
+            </div>
+          </div>
 
-        <div className="flex items-center gap-2">
           <button
-            onClick={handleCopyLink}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 transition-colors shadow-2xs"
-          >
-            <Share2 className="w-3.5 h-3.5 text-slate-500" />
-            <span>{copyFeedback ? 'Link Copied!' : 'Share Record'}</span>
-          </button>
-
-          <button
+            type="button"
             onClick={onBack}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-bold rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 transition-colors shadow-2xs"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold rounded-xl bg-[#0B2545] hover:bg-[#133E7C] text-white transition-colors shrink-0 cursor-pointer self-start sm:self-auto"
           >
-            <ArrowLeft className="w-4 h-4 text-slate-600" />
-            <span>Back to Competitions</span>
+            <ArrowLeft className="w-3.5 h-3.5 text-amber-400" />
+            <span>Back to Admin Portal</span>
           </button>
         </div>
-      </div>
+      )}
+
+      {/* Navigation and Breadcrumbs */}
+      {!isAdminPreview && (
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="flex items-center gap-2 text-xs text-slate-500 font-medium">
+            <button
+              onClick={() => onNavigate('dashboard')}
+              className="hover:text-[#0B2545] transition-colors cursor-pointer"
+            >
+              Dashboard
+            </button>
+            <span>/</span>
+            <button
+              onClick={() => onNavigate('competitions')}
+              className="hover:text-[#0B2545] transition-colors cursor-pointer"
+            >
+              All Competitions
+            </button>
+            <span>/</span>
+            <span className="text-slate-800 font-bold truncate max-w-[200px]">
+              {competition.abbreviation}
+            </span>
+          </div>
+
+          <div className="flex items-center gap-2">
+            <button
+              onClick={handleCopyLink}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 transition-colors shadow-2xs cursor-pointer"
+            >
+              <Share2 className="w-3.5 h-3.5 text-slate-500" />
+              <span>{copyFeedback ? 'Link Copied!' : 'Share Record'}</span>
+            </button>
+
+            <button
+              onClick={onBack}
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-bold rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 transition-colors shadow-2xs cursor-pointer"
+            >
+              <ArrowLeft className="w-4 h-4 text-slate-600" />
+              <span>Back to Competitions</span>
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* Hero Header Card */}
       <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-xs relative overflow-hidden">
@@ -234,18 +345,29 @@ export const CompetitionDetailsView: React.FC<CompetitionDetailsViewProps> = ({
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {/* Registration Fee */}
-              <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-                <div className="flex items-center gap-1.5 text-xs font-bold text-slate-700 uppercase tracking-wide">
-                  <DollarSign className="w-4 h-4 text-emerald-600" />
-                  <span>Registration Fee</span>
-                </div>
-                <p className="text-sm font-extrabold text-slate-900">
-                  {competition.registrationFee}
-                </p>
-                <p className="text-xs text-slate-500">
-                  Subject to faculty bursary sponsorship
-                </p>
-              </div>
+              {(() => {
+                const feeInfo = getRegistrationFeePresentation(competition.registrationFee);
+                return (
+                  <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+                    <div className="flex items-center gap-1.5 text-xs font-bold text-slate-700 uppercase tracking-wide">
+                      <DollarSign className="w-4 h-4 text-emerald-600" />
+                      <span>Registration Fee</span>
+                    </div>
+                    <p className="text-sm font-extrabold text-slate-900">
+                      {feeInfo.displayFee}
+                    </p>
+                    <p
+                      className={`text-xs ${
+                        feeInfo.isStudentExempt
+                          ? 'text-emerald-700 font-semibold'
+                          : 'text-slate-500'
+                      }`}
+                    >
+                      {feeInfo.note}
+                    </p>
+                  </div>
+                );
+              })()}
 
               {/* Number of Participants */}
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
@@ -280,6 +402,37 @@ export const CompetitionDetailsView: React.FC<CompetitionDetailsViewProps> = ({
               </ul>
             </div>
           </div>
+
+          {/* Section: What You Stand to Gain */}
+          <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-4">
+            <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+              <div className="flex items-center gap-2">
+                <Gift className="w-5 h-5 text-amber-600" />
+                <h2 className="text-lg font-bold text-slate-900">What You Stand to Gain</h2>
+              </div>
+              <span className="text-xs font-semibold text-amber-800 bg-amber-50 px-2.5 py-0.5 rounded-full border border-amber-200">
+                Benefits &amp; Recognition
+              </span>
+            </div>
+
+            {(competition.benefits || []).length > 0 ? (
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {(competition.benefits || []).map((benefit, idx) => (
+                  <li
+                    key={idx}
+                    className="flex items-start gap-2.5 text-xs text-slate-800 bg-amber-50/50 p-3 rounded-xl border border-amber-200/70"
+                  >
+                    <Award className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+                    <span className="leading-relaxed font-medium">{benefit}</span>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <div className="p-4 rounded-xl bg-slate-50 border border-dashed border-slate-300 text-xs text-slate-500 text-center">
+                Specific prizes, awards, and participation benefits for this competition have not been published yet.
+              </div>
+            )}
+          </div>
         </div>
 
         {/* Right Column: Competition Timeline */}
@@ -294,154 +447,204 @@ export const CompetitionDetailsView: React.FC<CompetitionDetailsViewProps> = ({
             </div>
 
             {/* Stepper Timeline */}
-            <div className="relative pl-6 space-y-6 before:absolute before:left-2.5 before:top-3 before:bottom-3 before:w-0.5 before:bg-slate-200">
-              {competition.timeline.map((step, idx) => {
-                let badgeDot = 'bg-slate-300 border-white ring-2 ring-slate-100';
-                let textColor = 'text-slate-500';
+            {competition.timeline.length > 0 ? (
+              <div className="relative pl-6 space-y-6 before:absolute before:left-2.5 before:top-3 before:bottom-3 before:w-0.5 before:bg-slate-200">
+                {competition.timeline.map((step, idx) => {
+                  let badgeDot = 'bg-slate-300 border-white ring-2 ring-slate-100';
+                  let textColor = 'text-slate-500';
 
-                if (step.status === 'completed') {
-                  badgeDot = 'bg-emerald-600 border-white ring-2 ring-emerald-100';
-                  textColor = 'text-emerald-800';
-                } else if (step.status === 'current') {
-                  badgeDot = 'bg-amber-500 border-white ring-4 ring-amber-100 animate-pulse';
-                  textColor = 'text-amber-900 font-bold';
-                }
+                  if (step.status === 'completed') {
+                    badgeDot = 'bg-emerald-600 border-white ring-2 ring-emerald-100';
+                    textColor = 'text-emerald-800';
+                  } else if (step.status === 'current') {
+                    badgeDot = 'bg-amber-500 border-white ring-4 ring-amber-100 animate-pulse';
+                    textColor = 'text-amber-900 font-bold';
+                  }
 
-                return (
-                  <div key={idx} className="relative">
-                    {/* Node Dot */}
-                    <div
-                      className={`absolute -left-6 top-1 w-3.5 h-3.5 rounded-full border-2 ${badgeDot}`}
-                    />
+                  return (
+                    <div key={step.id || idx} className="relative">
+                      {/* Node Dot */}
+                      <div
+                        className={`absolute -left-6 top-1 w-3.5 h-3.5 rounded-full border-2 ${badgeDot}`}
+                      />
 
-                    <div>
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="text-xs font-bold text-slate-900 leading-snug">
-                          {step.phase}
-                        </span>
-                        <span
-                          className={`text-[10px] font-semibold uppercase tracking-wider px-1.5 py-0.2 rounded ${textColor} ${
-                            step.status === 'current'
-                              ? 'bg-amber-100 text-amber-900'
-                              : step.status === 'completed'
-                              ? 'bg-emerald-50 text-emerald-700'
-                              : 'bg-slate-100 text-slate-600'
-                          }`}
-                        >
-                          {step.status}
-                        </span>
+                      <div>
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="text-xs font-bold text-slate-900 leading-snug">
+                            {step.phase}
+                          </span>
+                          <span
+                            className={`text-[10px] font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded ${textColor} ${
+                              step.status === 'current'
+                                ? 'bg-amber-100 text-amber-900'
+                                : step.status === 'completed'
+                                ? 'bg-emerald-50 text-emerald-700'
+                                : 'bg-slate-100 text-slate-600'
+                            }`}
+                          >
+                            {step.status}
+                          </span>
+                        </div>
+                        <p className="text-xs font-semibold text-[#0B2545] mt-0.5">
+                          {step.date}
+                        </p>
+                        {step.description && (
+                          <p className="text-xs text-slate-500 mt-1 leading-relaxed">
+                            {step.description}
+                          </p>
+                        )}
                       </div>
-                      <p className="text-xs font-semibold text-[#0B2545] mt-0.5">
-                        {step.date}
-                      </p>
-                      <p className="text-xs text-slate-500 mt-1 leading-relaxed">
-                        {step.description}
-                      </p>
                     </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Faculty Advisory & Team Information */}
-          <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-3">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-slate-600">
-              Faculty Advisors & Team Coordination
-            </h4>
-            <div className="space-y-2 text-xs">
-              <div className="flex items-center justify-between py-1 border-b border-slate-100">
-                <span className="text-slate-500">Faculty Advisor:</span>
-                <span className="font-semibold text-slate-800">{competition.boardContactPerson || 'Dr. E. J. Akpan'}</span>
+                  );
+                })}
               </div>
-              <div className="flex items-center justify-between py-1 border-b border-slate-100">
-                <span className="text-slate-500">Team Coach:</span>
-                <span className="font-semibold text-slate-800">{competition.teamCoach || 'Appointed by Dean'}</span>
+            ) : (
+              <div className="p-6 rounded-xl bg-slate-50 border border-dashed border-slate-300 text-center space-y-1.5">
+                <Clock className="w-6 h-6 text-slate-400 mx-auto" />
+                <p className="text-xs font-bold text-slate-700">No Milestones Scheduled Yet</p>
+                <p className="text-[11px] text-slate-500 leading-relaxed">
+                  Competition timeline milestones will appear here once published by the Competitions Board.
+                </p>
               </div>
-              <div className="flex items-center justify-between py-1">
-                <span className="text-slate-500">Competition Priority:</span>
-                <span className="font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded border border-amber-200 text-[11px]">
-                  {competition.priorityLevel || 'High Priority'}
-                </span>
-              </div>
-            </div>
+            )}
           </div>
         </div>
       </div>
 
-      {/* Required Section 3: Documents (Moot problem, Competition rules) */}
+      {/* Student Expression of Interest */}
+      <ExpressionOfInterestSection
+        competitionId={competition.id}
+        competitionName={competition.name}
+        competitionAbbreviation={competition.abbreviation}
+        previewSettings={
+          isAdminPreview
+            ? previewInterestSettings || {
+                competitionId: competition.id,
+                isOpen: false,
+                customQuestions: [],
+              }
+            : undefined
+        }
+      />
+
+      {/* Required Section 3: Documents (Moot problem, Competition rules, Other materials) */}
       <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-xs space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
           <div>
             <div className="flex items-center gap-2">
               <Scale className="w-5 h-5 text-[#0B2545]" />
               <h2 className="text-lg font-bold text-slate-900">
-                Official Competition Documents & Materials
+                Official Competition Documents &amp; Materials
               </h2>
             </div>
             <p className="text-xs text-slate-500 mt-0.5">
-              Download the official moot problem, case dossier, and rules of procedure.
+              Download the official moot problem, case dossier, rules of procedure, and study templates.
             </p>
           </div>
 
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 text-[#0B2545] border border-blue-200 text-xs font-semibold self-start sm:self-auto">
-            <AlertCircle className="w-3.5 h-3.5 text-blue-600" />
-            <span>Stage 1 Download Placeholders</span>
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-semibold self-start sm:self-auto">
+            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+            <span>{competition.documents.length} {competition.documents.length === 1 ? 'Document' : 'Documents'} Available</span>
           </div>
         </div>
 
-        {/* Moot Problem Sub-section */}
-        <div className="space-y-4">
-          <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-amber-500"></span>
-            <h3 className="text-sm font-bold uppercase tracking-wider text-slate-800">
-              1. Moot Problem & Case Record
-            </h3>
+        {competition.documents.length === 0 ? (
+          <div className="p-8 rounded-xl bg-slate-50 border border-dashed border-slate-300 text-center space-y-2">
+            <FileText className="w-8 h-8 text-slate-400 mx-auto" />
+            <h3 className="text-sm font-bold text-slate-800">No Documents Uploaded Yet</h3>
+            <p className="text-xs text-slate-500 max-w-md mx-auto leading-relaxed">
+              Official moot problems, competition rules, and clarifications for this competition will appear here for public download once uploaded by the Competitions Board.
+            </p>
           </div>
+        ) : (
+          <>
+            {/* Moot Problem Sub-section */}
+            <div className="space-y-4">
+              <div className="flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-amber-500"></span>
+                <h3 className="text-sm font-bold uppercase tracking-wider text-slate-800">
+                  1. Moot Problem &amp; Case Record
+                </h3>
+              </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {mootProblems.length > 0 ? (
-              mootProblems.map((doc) => <DocumentCard key={doc.id} document={doc} />)
-            ) : (
-              <div className="col-span-full p-4 rounded-xl bg-slate-50 text-slate-500 text-xs border border-dashed border-slate-300 text-center">
-                Moot problem pending official publication by organizers.
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                {mootProblems.length > 0 ? (
+                  mootProblems.map((doc) => (
+                    <DocumentCard
+                      key={doc.id}
+                      document={doc}
+                      onResolveUrl={
+                        onAdminResolveDocumentUrl
+                          ? (download) => onAdminResolveDocumentUrl(doc, download)
+                          : undefined
+                      }
+                    />
+                  ))
+                ) : (
+                  <div className="col-span-full p-4 rounded-xl bg-slate-50 text-slate-500 text-xs border border-dashed border-slate-300 text-center">
+                    Moot problem or clarifications pending official publication.
+                  </div>
+                )}
+              </div>
+            </div>
+
+            {/* Competition Rules Sub-section */}
+            <div className="space-y-4 pt-4 border-t border-slate-100">
+              <div className="flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-[#0B2545]"></span>
+                <h3 className="text-sm font-bold uppercase tracking-wider text-slate-800">
+                  2. Competition Rules, Regulations &amp; Templates
+                </h3>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                {competitionRules.length > 0 ? (
+                  competitionRules.map((doc) => (
+                    <DocumentCard
+                      key={doc.id}
+                      document={doc}
+                      onResolveUrl={
+                        onAdminResolveDocumentUrl
+                          ? (download) => onAdminResolveDocumentUrl(doc, download)
+                          : undefined
+                      }
+                    />
+                  ))
+                ) : (
+                  <div className="col-span-full p-4 rounded-xl bg-slate-50 text-slate-500 text-xs border border-dashed border-slate-300 text-center">
+                    Rules and template files pending release.
+                  </div>
+                )}
+              </div>
+            </div>
+
+            {/* Other Supplementary Materials Sub-section (rendered when Other docs exist) */}
+            {otherDocuments.length > 0 && (
+              <div className="space-y-4 pt-4 border-t border-slate-100">
+                <div className="flex items-center gap-2">
+                  <span className="w-2 h-2 rounded-full bg-slate-500"></span>
+                  <h3 className="text-sm font-bold uppercase tracking-wider text-slate-800">
+                    3. Supplementary &amp; Other Materials
+                  </h3>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                  {otherDocuments.map((doc) => (
+                    <DocumentCard
+                      key={doc.id}
+                      document={doc}
+                      onResolveUrl={
+                        onAdminResolveDocumentUrl
+                          ? (download) => onAdminResolveDocumentUrl(doc, download)
+                          : undefined
+                      }
+                    />
+                  ))}
+                </div>
               </div>
             )}
-          </div>
-        </div>
-
-        {/* Competition Rules Sub-section */}
-        <div className="space-y-4 pt-4 border-t border-slate-100">
-          <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-[#0B2545]"></span>
-            <h3 className="text-sm font-bold uppercase tracking-wider text-slate-800">
-              2. Competition Rules, Regulations & Templates
-            </h3>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {competitionRules.length > 0 ? (
-              competitionRules.map((doc) => <DocumentCard key={doc.id} document={doc} />)
-            ) : (
-              <div className="col-span-full p-4 rounded-xl bg-slate-50 text-slate-500 text-xs border border-dashed border-slate-300 text-center">
-                Rules file pending release.
-              </div>
-            )}
-          </div>
-        </div>
-
-        {/* Explanatory banner regarding Stage 1 & Stage 2 implementation */}
-        <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600 flex items-start gap-3">
-          <AlertCircle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
-          <div className="space-y-1">
-            <p className="font-semibold text-slate-800">
-              Document Access & Upload Status (Stage 1 Notice)
-            </p>
-            <p className="text-slate-600 leading-relaxed">
-              In this visual demonstration phase, document download buttons operate as placeholders with authentic document metadata (file sizes, revisions, and problem citations). Direct PDF file streaming and administrative upload capabilities will be enabled during Stage 2 database and cloud storage integration.
-            </p>
-          </div>
-        </div>
+          </>
+        )}
       </div>
     </div>
   );

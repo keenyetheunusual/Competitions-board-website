@@ -14,8 +14,8 @@ import {
   AlertTriangle,
   Sparkles,
   Search,
-  BookOpen,
 } from 'lucide-react';
+import { parseIsoLocalDate } from '../utils/dateFormat';
 
 interface DashboardViewProps {
   competitions: Competition[];
@@ -45,42 +45,44 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
   const registeredCompetitions = competitions.filter((c) => c.registeredStatus).length;
   const registeredPercentage = Math.round((registeredCompetitions / totalCompetitions) * 100) || 0;
 
-  // Let's compute upcoming deadlines
-  // Based on current local time in metadata (approx late 2026, Oct 27, 2026)
-  const today = new Date('2026-10-27');
+  // Compute upcoming deadlines relative to current date
+  const now = new Date();
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
 
   const allDeadlines: DeadlineItem[] = [];
 
   competitions.forEach((c) => {
-    // Reg deadline
-    const regDate = new Date(c.registrationDeadlineIso);
-    const regDiffDays = Math.ceil((regDate.getTime() - today.getTime()) / (1000 * 60 * 60 * 24));
-    allDeadlines.push({
-      id: `${c.id}-reg`,
-      competitionId: c.id,
-      competitionName: c.name,
-      abbreviation: c.abbreviation,
-      type: 'Registration',
-      deadlineText: c.registrationDeadline,
-      deadlineIso: c.registrationDeadlineIso,
-      registeredStatus: c.registeredStatus,
-      daysRemaining: regDiffDays,
-    });
+    const regDate = parseIsoLocalDate(c.registrationDeadlineIso);
+    if (regDate) {
+      const regDiffDays = Math.ceil((regDate.getTime() - today.getTime()) / (1000 * 60 * 60 * 24));
+      allDeadlines.push({
+        id: `${c.id}-reg`,
+        competitionId: c.id,
+        competitionName: c.name,
+        abbreviation: c.abbreviation,
+        type: 'Registration',
+        deadlineText: c.registrationDeadline,
+        deadlineIso: c.registrationDeadlineIso,
+        registeredStatus: c.registeredStatus,
+        daysRemaining: regDiffDays,
+      });
+    }
 
-    // Memorial deadline
-    const memDate = new Date(c.memorialDeadlineIso);
-    const memDiffDays = Math.ceil((memDate.getTime() - today.getTime()) / (1000 * 60 * 60 * 24));
-    allDeadlines.push({
-      id: `${c.id}-mem`,
-      competitionId: c.id,
-      competitionName: c.name,
-      abbreviation: c.abbreviation,
-      type: 'Memorial/Brief',
-      deadlineText: c.memorialDeadline,
-      deadlineIso: c.memorialDeadlineIso,
-      registeredStatus: c.registeredStatus,
-      daysRemaining: memDiffDays,
-    });
+    const memDate = parseIsoLocalDate(c.memorialDeadlineIso);
+    if (memDate) {
+      const memDiffDays = Math.ceil((memDate.getTime() - today.getTime()) / (1000 * 60 * 60 * 24));
+      allDeadlines.push({
+        id: `${c.id}-mem`,
+        competitionId: c.id,
+        competitionName: c.name,
+        abbreviation: c.abbreviation,
+        type: 'Memorial/Brief',
+        deadlineText: c.memorialDeadline,
+        deadlineIso: c.memorialDeadlineIso,
+        registeredStatus: c.registeredStatus,
+        daysRemaining: memDiffDays,
+      });
+    }
   });
 
   // Filter only upcoming or future deadlines, sorted by closest date
@@ -88,8 +90,12 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
     .filter((d) => d.daysRemaining >= 0)
     .sort((a, b) => a.daysRemaining - b.daysRemaining);
 
-  const upcomingRegistrationCount = upcomingDeadlines.filter((d) => d.type === 'Registration').length;
-  const upcomingMemorialCount = upcomingDeadlines.filter((d) => d.type === 'Memorial/Brief').length;
+  const upcomingRegistrations = upcomingDeadlines.filter((d) => d.type === 'Registration');
+  const upcomingMemorials = upcomingDeadlines.filter((d) => d.type === 'Memorial/Brief');
+  const upcomingRegistrationCount = upcomingRegistrations.length;
+  const upcomingMemorialCount = upcomingMemorials.length;
+  const nearestReg = upcomingRegistrations[0];
+  const nearestMem = upcomingMemorials[0];
 
   return (
     <div className="space-y-8 animate-fadeIn">
@@ -192,9 +198,11 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             <span className="text-3xl font-extrabold text-amber-700">{upcomingRegistrationCount}</span>
             <span className="text-xs text-slate-500 font-medium">pending closures</span>
           </div>
-          <div className="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-600">
+          <div className="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-600 gap-2">
             <span className="text-slate-500">Nearest:</span>
-            <span className="font-semibold text-amber-700">Oct 31, 2026 (Price Moot)</span>
+            <span className="font-semibold text-amber-700 truncate">
+              {nearestReg ? `${nearestReg.deadlineText} (${nearestReg.abbreviation})` : 'None scheduled'}
+            </span>
           </div>
         </div>
 
@@ -212,9 +220,11 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             <span className="text-3xl font-extrabold text-indigo-700">{upcomingMemorialCount}</span>
             <span className="text-xs text-slate-500 font-medium">brief submissions</span>
           </div>
-          <div className="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-600">
+          <div className="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-600 gap-2">
             <span className="text-slate-500">Nearest:</span>
-            <span className="font-semibold text-indigo-700">Nov 25, 2026 (Price)</span>
+            <span className="font-semibold text-indigo-700 truncate">
+              {nearestMem ? `${nearestMem.deadlineText} (${nearestMem.abbreviation})` : 'None scheduled'}
+            </span>
           </div>
         </div>
       </div>
@@ -390,22 +400,6 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             >
               Browse Unregistered Opportunities ({totalCompetitions - registeredCompetitions})
             </button>
-          </div>
-
-          {/* Student Advocacy & Guidance Card */}
-          <div className="bg-gradient-to-br from-slate-50 to-blue-50/50 rounded-2xl border border-blue-100 p-5 space-y-3">
-            <div className="flex items-center gap-2 text-[#0B2545] font-bold text-sm">
-              <BookOpen className="w-4 h-4 text-amber-600" />
-              <span>Student Advocacy & Preparation</span>
-            </div>
-            <p className="text-xs text-slate-600 leading-relaxed">
-              Students and prospective delegates preparing for competitions are encouraged to review problem briefs early and ensure legal memorials conform to official citation standards (OSCOLA or Bluebook).
-            </p>
-            <div className="text-[11px] text-slate-500 bg-white p-2.5 rounded-lg border border-slate-200 space-y-1">
-              <div className="font-semibold text-slate-700">Faculty Coordination & Contacts:</div>
-              <div>• Faculty Advisor: Dr. E. J. Akpan</div>
-              <div>• Secretariat: Faculty of Law, Town Campus</div>
-            </div>
           </div>
         </div>
       </div>
