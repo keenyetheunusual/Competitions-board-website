@@ -27,9 +27,9 @@ export const StatusBadge: React.FC<StatusBadgeProps> = ({
   if (registered) {
     return (
       <span
-        className={`inline-flex items-center gap-1.5 rounded-full font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200/80 shadow-xs ${sizeClasses}`}
+        className={`inline-flex items-center gap-1.5 rounded-full font-semibold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/70 shadow-xs ${sizeClasses}`}
       >
-        {showIcon && <CheckCircle2 className={`${iconSizes} text-emerald-600 shrink-0`} />}
+        {showIcon && <CheckCircle2 className={`${iconSizes} text-emerald-600 dark:text-emerald-400 shrink-0`} />}
         <span>Registered</span>
       </span>
     );
@@ -37,9 +37,9 @@ export const StatusBadge: React.FC<StatusBadgeProps> = ({
 
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full font-medium bg-slate-100 text-slate-700 border border-slate-200 shadow-xs ${sizeClasses}`}
+      className={`inline-flex items-center gap-1.5 rounded-full font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 shadow-xs ${sizeClasses}`}
     >
-      {showIcon && <XCircle className={`${iconSizes} text-slate-400 shrink-0`} />}
+      {showIcon && <XCircle className={`${iconSizes} text-slate-400 dark:text-slate-500 shrink-0`} />}
       <span>Not Registered</span>
     </span>
   );

@@ -215,10 +215,10 @@ export const DateInputDDMMYYYY: React.FC<DateInputDDMMYYYYProps> = ({
           disabled={disabled}
           placeholder={placeholder}
           maxLength={10}
-          className={`w-full pl-3 pr-14 py-2 rounded-lg border text-xs font-mono focus:outline-none focus:ring-2 focus:ring-[#0B2545] ${
+          className={`w-full pl-3 pr-14 py-2 rounded-lg border text-xs font-mono focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-500 ${
             error
-              ? 'border-rose-400 bg-rose-50/40 text-rose-900'
-              : 'border-slate-300 bg-white text-slate-800'
+              ? 'border-rose-400 bg-rose-50/40 dark:bg-rose-950/30 text-rose-900 dark:text-rose-200'
+              : 'border-slate-300 dark:border-slate-600 bg-white dark:bg-[#0B152A] text-slate-800 dark:text-slate-100 dark:placeholder:text-slate-400'
           } ${className}`}
         />
         <div className="absolute right-1.5 flex items-center gap-0.5">
@@ -227,7 +227,7 @@ export const DateInputDDMMYYYY: React.FC<DateInputDDMMYYYYProps> = ({
               type="button"
               onClick={handleClear}
               title="Clear date"
-              className="p-1 text-slate-400 hover:text-slate-700 rounded cursor-pointer"
+              className="p-1 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 rounded cursor-pointer"
             >
               <X className="w-3.5 h-3.5" />
             </button>
@@ -237,7 +237,7 @@ export const DateInputDDMMYYYY: React.FC<DateInputDDMMYYYYProps> = ({
             disabled={disabled}
             onClick={() => setIsPickerOpen((open) => !open)}
             title="Choose date from calendar"
-            className="p-1 text-slate-500 hover:text-[#0B2545] hover:bg-slate-100 rounded cursor-pointer disabled:opacity-40"
+            className="p-1 text-slate-500 dark:text-slate-400 hover:text-brand-primary dark:hover:text-blue-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded cursor-pointer disabled:opacity-40"
           >
             <Calendar className="w-3.5 h-3.5" />
           </button>
@@ -245,36 +245,36 @@ export const DateInputDDMMYYYY: React.FC<DateInputDDMMYYYYProps> = ({
       </div>
 
       {error ? (
-        <p className="text-[10px] text-rose-600 font-semibold">{error}</p>
+        <p className="text-[10px] text-rose-600 dark:text-rose-400 font-semibold">{error}</p>
       ) : (
-        <p className="text-[10px] text-slate-400">
+        <p className="text-[10px] text-slate-400 dark:text-slate-500">
           Format: DD/MM/YYYY {value ? `• Stored ISO: ${value}` : ''}
         </p>
       )}
 
       {isPickerOpen && !disabled && (
-        <div className="absolute left-0 top-full mt-1 z-50 w-64 bg-white rounded-xl border border-slate-200 shadow-xl p-3 space-y-2.5">
+        <div className="absolute left-0 top-full mt-1 z-50 w-64 bg-white dark:bg-[#0E1B36] rounded-xl border border-slate-200 dark:border-slate-700 shadow-xl p-3 space-y-2.5">
           <div className="flex items-center justify-between">
             <button
               type="button"
               onClick={prevMonth}
-              className="p-1 rounded-lg hover:bg-slate-100 text-slate-600 cursor-pointer"
+              className="p-1 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 cursor-pointer"
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
-            <span className="text-xs font-bold text-[#0B2545]">
+            <span className="text-xs font-bold text-brand-primary dark:text-white">
               {MONTH_NAMES[viewMonth]} {viewYear}
             </span>
             <button
               type="button"
               onClick={nextMonth}
-              className="p-1 rounded-lg hover:bg-slate-100 text-slate-600 cursor-pointer"
+              className="p-1 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 cursor-pointer"
             >
               <ChevronRight className="w-4 h-4" />
             </button>
           </div>
 
-          <div className="grid grid-cols-7 gap-0.5 text-center text-[10px] font-bold text-slate-400">
+          <div className="grid grid-cols-7 gap-0.5 text-center text-[10px] font-bold text-slate-400 dark:text-slate-500">
             <span>Su</span>
             <span>Mo</span>
             <span>Tu</span>
@@ -299,8 +299,8 @@ export const DateInputDDMMYYYY: React.FC<DateInputDDMMYYYYProps> = ({
                   onClick={() => handleSelectDay(day)}
                   className={`h-7 rounded-lg text-[11px] font-semibold transition-colors cursor-pointer ${
                     isSelected
-                      ? 'bg-[#0B2545] text-white font-bold'
-                      : 'hover:bg-amber-50 hover:text-[#0B2545] text-slate-700'
+                      ? 'bg-brand-primary dark:bg-blue-600 text-white font-bold'
+                      : 'hover:bg-blue-50 dark:hover:bg-blue-900/40 hover:text-brand-primary dark:hover:text-blue-200 text-slate-700 dark:text-slate-200'
                   }`}
                 >
                   {day}

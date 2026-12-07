@@ -277,30 +277,30 @@ export const TimelineManagementPanel: React.FC<TimelineManagementPanelProps> = (
   const getStatusBadge = (status: MilestoneStatus) => {
     switch (status) {
       case 'completed':
-        return 'bg-emerald-50 text-emerald-800 border-emerald-200';
+        return 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800/70';
       case 'current':
-        return 'bg-amber-100 text-amber-900 border-amber-300';
+        return 'bg-amber-100 dark:bg-amber-950/60 text-amber-900 dark:text-amber-300 border-amber-300 dark:border-amber-700/70';
       default:
-        return 'bg-slate-100 text-slate-700 border-slate-200';
+        return 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700';
     }
   };
 
   return (
     <div className="space-y-5 animate-fadeIn">
       {/* Header Card */}
-      <div className="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="bg-white dark:bg-[#0E1B36] rounded-2xl border border-slate-200 dark:border-slate-700/80 p-5 sm:p-6 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="space-y-1">
           <div className="flex flex-wrap items-center gap-2">
-            <h2 className="text-lg font-extrabold text-[#0B2545] tracking-tight">
+            <h2 className="text-lg font-extrabold text-brand-primary dark:text-white tracking-tight">
               Manage Timelines
             </h2>
-            <span className="px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-800 font-bold text-xs border border-indigo-200">
+            <span className="px-2 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950/60 text-indigo-800 dark:text-indigo-300 font-bold text-xs border border-indigo-200 dark:border-indigo-800/70">
               {milestones.length} Milestones
             </span>
           </div>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-slate-500 dark:text-slate-400">
             Configure chronological competition milestones and active phases in{' '}
-            <code className="font-mono text-slate-700">public.competition_milestones</code>.
+            <code className="font-mono text-slate-700 dark:text-slate-300">public.competition_milestones</code>.
           </p>
         </div>
 
@@ -308,33 +308,33 @@ export const TimelineManagementPanel: React.FC<TimelineManagementPanelProps> = (
           <button
             onClick={loadMilestones}
             disabled={isLoading || !selectedCompetitionId}
-            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors cursor-pointer disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-xl bg-slate-100 dark:bg-[#132342] hover:bg-slate-200 dark:hover:bg-[#182C54] text-slate-700 dark:text-slate-200 transition-colors cursor-pointer disabled:opacity-50"
           >
-            <RefreshCw className={`w-3.5 h-3.5 ${isLoading ? 'animate-spin text-[#0B2545]' : ''}`} />
+            <RefreshCw className={`w-3.5 h-3.5 ${isLoading ? 'animate-spin text-brand-primary dark:text-blue-400' : ''}`} />
             <span className="hidden sm:inline">Refresh</span>
           </button>
 
           <button
             onClick={handleOpenAdd}
             disabled={!selectedCompetitionId}
-            className="inline-flex items-center gap-2 px-4 py-2 bg-[#0B2545] hover:bg-[#133E7C] text-white text-xs font-bold rounded-xl transition-all shadow-xs cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+            className="inline-flex items-center gap-2 px-4 py-2 bg-brand-primary dark:bg-blue-700 hover:bg-brand-secondary dark:hover:bg-blue-600 text-white text-xs font-bold rounded-xl transition-all shadow-xs cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
           >
-            <Plus className="w-4 h-4 text-amber-400" />
+            <Plus className="w-4 h-4 text-brand-gold" />
             <span>Add Milestone</span>
           </button>
         </div>
       </div>
 
       {/* Competition Selector Bar */}
-      <div className="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="bg-white dark:bg-[#0E1B36] rounded-2xl border border-slate-200 dark:border-slate-700/80 p-4 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex-1 space-y-1">
-          <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500">
+          <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
             Select Competition to Manage Timeline
           </label>
           <select
             value={selectedCompetitionId}
             onChange={(e) => setSelectedCompetitionId(e.target.value)}
-            className="w-full px-3.5 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#0B2545] bg-slate-50/50 hover:bg-white text-xs font-semibold text-slate-800"
+            className="w-full px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-600 focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-500 bg-slate-50/50 dark:bg-[#091326] hover:bg-white dark:hover:bg-[#0B1730] text-xs font-semibold text-slate-800 dark:text-slate-100"
           >
             {competitions.length === 0 ? (
               <option value="">No competitions available</option>
@@ -350,11 +350,11 @@ export const TimelineManagementPanel: React.FC<TimelineManagementPanelProps> = (
         </div>
 
         {selectedCompetition && (
-          <div className="text-xs text-slate-500 bg-slate-50 px-3.5 py-2 rounded-xl border border-slate-200/80 shrink-0">
-            <span className="block text-[10px] font-bold uppercase tracking-wider text-slate-400">
+          <div className="text-xs text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-[#132342] px-3.5 py-2 rounded-xl border border-slate-200/80 dark:border-slate-700 shrink-0">
+            <span className="block text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">
               Ordering Rule
             </span>
-            <span className="font-semibold text-slate-700">
+            <span className="font-semibold text-slate-700 dark:text-slate-200">
               Chronological Date • Tie-break by Sort Order
             </span>
           </div>
@@ -363,9 +363,9 @@ export const TimelineManagementPanel: React.FC<TimelineManagementPanelProps> = (
 
       {/* Error Banner */}
       {fetchError && (
-        <div className="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-900 text-xs flex items-center justify-between gap-3">
+        <div className="p-4 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800/70 text-rose-900 dark:text-rose-200 text-xs flex items-center justify-between gap-3">
           <div className="flex items-center gap-2">
-            <AlertCircle className="w-4 h-4 text-rose-600 shrink-0" />
+            <AlertCircle className="w-4 h-4 text-rose-600 dark:text-rose-400 shrink-0" />
             <span>
               <strong>Error loading milestones:</strong> {fetchError}
             </span>
@@ -380,56 +380,56 @@ export const TimelineManagementPanel: React.FC<TimelineManagementPanelProps> = (
       )}
 
       {/* Milestones List */}
-      <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs">
+      <div className="bg-white dark:bg-[#0E1B36] rounded-2xl border border-slate-200 dark:border-slate-700/80 overflow-hidden shadow-xs">
         {isLoading ? (
           <div className="p-12 text-center space-y-3">
-            <RefreshCw className="w-6 h-6 animate-spin text-[#0B2545] mx-auto" />
-            <p className="text-xs text-slate-500 font-medium">Loading competition timeline...</p>
+            <RefreshCw className="w-6 h-6 animate-spin text-brand-primary dark:text-blue-400 mx-auto" />
+            <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">Loading competition timeline...</p>
           </div>
         ) : !selectedCompetitionId ? (
           <div className="p-12 text-center space-y-2">
             <Calendar className="w-8 h-8 text-slate-400 mx-auto" />
-            <p className="text-sm font-bold text-slate-800">No Competition Selected</p>
-            <p className="text-xs text-slate-500">
+            <p className="text-sm font-bold text-slate-800 dark:text-white">No Competition Selected</p>
+            <p className="text-xs text-slate-500 dark:text-slate-400">
               Create a competition in Manage Competitions to start adding milestones.
             </p>
           </div>
         ) : milestones.length === 0 ? (
           <div className="p-12 text-center space-y-4">
-            <div className="w-12 h-12 rounded-2xl bg-slate-100 flex items-center justify-center mx-auto text-slate-400">
+            <div className="w-12 h-12 rounded-2xl bg-slate-100 dark:bg-[#132342] flex items-center justify-center mx-auto text-slate-400">
               <Clock className="w-6 h-6" />
             </div>
             <div className="space-y-1 max-w-sm mx-auto">
-              <h3 className="font-bold text-slate-800 text-sm">No Milestones Scheduled</h3>
-              <p className="text-xs text-slate-500">
+              <h3 className="font-bold text-slate-800 dark:text-white text-sm">No Milestones Scheduled</h3>
+              <p className="text-xs text-slate-500 dark:text-slate-400">
                 Add key dates and stages (e.g. Registration Closure, Memorial Submission, Oral Rounds) for{' '}
                 <strong>{selectedCompetition?.name}</strong>.
               </p>
             </div>
             <button
               onClick={handleOpenAdd}
-              className="inline-flex items-center gap-2 px-4 py-2 bg-[#0B2545] text-white text-xs font-bold rounded-xl hover:bg-[#133E7C] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-brand-primary dark:bg-blue-700 text-white text-xs font-bold rounded-xl hover:bg-brand-secondary dark:hover:bg-blue-600 transition-colors cursor-pointer"
             >
-              <Plus className="w-4 h-4 text-amber-400" />
+              <Plus className="w-4 h-4 text-brand-gold" />
               <span>Add First Milestone</span>
             </button>
           </div>
         ) : (
-          <div className="divide-y divide-slate-100">
+          <div className="divide-y divide-slate-100 dark:divide-slate-700/70">
             {milestones.map((m, idx) => (
               <div
                 key={m.id}
-                className="p-4 sm:p-5 hover:bg-slate-50/70 transition-colors flex flex-col lg:flex-row lg:items-center justify-between gap-4"
+                className="p-4 sm:p-5 hover:bg-slate-50/70 dark:hover:bg-[#152546] transition-colors flex flex-col lg:flex-row lg:items-center justify-between gap-4"
               >
                 <div className="flex items-start gap-3.5">
                   {/* Chronological index badge */}
-                  <div className="w-7 h-7 rounded-full bg-[#0B2545] text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
+                  <div className="w-7 h-7 rounded-full bg-brand-primary dark:bg-blue-700 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
                     {idx + 1}
                   </div>
 
                   <div className="space-y-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <h3 className="text-sm font-extrabold text-slate-900">{m.phase}</h3>
+                      <h3 className="text-sm font-extrabold text-slate-900 dark:text-white">{m.phase}</h3>
                       <span
                         className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider border ${getStatusBadge(
                           m.status
@@ -437,24 +437,24 @@ export const TimelineManagementPanel: React.FC<TimelineManagementPanelProps> = (
                       >
                         {m.status}
                       </span>
-                      <span className="text-[10px] font-mono text-slate-400">
+                      <span className="text-[10px] font-mono text-slate-400 dark:text-slate-500">
                         order: {m.sort_order}
                       </span>
                     </div>
 
-                    <p className="text-xs font-semibold text-[#0B2545]">
+                    <p className="text-xs font-semibold text-brand-primary dark:text-blue-300">
                       {m.milestone_date
                         ? formatDateDdmmyyyy(m.milestone_date)
                         : m.date_display || 'Date TBD'}
                       {m.milestone_date && (
-                        <span className="text-slate-400 font-mono text-[11px] ml-2">
+                        <span className="text-slate-400 dark:text-slate-500 font-mono text-[11px] ml-2">
                           (ISO: {m.milestone_date})
                         </span>
                       )}
                     </p>
 
                     {m.description && (
-                      <p className="text-xs text-slate-600 leading-relaxed max-w-2xl">
+                      <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
                         {m.description}
                       </p>
                     )}
@@ -468,7 +468,7 @@ export const TimelineManagementPanel: React.FC<TimelineManagementPanelProps> = (
                     value={m.status}
                     disabled={busyId === m.id}
                     onChange={(e) => handleQuickStatusChange(m, e.target.value as MilestoneStatus)}
-                    className="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-[11px] font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#0B2545] cursor-pointer"
+                    className="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-600 bg-white dark:bg-[#091326] text-[11px] font-semibold text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-500 cursor-pointer"
                     title="Change milestone status"
                   >
                     {MILESTONE_STATUSES.map((st) => (
@@ -479,12 +479,12 @@ export const TimelineManagementPanel: React.FC<TimelineManagementPanelProps> = (
                   </select>
 
                   {/* Order buttons */}
-                  <div className="inline-flex items-center rounded-lg border border-slate-200 bg-white overflow-hidden">
+                  <div className="inline-flex items-center rounded-lg border border-slate-200 dark:border-slate-600 bg-white dark:bg-[#132342] overflow-hidden">
                     <button
                       onClick={() => handleMove(idx, 'up')}
                       disabled={idx === 0 || busyId === m.id}
                       title="Move Earlier / Up"
-                      className="p-1.5 text-slate-600 hover:bg-slate-100 disabled:opacity-30 cursor-pointer"
+                      className="p-1.5 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#182C54] disabled:opacity-30 cursor-pointer"
                     >
                       <ArrowUp className="w-3.5 h-3.5" />
                     </button>
@@ -492,7 +492,7 @@ export const TimelineManagementPanel: React.FC<TimelineManagementPanelProps> = (
                       onClick={() => handleMove(idx, 'down')}
                       disabled={idx === milestones.length - 1 || busyId === m.id}
                       title="Move Later / Down"
-                      className="p-1.5 text-slate-600 hover:bg-slate-100 border-l border-slate-200 disabled:opacity-30 cursor-pointer"
+                      className="p-1.5 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#182C54] border-l border-slate-200 dark:border-slate-600 disabled:opacity-30 cursor-pointer"
                     >
                       <ArrowDown className="w-3.5 h-3.5" />
                     </button>
@@ -501,7 +501,7 @@ export const TimelineManagementPanel: React.FC<TimelineManagementPanelProps> = (
                   {/* Edit / Delete */}
                   <button
                     onClick={() => handleOpenEdit(m)}
-                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-slate-600 hover:text-amber-800 hover:bg-amber-50 border border-slate-200 bg-white font-semibold text-[11px] cursor-pointer"
+                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:text-amber-800 dark:hover:text-amber-300 hover:bg-amber-50 dark:hover:bg-amber-950/50 border border-slate-200 dark:border-slate-600 bg-white dark:bg-[#132342] font-semibold text-[11px] cursor-pointer"
                   >
                     <Edit2 className="w-3.5 h-3.5" />
                     <span>Edit</span>
@@ -512,7 +512,7 @@ export const TimelineManagementPanel: React.FC<TimelineManagementPanelProps> = (
                       setDeletingMilestone(m);
                       setDeleteError(null);
                     }}
-                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-slate-600 hover:text-rose-700 hover:bg-rose-50 border border-slate-200 bg-white font-semibold text-[11px] cursor-pointer"
+                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:text-rose-700 dark:hover:text-rose-300 hover:bg-rose-50 dark:hover:bg-rose-950/50 border border-slate-200 dark:border-slate-600 bg-white dark:bg-[#132342] font-semibold text-[11px] cursor-pointer"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                     <span>Delete</span>
@@ -528,11 +528,11 @@ export const TimelineManagementPanel: React.FC<TimelineManagementPanelProps> = (
       {/* ADD / EDIT MILESTONE MODAL                        */}
       {/* ================================================= */}
       {isModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-fadeIn overflow-y-auto">
-          <div className="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-lg w-full my-6 overflow-hidden">
-            <div className="bg-[#0B2545] text-white p-5 flex items-center justify-between">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 dark:bg-slate-950/75 backdrop-blur-xs animate-fadeIn overflow-y-auto">
+          <div className="bg-white dark:bg-[#0E1B36] rounded-2xl border border-slate-200 dark:border-slate-700/80 shadow-2xl max-w-lg w-full my-6 overflow-hidden">
+            <div className="bg-brand-primary dark:bg-[#071226] text-white p-5 flex items-center justify-between border-b border-transparent dark:border-slate-700/80">
               <div>
-                <span className="text-[10px] font-bold uppercase tracking-wider text-amber-300 bg-amber-400/20 px-2 py-0.5 rounded-full border border-amber-300/30">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-brand-gold bg-brand-gold/15 px-2 py-0.5 rounded-full border border-brand-gold/40">
                   Competition Timeline
                 </span>
                 <h3 className="text-lg font-extrabold mt-1">
@@ -541,22 +541,22 @@ export const TimelineManagementPanel: React.FC<TimelineManagementPanelProps> = (
               </div>
               <button
                 onClick={() => !isSaving && setIsModalOpen(false)}
-                className="p-1 rounded-lg text-slate-300 hover:text-white hover:bg-white/10"
+                className="p-1 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <form onSubmit={handleSaveSubmit} className="p-5 sm:p-6 space-y-4 text-xs">
+            <form onSubmit={handleSaveSubmit} className="p-5 sm:p-6 space-y-4 text-xs dark:text-slate-200">
               {formError && (
-                <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 flex items-start gap-2">
-                  <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+                <div className="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800/70 text-rose-800 dark:text-rose-200 flex items-start gap-2">
+                  <AlertCircle className="w-4 h-4 text-rose-600 dark:text-rose-400 shrink-0 mt-0.5" />
                   <span>{formError}</span>
                 </div>
               )}
 
               <div className="space-y-1">
-                <label className="block font-bold text-slate-700 uppercase tracking-wide">
+                <label className="block font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wide">
                   Competition <span className="text-rose-500">*</span>
                 </label>
                 <select
@@ -565,7 +565,7 @@ export const TimelineManagementPanel: React.FC<TimelineManagementPanelProps> = (
                     setFormData((prev) => ({ ...prev, competitionId: e.target.value }))
                   }
                   required
-                  className="w-full px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-xs"
+                  className="w-full px-3 py-2.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-[#091326] dark:text-slate-100 text-xs focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-500"
                 >
                   {competitions.map((c) => (
                     <option key={c.id} value={c.id}>
@@ -577,7 +577,7 @@ export const TimelineManagementPanel: React.FC<TimelineManagementPanelProps> = (
               </div>
 
               <div className="space-y-1">
-                <label className="block font-bold text-slate-700 uppercase tracking-wide">
+                <label className="block font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wide">
                   Phase / Milestone Title <span className="text-rose-500">*</span>
                 </label>
                 <input
@@ -586,13 +586,13 @@ export const TimelineManagementPanel: React.FC<TimelineManagementPanelProps> = (
                   onChange={(e) => setFormData((prev) => ({ ...prev, phase: e.target.value }))}
                   placeholder="e.g. Official Compromis Release / Memorials Due"
                   required
-                  className="w-full px-3 py-2.5 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#0B2545]"
+                  className="w-full px-3 py-2.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-[#091326] dark:text-slate-100 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-500"
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div className="space-y-1">
-                  <label className="block font-bold text-slate-700 uppercase tracking-wide">
+                  <label className="block font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wide">
                     Milestone Date (DD/MM/YYYY)
                   </label>
                   <DateInputDDMMYYYY
@@ -603,7 +603,7 @@ export const TimelineManagementPanel: React.FC<TimelineManagementPanelProps> = (
 
                 <div className="space-y-1">
                   <div className="flex items-center justify-between">
-                    <label className="block font-bold text-slate-700 uppercase tracking-wide">
+                    <label className="block font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wide">
                       Date Display Label
                     </label>
                     {formData.milestoneDate && (
@@ -615,7 +615,7 @@ export const TimelineManagementPanel: React.FC<TimelineManagementPanelProps> = (
                             dateDisplay: formatDisplayDate(prev.milestoneDate),
                           }))
                         }
-                        className="text-[10px] text-blue-700 font-semibold hover:underline"
+                        className="text-[10px] text-blue-700 dark:text-blue-400 font-semibold hover:underline cursor-pointer"
                       >
                         Auto-format
                       </button>
@@ -628,14 +628,14 @@ export const TimelineManagementPanel: React.FC<TimelineManagementPanelProps> = (
                       setFormData((prev) => ({ ...prev, dateDisplay: e.target.value }))
                     }
                     placeholder="e.g. 18/11/2026"
-                    className="w-full px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#0B2545]"
+                    className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-[#091326] dark:text-slate-100 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-500"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div className="space-y-1">
-                  <label className="block font-bold text-slate-700 uppercase tracking-wide">
+                  <label className="block font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wide">
                     Milestone Status <span className="text-rose-500">*</span>
                   </label>
                   <select
@@ -647,7 +647,7 @@ export const TimelineManagementPanel: React.FC<TimelineManagementPanelProps> = (
                       }))
                     }
                     required
-                    className="w-full px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#0B2545]"
+                    className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-[#091326] dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-500"
                   >
                     <option value="completed">completed</option>
                     <option value="current">current</option>
@@ -656,7 +656,7 @@ export const TimelineManagementPanel: React.FC<TimelineManagementPanelProps> = (
                 </div>
 
                 <div className="space-y-1">
-                  <label className="block font-bold text-slate-700 uppercase tracking-wide">
+                  <label className="block font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wide">
                     Sort Order (Tie-breaker)
                   </label>
                   <input
@@ -669,13 +669,13 @@ export const TimelineManagementPanel: React.FC<TimelineManagementPanelProps> = (
                         sortOrder: parseInt(e.target.value || '0', 10),
                       }))
                     }
-                    className="w-full px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#0B2545]"
+                    className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-[#091326] dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-500"
                   />
                 </div>
               </div>
 
               <div className="space-y-1">
-                <label className="block font-bold text-slate-700 uppercase tracking-wide">
+                <label className="block font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wide">
                   Description (Optional)
                 </label>
                 <textarea
@@ -685,32 +685,32 @@ export const TimelineManagementPanel: React.FC<TimelineManagementPanelProps> = (
                     setFormData((prev) => ({ ...prev, description: e.target.value }))
                   }
                   placeholder="Describe deliverables, submission requirements, or round details..."
-                  className="w-full px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#0B2545]"
+                  className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-[#091326] dark:text-slate-100 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-500"
                 />
               </div>
 
-              <div className="pt-3 border-t border-slate-200 flex items-center justify-end gap-2">
+              <div className="pt-3 border-t border-slate-200 dark:border-slate-700/80 flex items-center justify-end gap-2">
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(false)}
                   disabled={isSaving}
-                  className="px-4 py-2 font-semibold text-slate-600 hover:bg-slate-100 rounded-lg cursor-pointer"
+                  className="px-4 py-2 font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={isSaving}
-                  className="inline-flex items-center gap-1.5 px-5 py-2.5 bg-[#0B2545] hover:bg-[#133E7C] text-white font-bold rounded-lg cursor-pointer disabled:opacity-60"
+                  className="inline-flex items-center gap-1.5 px-5 py-2.5 bg-brand-primary dark:bg-blue-700 hover:bg-brand-secondary dark:hover:bg-blue-600 text-white font-bold rounded-lg cursor-pointer disabled:opacity-60"
                 >
                   {isSaving ? (
                     <>
-                      <Loader2 className="w-3.5 h-3.5 animate-spin text-amber-400" />
+                      <Loader2 className="w-3.5 h-3.5 animate-spin text-brand-gold" />
                       <span>Saving...</span>
                     </>
                   ) : (
                     <>
-                      <CheckCircle2 className="w-3.5 h-3.5 text-amber-400" />
+                      <CheckCircle2 className="w-3.5 h-3.5 text-brand-gold" />
                       <span>{editingMilestone ? 'Save Milestone' : 'Create Milestone'}</span>
                     </>
                   )}
@@ -725,44 +725,44 @@ export const TimelineManagementPanel: React.FC<TimelineManagementPanelProps> = (
       {/* DELETE MILESTONE CONFIRMATION                     */}
       {/* ================================================= */}
       {deletingMilestone && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-fadeIn">
-          <div className="bg-white rounded-2xl border border-rose-200 shadow-2xl max-w-md w-full overflow-hidden">
-            <div className="p-5 bg-rose-50 border-b border-rose-100 flex items-start justify-between gap-3">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 dark:bg-slate-950/75 backdrop-blur-xs animate-fadeIn">
+          <div className="bg-white dark:bg-[#0E1B36] rounded-2xl border border-rose-200 dark:border-rose-900/70 shadow-2xl max-w-md w-full overflow-hidden">
+            <div className="p-5 bg-rose-50 dark:bg-rose-950/50 border-b border-rose-100 dark:border-rose-900/60 flex items-start justify-between gap-3">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center border border-rose-200 shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-rose-100 dark:bg-rose-900/60 text-rose-700 dark:text-rose-300 flex items-center justify-center border border-rose-200 dark:border-rose-800/70 shrink-0">
                   <AlertTriangle className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="text-base font-extrabold text-rose-950">Delete Milestone</h3>
-                  <p className="text-xs text-rose-700">Permanent Timeline Removal</p>
+                  <h3 className="text-base font-extrabold text-rose-950 dark:text-rose-100">Delete Milestone</h3>
+                  <p className="text-xs text-rose-700 dark:text-rose-300">Permanent Timeline Removal</p>
                 </div>
               </div>
               <button
                 onClick={() => !isDeleting && setDeletingMilestone(null)}
-                className="text-slate-400 hover:text-slate-600 p-1 rounded-lg"
+                className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-1 rounded-lg cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <div className="p-5 space-y-3 text-xs text-slate-600">
+            <div className="p-5 space-y-3 text-xs text-slate-600 dark:text-slate-300">
               <p className="leading-relaxed">
                 Are you sure you want to remove the milestone{' '}
-                <strong className="text-slate-900">{deletingMilestone.phase}</strong>?
+                <strong className="text-slate-900 dark:text-white">{deletingMilestone.phase}</strong>?
               </p>
               {deleteError && (
-                <div className="p-3 rounded-lg bg-rose-50 border border-rose-200 text-rose-800">
+                <div className="p-3 rounded-lg bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800/70 text-rose-800 dark:text-rose-200">
                   {deleteError}
                 </div>
               )}
             </div>
 
-            <div className="p-4 bg-slate-50 border-t border-slate-200 flex items-center justify-end gap-2">
+            <div className="p-4 bg-slate-50 dark:bg-[#091326] border-t border-slate-200 dark:border-slate-700/80 flex items-center justify-end gap-2">
               <button
                 type="button"
                 onClick={() => setDeletingMilestone(null)}
                 disabled={isDeleting}
-                className="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-200 rounded-lg cursor-pointer"
+                className="px-4 py-2 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg cursor-pointer"
               >
                 Cancel
               </button>

@@ -85,26 +85,26 @@ export const ReopenExpiredEoiDialog: React.FC<ReopenExpiredEoiDialogProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-fadeIn"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 dark:bg-slate-950/75 backdrop-blur-xs animate-fadeIn"
       role="dialog"
       aria-modal="true"
       aria-labelledby="reopen-expired-eoi-title"
     >
-      <div className="bg-white rounded-2xl border border-amber-200 shadow-2xl max-w-md w-full overflow-hidden animate-scaleIn">
+      <div className="bg-white dark:bg-[#0E1B36] rounded-2xl border border-amber-200 dark:border-amber-800/70 shadow-2xl max-w-md w-full overflow-hidden animate-scaleIn">
         {/* Header */}
-        <div className="p-5 bg-amber-50 border-b border-amber-100 flex items-start justify-between gap-3">
+        <div className="p-5 bg-amber-50 dark:bg-amber-950/40 border-b border-amber-100 dark:border-amber-900/60 flex items-start justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0 border border-amber-200">
+            <div className="w-10 h-10 rounded-xl bg-amber-100 dark:bg-amber-900/60 text-amber-700 dark:text-amber-300 flex items-center justify-center shrink-0 border border-amber-200 dark:border-amber-800/70">
               <AlertTriangle className="w-5 h-5" />
             </div>
             <div>
               <h3
                 id="reopen-expired-eoi-title"
-                className="text-base font-extrabold text-amber-950"
+                className="text-base font-extrabold text-amber-950 dark:text-amber-100"
               >
                 Reopen Expired EOI Form
               </h3>
-              <p className="text-xs text-amber-800">{competitionName}</p>
+              <p className="text-xs text-amber-800 dark:text-amber-300">{competitionName}</p>
             </div>
           </div>
           <button
@@ -112,22 +112,22 @@ export const ReopenExpiredEoiDialog: React.FC<ReopenExpiredEoiDialogProps> = ({
             onClick={onClose}
             disabled={isSubmitting}
             aria-label="Close reopen dialog"
-            className="text-slate-400 hover:text-slate-600 p-1 rounded-lg transition-colors disabled:opacity-50 cursor-pointer disabled:cursor-not-allowed"
+            className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-1 rounded-lg transition-colors disabled:opacity-50 cursor-pointer disabled:cursor-not-allowed"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Body */}
-        <form onSubmit={handleSetNewDeadlineSubmit} className="p-6 space-y-4 text-xs text-slate-600">
-          <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 block">
+        <form onSubmit={handleSetNewDeadlineSubmit} className="p-6 space-y-4 text-xs text-slate-600 dark:text-slate-300">
+          <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-[#132342] border border-slate-200 dark:border-slate-700 space-y-1">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 block">
               Previous EOI Deadline Passed
             </span>
-            <p className="font-mono font-bold text-slate-900 text-xs">
+            <p className="font-mono font-bold text-slate-900 dark:text-white text-xs">
               {formattedExpired || 'Expired'}
             </p>
-            <p className="text-[11px] text-slate-600 leading-relaxed pt-1">
+            <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed pt-1">
               To reopen this Expression of Interest form, you must either set a{' '}
               <strong>new future deadline</strong> or{' '}
               <strong>explicitly clear the expired deadline</strong>.
@@ -135,12 +135,12 @@ export const ReopenExpiredEoiDialog: React.FC<ReopenExpiredEoiDialogProps> = ({
           </div>
 
           <div className="space-y-2.5">
-            <label className="block text-xs font-bold text-slate-800">
+            <label className="block text-xs font-bold text-slate-800 dark:text-slate-200">
               Option 1: Set a New Future Deadline (Africa/Lagos, UTC+1)
             </label>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <div>
-                <span className="block text-[10px] font-semibold text-slate-500 mb-1">
+                <span className="block text-[10px] font-semibold text-slate-500 dark:text-slate-400 mb-1">
                   Closing Date
                 </span>
                 <input
@@ -151,11 +151,11 @@ export const ReopenExpiredEoiDialog: React.FC<ReopenExpiredEoiDialogProps> = ({
                     setLocalError(null);
                   }}
                   disabled={isSubmitting}
-                  className="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0B2545]"
+                  className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-[#091326] text-xs text-slate-900 dark:text-slate-100 dark:[color-scheme:dark] focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-500"
                 />
               </div>
               <div>
-                <span className="block text-[10px] font-semibold text-slate-500 mb-1">
+                <span className="block text-[10px] font-semibold text-slate-500 dark:text-slate-400 mb-1">
                   Closing Time (WAT)
                 </span>
                 <input
@@ -166,7 +166,7 @@ export const ReopenExpiredEoiDialog: React.FC<ReopenExpiredEoiDialogProps> = ({
                     setLocalError(null);
                   }}
                   disabled={isSubmitting}
-                  className="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0B2545]"
+                  className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-[#091326] text-xs text-slate-900 dark:text-slate-100 dark:[color-scheme:dark] focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-500"
                 />
               </div>
             </div>
@@ -191,31 +191,31 @@ export const ReopenExpiredEoiDialog: React.FC<ReopenExpiredEoiDialogProps> = ({
           </div>
 
           <div className="relative flex items-center py-1">
-            <div className="flex-grow border-t border-slate-200" />
-            <span className="shrink mx-3 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+            <div className="flex-grow border-t border-slate-200 dark:border-slate-700" />
+            <span className="shrink mx-3 text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">
               Or
             </span>
-            <div className="flex-grow border-t border-slate-200" />
+            <div className="flex-grow border-t border-slate-200 dark:border-slate-700" />
           </div>
 
           <div className="space-y-2">
-            <label className="block text-xs font-bold text-slate-800">
+            <label className="block text-xs font-bold text-slate-800 dark:text-slate-200">
               Option 2: Clear Deadline &amp; Reopen Indefinitely
             </label>
             <button
               type="button"
               onClick={handleClearAndReopen}
               disabled={isSubmitting}
-              className="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#0B2545] hover:bg-[#133E7C] text-white font-bold text-xs shadow-2xs transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-brand-primary dark:bg-blue-700 hover:bg-brand-secondary dark:hover:bg-blue-600 text-white font-bold text-xs shadow-2xs transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              <Trash2 className="w-3.5 h-3.5 text-amber-400" />
+              <Trash2 className="w-3.5 h-3.5 text-brand-gold" />
               <Unlock className="w-3.5 h-3.5" />
               <span>Clear Expired Deadline &amp; Reopen</span>
             </button>
           </div>
 
           {displayedError && (
-            <div className="p-3 rounded-lg bg-rose-50 border border-rose-200 text-rose-800 text-xs leading-relaxed">
+            <div className="p-3 rounded-lg bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800/70 text-rose-800 dark:text-rose-200 text-xs leading-relaxed">
               {displayedError}
             </div>
           )}
@@ -225,7 +225,7 @@ export const ReopenExpiredEoiDialog: React.FC<ReopenExpiredEoiDialogProps> = ({
               type="button"
               onClick={onClose}
               disabled={isSubmitting}
-              className="px-4 py-2 text-xs font-semibold text-slate-600 hover:text-slate-800 hover:bg-slate-200 rounded-lg transition-colors cursor-pointer disabled:opacity-50"
+              className="px-4 py-2 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-800 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg transition-colors cursor-pointer disabled:opacity-50"
             >
               Cancel
             </button>

@@ -148,39 +148,39 @@ export const CompetitionsListView: React.FC<CompetitionsListViewProps> = ({
   return (
     <div className="space-y-6 animate-fadeIn">
       {/* Header section */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-2 border-b border-slate-200">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-2 border-b border-slate-200 dark:border-slate-800">
         <div>
-          <div className="flex items-center gap-2 text-xs font-bold text-[#0B2545] uppercase tracking-wider mb-1">
-            <Trophy className="w-4 h-4 text-amber-500" />
+          <div className="flex items-center gap-2 text-xs font-bold text-brand-primary dark:text-blue-400 uppercase tracking-wider mb-1">
+            <Trophy className="w-4 h-4 text-brand-secondary dark:text-blue-400" />
             <span>Official University Roster</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0B2545] tracking-tight">
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-brand-primary dark:text-white tracking-tight">
             All Competitions
           </h1>
-          <p className="text-sm text-slate-500 mt-1 max-w-2xl">
+          <p className="text-sm text-slate-500 dark:text-slate-400 mt-1 max-w-2xl">
             Browse, filter, and review details for all legal moot courts and academic advocacy competitions available to University of Uyo law students and delegations.
           </p>
         </div>
 
         <div className="flex items-center gap-2 self-start md:self-auto">
           {/* Format toggle: Table vs Card */}
-          <div className="inline-flex rounded-lg border border-slate-200 bg-white p-0.5 text-xs font-semibold shadow-2xs">
+          <div className="inline-flex rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#0E1B36] p-0.5 text-xs font-semibold shadow-2xs">
             <button
               onClick={() => setViewFormat('table')}
-              className={`px-3 py-1.5 rounded-md transition-all ${
+              className={`px-3 py-1.5 rounded-md transition-all cursor-pointer ${
                 viewFormat === 'table'
-                  ? 'bg-[#0B2545] text-white'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-brand-primary dark:bg-blue-700 text-white'
+                  : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
               Table View
             </button>
             <button
               onClick={() => setViewFormat('cards')}
-              className={`px-3 py-1.5 rounded-md transition-all ${
+              className={`px-3 py-1.5 rounded-md transition-all cursor-pointer ${
                 viewFormat === 'cards'
-                  ? 'bg-[#0B2545] text-white'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-brand-primary dark:bg-blue-700 text-white'
+                  : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
               Card View
@@ -190,7 +190,7 @@ export const CompetitionsListView: React.FC<CompetitionsListViewProps> = ({
       </div>
 
       {/* Search Bar & Filters Controls Bar */}
-      <div className="bg-white p-4 sm:p-5 rounded-xl border border-slate-200 shadow-xs space-y-4">
+      <div className="bg-white dark:bg-[#0E1B36] p-4 sm:p-5 rounded-xl border border-slate-200 dark:border-slate-700/80 shadow-xs space-y-4">
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
           {/* Search Input */}
           <div className="relative flex-1">
@@ -200,12 +200,12 @@ export const CompetitionsListView: React.FC<CompetitionsListViewProps> = ({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search by competition name, abbreviation, edition..."
-              className="w-full pl-10 pr-4 py-2.5 text-sm rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#0B2545] focus:border-transparent bg-slate-50/50 hover:bg-white transition-colors"
+              className="w-full pl-10 pr-4 py-2.5 text-sm rounded-lg border border-slate-200 dark:border-slate-600 focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-500 focus:border-transparent bg-slate-50/50 dark:bg-[#091326] hover:bg-white dark:hover:bg-[#0B1730] text-slate-900 dark:text-slate-100 placeholder:text-slate-400 transition-colors"
             />
             {searchQuery && (
               <button
                 onClick={() => setSearchQuery('')}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-medium text-slate-400 hover:text-slate-700 bg-slate-100 px-1.5 py-0.5 rounded"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-medium text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded cursor-pointer"
               >
                 Clear
               </button>
@@ -219,7 +219,7 @@ export const CompetitionsListView: React.FC<CompetitionsListViewProps> = ({
               aria-label="Filter by category"
               value={categoryFilter}
               onChange={(e) => setCategoryFilter(e.target.value)}
-              className="w-full sm:w-48 pl-8 pr-3 py-2 text-xs font-semibold rounded-lg border border-slate-200 bg-slate-50/50 hover:bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#0B2545]"
+              className="w-full sm:w-48 pl-8 pr-3 py-2 text-xs font-semibold rounded-lg border border-slate-200 dark:border-slate-600 bg-slate-50/50 dark:bg-[#091326] hover:bg-white dark:hover:bg-[#0B1730] text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-500"
             >
               <option value="all">All Categories</option>
               {categoryOptions.map((cat) => (
@@ -231,76 +231,76 @@ export const CompetitionsListView: React.FC<CompetitionsListViewProps> = ({
           </div>
 
           {/* Registration Status Filter Tabs */}
-          <div className="flex items-center gap-1.5 bg-slate-100/90 p-1 rounded-lg shrink-0 overflow-x-auto">
+          <div className="flex items-center gap-1.5 bg-slate-100/90 dark:bg-[#091326] p-1 rounded-lg shrink-0 overflow-x-auto border border-transparent dark:border-slate-800">
             <button
               onClick={() => setStatusFilter('all')}
-              className={`px-3 py-1.5 rounded-md text-xs font-bold transition-all whitespace-nowrap ${
+              className={`px-3 py-1.5 rounded-md text-xs font-bold transition-all whitespace-nowrap cursor-pointer ${
                 statusFilter === 'all'
-                  ? 'bg-white text-[#0B2545] shadow-xs'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-white dark:bg-[#16294D] text-brand-primary dark:text-white shadow-xs'
+                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
               }`}
             >
               All ({publishedCompetitions.length})
             </button>
             <button
               onClick={() => setStatusFilter('registered')}
-              className={`px-3 py-1.5 rounded-md text-xs font-bold inline-flex items-center gap-1 transition-all whitespace-nowrap ${
+              className={`px-3 py-1.5 rounded-md text-xs font-bold inline-flex items-center gap-1 transition-all whitespace-nowrap cursor-pointer ${
                 statusFilter === 'registered'
-                  ? 'bg-white text-emerald-800 shadow-xs'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-white dark:bg-[#16294D] text-emerald-800 dark:text-emerald-300 shadow-xs'
+                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
               }`}
             >
-              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
               <span>Registered ({totalRegistered})</span>
             </button>
             <button
               onClick={() => setStatusFilter('not-registered')}
-              className={`px-3 py-1.5 rounded-md text-xs font-bold inline-flex items-center gap-1 transition-all whitespace-nowrap ${
+              className={`px-3 py-1.5 rounded-md text-xs font-bold inline-flex items-center gap-1 transition-all whitespace-nowrap cursor-pointer ${
                 statusFilter === 'not-registered'
-                  ? 'bg-white text-slate-800 shadow-xs'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-white dark:bg-[#16294D] text-slate-800 dark:text-slate-100 shadow-xs'
+                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
               }`}
             >
-              <XCircle className="w-3.5 h-3.5 text-slate-400" />
+              <XCircle className="w-3.5 h-3.5 text-slate-400 dark:text-slate-500" />
               <span>Not Registered ({totalNotRegistered})</span>
             </button>
           </div>
         </div>
 
         {/* Status bar info */}
-        <div className="flex items-center justify-between text-xs text-slate-500 pt-2 border-t border-slate-100 flex-wrap gap-2">
+        <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 pt-2 border-t border-slate-100 dark:border-slate-800 flex-wrap gap-2">
           <div className="flex items-center gap-2 flex-wrap">
-            <span>Showing <strong className="text-slate-800">{filteredCompetitions.length}</strong> of {publishedCompetitions.length} competitions</span>
+            <span>Showing <strong className="text-slate-800 dark:text-slate-100">{filteredCompetitions.length}</strong> of {publishedCompetitions.length} competitions</span>
             {searchQuery && (
-              <span className="text-amber-700 font-medium">
+              <span className="text-amber-700 dark:text-amber-400 font-medium">
                 (filtered by &ldquo;{searchQuery}&rdquo;)
               </span>
             )}
             {categoryFilter !== 'all' && (
-              <span className="text-[#0B2545] font-semibold">
+              <span className="text-brand-primary dark:text-blue-400 font-semibold">
                 • Category: {categoryFilter}
               </span>
             )}
           </div>
           <div className="flex items-center gap-2 text-xs">
-            <span className="text-slate-400">Sort:</span>
+            <span className="text-slate-400 dark:text-slate-500">Sort:</span>
             <button
               onClick={() => handleSortToggle('name')}
-              className={`hover:text-[#0B2545] font-semibold ${sortField === 'name' ? 'text-[#0B2545] underline' : 'text-slate-600'}`}
+              className={`hover:text-brand-primary dark:hover:text-blue-300 font-semibold cursor-pointer ${sortField === 'name' ? 'text-brand-primary dark:text-blue-400 underline' : 'text-slate-600 dark:text-slate-400'}`}
             >
               Name {sortField === 'name' && (sortOrder === 'asc' ? '↑' : '↓')}
             </button>
             <span>•</span>
             <button
               onClick={() => handleSortToggle('regDeadline')}
-              className={`hover:text-[#0B2545] font-semibold ${sortField === 'regDeadline' ? 'text-[#0B2545] underline' : 'text-slate-600'}`}
+              className={`hover:text-brand-primary dark:hover:text-blue-300 font-semibold cursor-pointer ${sortField === 'regDeadline' ? 'text-brand-primary dark:text-blue-400 underline' : 'text-slate-600 dark:text-slate-400'}`}
             >
               Reg Deadline {sortField === 'regDeadline' && (sortOrder === 'asc' ? '↑' : '↓')}
             </button>
             <span>•</span>
             <button
               onClick={() => handleSortToggle('memDeadline')}
-              className={`hover:text-[#0B2545] font-semibold ${sortField === 'memDeadline' ? 'text-[#0B2545] underline' : 'text-slate-600'}`}
+              className={`hover:text-brand-primary dark:hover:text-blue-300 font-semibold cursor-pointer ${sortField === 'memDeadline' ? 'text-brand-primary dark:text-blue-400 underline' : 'text-slate-600 dark:text-slate-400'}`}
             >
               Memorial Deadline {sortField === 'memDeadline' && (sortOrder === 'asc' ? '↑' : '↓')}
             </button>
@@ -310,14 +310,14 @@ export const CompetitionsListView: React.FC<CompetitionsListViewProps> = ({
 
       {/* Main Table View */}
       {viewFormat === 'table' ? (
-        <div className="bg-white rounded-xl border border-slate-200 shadow-xs overflow-hidden">
+        <div className="bg-white dark:bg-[#0E1B36] rounded-xl border border-slate-200 dark:border-slate-700/80 shadow-xs overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="bg-slate-50/90 text-slate-700 text-xs uppercase tracking-wider font-bold border-b border-slate-200">
+                <tr className="bg-slate-50/90 dark:bg-[#132342] text-slate-700 dark:text-slate-300 text-xs uppercase tracking-wider font-bold border-b border-slate-200 dark:border-slate-700">
                   <th
                     scope="col"
-                    className="py-3.5 px-4 sm:px-6 cursor-pointer hover:bg-slate-100 transition-colors"
+                    className="py-3.5 px-4 sm:px-6 cursor-pointer hover:bg-slate-100 dark:hover:bg-[#192D55] transition-colors"
                     onClick={() => handleSortToggle('name')}
                   >
                     <div className="flex items-center gap-1.5">
@@ -330,7 +330,7 @@ export const CompetitionsListView: React.FC<CompetitionsListViewProps> = ({
                   </th>
                   <th
                     scope="col"
-                    className="py-3.5 px-3 cursor-pointer hover:bg-slate-100 transition-colors"
+                    className="py-3.5 px-3 cursor-pointer hover:bg-slate-100 dark:hover:bg-[#192D55] transition-colors"
                     onClick={() => handleSortToggle('edition')}
                   >
                     <div className="flex items-center gap-1.5">
@@ -340,7 +340,7 @@ export const CompetitionsListView: React.FC<CompetitionsListViewProps> = ({
                   </th>
                   <th
                     scope="col"
-                    className="py-3.5 px-3 cursor-pointer hover:bg-slate-100 transition-colors"
+                    className="py-3.5 px-3 cursor-pointer hover:bg-slate-100 dark:hover:bg-[#192D55] transition-colors"
                     onClick={() => handleSortToggle('regDeadline')}
                   >
                     <div className="flex items-center gap-1.5">
@@ -350,7 +350,7 @@ export const CompetitionsListView: React.FC<CompetitionsListViewProps> = ({
                   </th>
                   <th
                     scope="col"
-                    className="py-3.5 px-3 cursor-pointer hover:bg-slate-100 transition-colors"
+                    className="py-3.5 px-3 cursor-pointer hover:bg-slate-100 dark:hover:bg-[#192D55] transition-colors"
                     onClick={() => handleSortToggle('memDeadline')}
                   >
                     <div className="flex items-center gap-1.5">
@@ -369,19 +369,19 @@ export const CompetitionsListView: React.FC<CompetitionsListViewProps> = ({
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 text-sm">
+              <tbody className="divide-y divide-slate-100 dark:divide-slate-800 text-sm">
                 {filteredCompetitions.length === 0 ? (
                   <tr>
-                    <td colSpan={8} className="py-12 text-center text-slate-500">
+                    <td colSpan={8} className="py-12 text-center text-slate-500 dark:text-slate-400">
                       <div className="max-w-sm mx-auto space-y-2">
-                        <Trophy className="w-8 h-8 text-slate-300 mx-auto" />
-                        <p className="font-semibold text-slate-800">No competitions found</p>
-                        <p className="text-xs text-slate-500">
+                        <Trophy className="w-8 h-8 text-slate-300 dark:text-slate-600 mx-auto" />
+                        <p className="font-semibold text-slate-800 dark:text-slate-100">No competitions found</p>
+                        <p className="text-xs text-slate-500 dark:text-slate-400">
                           Try adjusting your search criteria or resetting the registration status filter.
                         </p>
                         <button
                           onClick={resetFilters}
-                          className="mt-2 text-xs font-bold text-[#0B2545] hover:underline"
+                          className="mt-2 text-xs font-bold text-brand-primary dark:text-blue-400 hover:underline cursor-pointer"
                         >
                           Reset Filters
                         </button>
@@ -393,19 +393,19 @@ export const CompetitionsListView: React.FC<CompetitionsListViewProps> = ({
                     <tr
                       key={comp.id}
                       onClick={() => onSelectCompetition(comp)}
-                      className="hover:bg-blue-50/40 transition-colors cursor-pointer group"
+                      className="hover:bg-blue-50/40 dark:hover:bg-[#152546] transition-colors cursor-pointer group"
                     >
                       {/* Column 1: Competition Name */}
                       <td className="py-4 px-4 sm:px-6">
                         <div className="flex items-start gap-3">
-                          <div className="w-8 h-8 rounded-lg bg-blue-50 text-[#0B2545] flex items-center justify-center shrink-0 border border-blue-100/80 group-hover:bg-[#0B2545] group-hover:text-white transition-colors">
+                          <div className="w-8 h-8 rounded-lg bg-blue-50 dark:bg-blue-950/60 text-brand-primary dark:text-blue-400 flex items-center justify-center shrink-0 border border-blue-100/80 dark:border-blue-800/70 group-hover:bg-brand-primary dark:group-hover:bg-blue-600 group-hover:text-white transition-colors">
                             <Trophy className="w-4 h-4" />
                           </div>
                           <div>
-                            <span className="font-bold text-slate-900 group-hover:text-[#0B2545] transition-colors leading-snug block">
+                            <span className="font-bold text-slate-900 dark:text-white group-hover:text-brand-primary dark:group-hover:text-blue-300 transition-colors leading-snug block">
                               {comp.name}
                             </span>
-                            <span className="text-xs text-slate-500 font-medium block mt-0.5 line-clamp-1 max-w-md">
+                            <span className="text-xs text-slate-500 dark:text-slate-400 font-medium block mt-0.5 line-clamp-1 max-w-md">
                               {comp.fullName}
                             </span>
                           </div>
@@ -413,29 +413,29 @@ export const CompetitionsListView: React.FC<CompetitionsListViewProps> = ({
                       </td>
 
                       {/* Column 2: Abbreviation */}
-                      <td className="py-4 px-3 font-semibold text-slate-800 whitespace-nowrap">
-                        <span className="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-xs font-mono font-bold border border-slate-200">
+                      <td className="py-4 px-3 font-semibold text-slate-800 dark:text-slate-200 whitespace-nowrap">
+                        <span className="px-2 py-0.5 rounded bg-slate-100 dark:bg-[#152546] text-slate-700 dark:text-blue-300 text-xs font-mono font-bold border border-slate-200 dark:border-slate-700">
                           {comp.abbreviation}
                         </span>
                       </td>
 
                       {/* Column 3: Edition */}
-                      <td className="py-4 px-3 text-slate-600 text-xs whitespace-nowrap font-medium">
+                      <td className="py-4 px-3 text-slate-600 dark:text-slate-300 text-xs whitespace-nowrap font-medium">
                         {comp.edition}
                       </td>
 
                       {/* Column 4: Registration Deadline */}
                       <td className="py-4 px-3 whitespace-nowrap">
-                        <div className="flex items-center gap-1.5 text-xs font-medium text-slate-800">
-                          <Calendar className="w-3.5 h-3.5 text-amber-600 shrink-0" />
+                        <div className="flex items-center gap-1.5 text-xs font-medium text-slate-800 dark:text-slate-200">
+                          <Calendar className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400 shrink-0" />
                           <span>{comp.registrationDeadline}</span>
                         </div>
                       </td>
 
                       {/* Column 5: Memorial/Brief Deadline */}
                       <td className="py-4 px-3 whitespace-nowrap">
-                        <div className="flex items-center gap-1.5 text-xs font-medium text-slate-800">
-                          <FileText className="w-3.5 h-3.5 text-indigo-600 shrink-0" />
+                        <div className="flex items-center gap-1.5 text-xs font-medium text-slate-800 dark:text-slate-200">
+                          <FileText className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400 shrink-0" />
                           <span>{comp.memorialDeadline}</span>
                         </div>
                       </td>
@@ -455,8 +455,8 @@ export const CompetitionsListView: React.FC<CompetitionsListViewProps> = ({
                             <span
                               className={`inline-flex items-center gap-1.5 text-xs px-2.5 py-0.5 rounded-full font-semibold border ${
                                 eoiCurrentlyOpen
-                                  ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
-                                  : 'bg-slate-100 text-slate-600 border-slate-200'
+                                  ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800/70'
+                                  : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-700'
                               }`}
                             >
                               {eoiCurrentlyOpen ? 'EOI Open' : 'EOI Closed'}
@@ -472,7 +472,7 @@ export const CompetitionsListView: React.FC<CompetitionsListViewProps> = ({
                             e.stopPropagation();
                             onSelectCompetition(comp);
                           }}
-                          className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0B2545] hover:text-white hover:bg-[#0B2545] px-3 py-1.5 rounded-lg border border-slate-200 hover:border-[#0B2545] transition-all duration-150 cursor-pointer shadow-2xs"
+                          className="inline-flex items-center gap-1.5 text-xs font-bold text-brand-primary dark:text-blue-300 hover:text-white hover:bg-brand-primary dark:hover:bg-blue-700 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:border-brand-primary dark:hover:border-blue-600 transition-all duration-150 cursor-pointer shadow-2xs"
                         >
                           <span>View Details</span>
                           <ChevronRight className="w-3.5 h-3.5" />
@@ -486,16 +486,16 @@ export const CompetitionsListView: React.FC<CompetitionsListViewProps> = ({
           </div>
         </div>
       ) : filteredCompetitions.length === 0 ? (
-        <div className="bg-white rounded-xl border border-slate-200 p-12 text-center text-slate-500 shadow-xs">
+        <div className="bg-white dark:bg-[#0E1B36] rounded-xl border border-slate-200 dark:border-slate-700/80 p-12 text-center text-slate-500 dark:text-slate-400 shadow-xs">
           <div className="max-w-sm mx-auto space-y-2">
-            <Trophy className="w-8 h-8 text-slate-300 mx-auto" />
-            <p className="font-semibold text-slate-800">No competitions found</p>
-            <p className="text-xs text-slate-500">
+            <Trophy className="w-8 h-8 text-slate-300 dark:text-slate-600 mx-auto" />
+            <p className="font-semibold text-slate-800 dark:text-slate-100">No competitions found</p>
+            <p className="text-xs text-slate-500 dark:text-slate-400">
               Try adjusting your search criteria, category filter, or registration status filter.
             </p>
             <button
               onClick={resetFilters}
-              className="mt-2 text-xs font-bold text-[#0B2545] hover:underline"
+              className="mt-2 text-xs font-bold text-brand-primary dark:text-blue-400 hover:underline cursor-pointer"
             >
               Reset Filters
             </button>
@@ -508,18 +508,18 @@ export const CompetitionsListView: React.FC<CompetitionsListViewProps> = ({
             <div
               key={comp.id}
               onClick={() => onSelectCompetition(comp)}
-              className="bg-white rounded-xl border border-slate-200 p-5 shadow-xs hover:shadow-md hover:border-slate-300 transition-all cursor-pointer flex flex-col justify-between group"
+              className="bg-white dark:bg-[#0E1B36] rounded-xl border border-slate-200 dark:border-slate-700/80 p-5 shadow-xs hover:shadow-md hover:border-slate-300 dark:hover:border-blue-500/60 transition-all cursor-pointer flex flex-col justify-between group"
             >
               <div>
                 <div className="flex items-start justify-between gap-3 mb-3">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-mono text-xs font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-200">
+                    <span className="font-mono text-xs font-bold px-2 py-0.5 rounded bg-slate-100 dark:bg-[#152546] text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">
                       {comp.abbreviation}
                     </span>
-                    <span className="text-[11px] font-semibold px-2 py-0.5 rounded bg-blue-50 text-[#0B2545] border border-blue-100">
+                    <span className="text-[11px] font-semibold px-2 py-0.5 rounded bg-blue-50 dark:bg-blue-950/60 text-brand-primary dark:text-blue-300 border border-blue-100 dark:border-blue-800/70">
                       {comp.category}
                     </span>
-                    <span className="text-xs text-slate-500 font-medium">
+                    <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">
                       {comp.edition}
                     </span>
                   </div>
@@ -532,13 +532,13 @@ export const CompetitionsListView: React.FC<CompetitionsListViewProps> = ({
                         <span
                           className={`inline-flex items-center gap-1.5 text-xs px-2.5 py-0.5 rounded-full font-semibold border shadow-xs ${
                             eoiCurrentlyOpen
-                              ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
-                              : 'bg-slate-100 text-slate-600 border-slate-200'
+                              ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800/70'
+                              : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-700'
                           }`}
                         >
                           {eoiCurrentlyOpen ? (
                             <>
-                              <span className="w-1.5 h-1.5 rounded-full bg-emerald-600" />
+                              <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 dark:bg-emerald-400" />
                               <span>EOI Open</span>
                             </>
                           ) : (
@@ -551,16 +551,16 @@ export const CompetitionsListView: React.FC<CompetitionsListViewProps> = ({
                   </div>
                 </div>
 
-                <h3 className="font-bold text-base text-slate-900 group-hover:text-[#0B2545] transition-colors line-clamp-2 leading-snug">
+                <h3 className="font-bold text-base text-slate-900 dark:text-white group-hover:text-brand-primary dark:group-hover:text-blue-300 transition-colors line-clamp-2 leading-snug">
                   {comp.name}
                 </h3>
-                <p className="text-xs text-slate-500 line-clamp-2 mt-2 leading-relaxed">
+                <p className="text-xs text-slate-500 dark:text-slate-400 line-clamp-2 mt-2 leading-relaxed">
                   {comp.description}
                 </p>
 
                 {(comp.benefits || []).length > 0 && (
-                  <div className="mt-3 pt-2.5 border-t border-slate-100 space-y-1.5">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-amber-800 flex items-center gap-1">
+                  <div className="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800 space-y-1.5">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300 flex items-center gap-1">
                       <Sparkles className="w-3 h-3 text-amber-500" />
                       <span>What You Stand to Gain</span>
                     </span>
@@ -568,13 +568,13 @@ export const CompetitionsListView: React.FC<CompetitionsListViewProps> = ({
                       {(comp.benefits || []).slice(0, 3).map((benefit, idx) => (
                         <span
                           key={idx}
-                          className="text-[11px] font-medium px-2 py-0.5 rounded-md bg-amber-50 text-amber-900 border border-amber-200/80 line-clamp-1 max-w-[220px]"
+                          className="text-[11px] font-medium px-2 py-0.5 rounded-md bg-amber-50 dark:bg-amber-950/40 text-amber-900 dark:text-amber-200 border border-amber-200/80 dark:border-amber-800/60 line-clamp-1 max-w-[220px]"
                         >
                           {benefit}
                         </span>
                       ))}
                       {(comp.benefits || []).length > 3 && (
-                        <span className="text-[11px] font-semibold text-slate-500 px-1.5 py-0.5">
+                        <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 px-1.5 py-0.5">
                           +{(comp.benefits || []).length - 3} more
                         </span>
                       )}
@@ -583,31 +583,31 @@ export const CompetitionsListView: React.FC<CompetitionsListViewProps> = ({
                 )}
               </div>
 
-              <div className="mt-4 pt-3 border-t border-slate-100 space-y-2">
+              <div className="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 space-y-2">
                 <div className="grid grid-cols-2 gap-2 text-xs">
-                  <div className="bg-amber-50/60 p-2 rounded-lg border border-amber-100">
-                    <span className="text-[10px] uppercase font-bold text-amber-900 block">
+                  <div className="bg-amber-50/60 dark:bg-amber-950/35 p-2 rounded-lg border border-amber-100 dark:border-amber-800/50">
+                    <span className="text-[10px] uppercase font-bold text-amber-900 dark:text-amber-300 block">
                       Reg Deadline
                     </span>
-                    <span className="font-semibold text-slate-800 text-xs">
+                    <span className="font-semibold text-slate-800 dark:text-slate-200 text-xs">
                       {comp.registrationDeadline}
                     </span>
                   </div>
-                  <div className="bg-indigo-50/60 p-2 rounded-lg border border-indigo-100">
-                    <span className="text-[10px] uppercase font-bold text-indigo-900 block">
+                  <div className="bg-indigo-50/60 dark:bg-indigo-950/35 p-2 rounded-lg border border-indigo-100 dark:border-indigo-800/50">
+                    <span className="text-[10px] uppercase font-bold text-indigo-900 dark:text-indigo-300 block">
                       Memorial Deadline
                     </span>
-                    <span className="font-semibold text-slate-800 text-xs">
+                    <span className="font-semibold text-slate-800 dark:text-slate-200 text-xs">
                       {comp.memorialDeadline}
                     </span>
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between text-xs text-slate-500 pt-1">
+                <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 pt-1">
                   <span className="truncate max-w-[200px]">
                     Finals: {comp.finalRoundsLocation}
                   </span>
-                  <span className="font-bold text-[#0B2545] group-hover:underline flex items-center gap-1">
+                  <span className="font-bold text-brand-primary dark:text-blue-400 group-hover:underline flex items-center gap-1">
                     Details <ChevronRight className="w-3.5 h-3.5" />
                   </span>
                 </div>

@@ -51,37 +51,37 @@ const EVENT_TYPE_STYLES: Record<
 > = {
   Registration: {
     dot: 'bg-amber-500',
-    badge: 'bg-amber-50 text-amber-900 border-amber-200 font-bold',
-    chip: 'bg-amber-100 text-amber-900 border-amber-200',
+    badge: 'bg-amber-50 dark:bg-amber-950/60 text-amber-900 dark:text-amber-300 border-amber-200 dark:border-amber-800/70 font-bold',
+    chip: 'bg-amber-100 dark:bg-amber-950/70 text-amber-900 dark:text-amber-200 border-amber-200 dark:border-amber-800/70',
     filterActive: 'bg-amber-500 text-white shadow-xs',
     label: 'Registration',
   },
   Memorial: {
     dot: 'bg-indigo-600',
-    badge: 'bg-indigo-50 text-indigo-900 border-indigo-200 font-bold',
-    chip: 'bg-indigo-100 text-indigo-900 border-indigo-200',
+    badge: 'bg-indigo-50 dark:bg-indigo-950/60 text-indigo-900 dark:text-indigo-300 border-indigo-200 dark:border-indigo-800/70 font-bold',
+    chip: 'bg-indigo-100 dark:bg-indigo-950/70 text-indigo-900 dark:text-indigo-200 border-indigo-200 dark:border-indigo-800/70',
     filterActive: 'bg-indigo-600 text-white shadow-xs',
     label: 'Memorial / Brief',
   },
   'National Rounds': {
     dot: 'bg-sky-600',
-    badge: 'bg-sky-50 text-sky-900 border-sky-200 font-bold',
-    chip: 'bg-sky-100 text-sky-900 border-sky-200',
+    badge: 'bg-sky-50 dark:bg-sky-950/60 text-sky-900 dark:text-sky-300 border-sky-200 dark:border-sky-800/70 font-bold',
+    chip: 'bg-sky-100 dark:bg-sky-950/70 text-sky-900 dark:text-sky-200 border-sky-200 dark:border-sky-800/70',
     filterActive: 'bg-sky-600 text-white shadow-xs',
     label: 'National Rounds',
   },
   'Final Rounds': {
     dot: 'bg-emerald-600',
-    badge: 'bg-emerald-50 text-emerald-900 border-emerald-200 font-bold',
-    chip: 'bg-emerald-100 text-emerald-900 border-emerald-200',
+    badge: 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-900 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800/70 font-bold',
+    chip: 'bg-emerald-100 dark:bg-emerald-950/70 text-emerald-900 dark:text-emerald-200 border-emerald-200 dark:border-emerald-800/70',
     filterActive: 'bg-emerald-600 text-white shadow-xs',
     label: 'Final Rounds',
   },
   Milestone: {
-    dot: 'bg-[#0B2545]',
-    badge: 'bg-slate-100 text-[#0B2545] border-slate-300 font-bold',
-    chip: 'bg-slate-100 text-[#0B2545] border-slate-300',
-    filterActive: 'bg-[#0B2545] text-white shadow-xs',
+    dot: 'bg-brand-primary dark:bg-blue-400',
+    badge: 'bg-slate-100 dark:bg-blue-950/60 text-brand-primary dark:text-blue-300 border-slate-300 dark:border-blue-800/70 font-bold',
+    chip: 'bg-slate-100 dark:bg-blue-950/70 text-brand-primary dark:text-blue-200 border-slate-300 dark:border-blue-800/70',
+    filterActive: 'bg-brand-primary dark:bg-blue-700 text-white shadow-xs',
     label: 'Milestones',
   },
 };
@@ -334,26 +334,26 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
   return (
     <div className="space-y-6 animate-fadeIn">
       {/* Header section */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-2 border-b border-slate-200">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-2 border-b border-slate-200 dark:border-slate-800">
         <div>
-          <div className="flex items-center gap-2 text-xs font-bold text-[#0B2545] uppercase tracking-wider mb-1">
-            <CalendarIcon className="w-4 h-4 text-amber-500" />
+          <div className="flex items-center gap-2 text-xs font-bold text-brand-primary dark:text-blue-400 uppercase tracking-wider mb-1">
+            <CalendarIcon className="w-4 h-4 text-brand-secondary dark:text-blue-400" />
             <span>Faculty of Law • University of Uyo</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0B2545] tracking-tight">
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-brand-primary dark:text-white tracking-tight">
             Competitions Calendar
           </h1>
-          <p className="text-sm text-slate-500 mt-1 max-w-2xl">
+          <p className="text-sm text-slate-500 dark:text-slate-400 mt-1 max-w-2xl">
             Interactive monthly schedule of registration deadlines, memorial submissions, oral rounds, and competition milestones.
           </p>
         </div>
 
         <button
           onClick={() => onNavigate('competitions')}
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#0B2545] hover:bg-[#133E7C] text-white font-bold text-xs shadow-xs transition-colors self-start md:self-auto cursor-pointer"
+          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-primary dark:bg-blue-700 hover:bg-brand-secondary dark:hover:bg-blue-600 text-white font-bold text-xs shadow-xs transition-colors self-start md:self-auto cursor-pointer"
         >
           <span>Browse All Competitions</span>
-          <ArrowRight className="w-4 h-4 text-amber-400" />
+          <ArrowRight className="w-4 h-4 text-brand-gold" />
         </button>
       </div>
 
@@ -363,8 +363,8 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
           onClick={() => setFilterType('all')}
           className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all shrink-0 cursor-pointer ${
             filterType === 'all'
-              ? 'bg-[#0B2545] text-white shadow-xs'
-              : 'bg-white text-slate-600 hover:bg-slate-100 border border-slate-200'
+              ? 'bg-brand-primary dark:bg-blue-700 text-white shadow-xs'
+              : 'bg-white dark:bg-[#0E1B36] text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#152546] border border-slate-200 dark:border-slate-700'
           }`}
         >
           All Events ({allEvents.length})
@@ -379,7 +379,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
               className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all shrink-0 inline-flex items-center gap-1.5 cursor-pointer ${
                 filterType === type
                   ? style.filterActive
-                  : 'bg-white text-slate-600 hover:bg-slate-100 border border-slate-200'
+                  : 'bg-white dark:bg-[#0E1B36] text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#152546] border border-slate-200 dark:border-slate-700'
               }`}
             >
               <span
@@ -398,9 +398,9 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
       {/* Interactive Monthly Calendar + Selected Date Drawer */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* 7-Column (Sun-Sat) Monthly Calendar Grid */}
-        <div className="lg:col-span-2 bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+        <div className="lg:col-span-2 bg-white dark:bg-[#0E1B36] rounded-2xl border border-slate-200 dark:border-slate-700/80 shadow-xs overflow-hidden">
           {/* Calendar Toolbar */}
-          <div className="p-4 sm:p-5 bg-[#0B2545] text-white flex flex-wrap items-center justify-between gap-3">
+          <div className="p-4 sm:p-5 bg-brand-primary dark:bg-[#11244A] text-white flex flex-wrap items-center justify-between gap-3 border-b border-transparent dark:border-slate-700/80">
             <div className="flex items-center gap-2">
               <button
                 type="button"
@@ -424,14 +424,14 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
             </div>
 
             <div className="flex items-center gap-2">
-              <span className="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-white/10 text-amber-300 border border-white/15">
+              <span className="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-white/10 text-brand-gold border border-brand-gold/30">
                 {currentMonthEvents.length}{' '}
                 {currentMonthEvents.length === 1 ? 'event' : 'events'} this month
               </span>
               <button
                 type="button"
                 onClick={handleJumpToday}
-                className="px-3 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-[#0B2545] text-xs font-bold transition-colors cursor-pointer"
+                className="px-3 py-1.5 rounded-lg bg-brand-gold hover:bg-brand-gold-hover text-brand-primary text-xs font-bold transition-colors cursor-pointer"
               >
                 Today
               </button>
@@ -439,11 +439,11 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
           </div>
 
           {/* Weekday Headers (Sun - Sat) */}
-          <div className="grid grid-cols-7 bg-slate-50 border-b border-slate-200">
+          <div className="grid grid-cols-7 bg-slate-50 dark:bg-[#132342] border-b border-slate-200 dark:border-slate-700/80">
             {WEEKDAYS_SHORT.map((day, idx) => (
               <div
                 key={day}
-                className="py-2.5 text-center text-[11px] font-bold uppercase tracking-wider text-slate-500"
+                className="py-2.5 text-center text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400"
               >
                 <span className="hidden sm:inline">{day}</span>
                 <span className="sm:hidden">{WEEKDAYS_TINY[idx]}</span>
@@ -452,7 +452,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
           </div>
 
           {/* Calendar Day Cells */}
-          <div className="grid grid-cols-7 divide-x divide-y divide-slate-100">
+          <div className="grid grid-cols-7 divide-x divide-y divide-slate-100 dark:divide-slate-800">
             {gridCells.map((cell) => {
               const dayEvents = eventsByDate.get(cell.isoDate) || [];
               const isToday = cell.isoDate === todayIso;
@@ -465,30 +465,30 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                   onClick={() => handleSelectCell(cell.isoDate, cell.inCurrentMonth)}
                   className={`min-h-[68px] sm:min-h-[92px] p-1.5 sm:p-2 text-left flex flex-col justify-between transition-colors cursor-pointer focus:outline-none ${
                     isSelected
-                      ? 'bg-amber-50/80 ring-2 ring-inset ring-[#0B2545]'
+                      ? 'bg-blue-50/90 dark:bg-blue-950/60 ring-2 ring-inset ring-brand-primary dark:ring-blue-500'
                       : isToday
-                      ? 'bg-blue-50/60'
+                      ? 'bg-blue-50/70 dark:bg-[#15284D]'
                       : cell.inCurrentMonth
-                      ? 'bg-white hover:bg-slate-50'
-                      : 'bg-slate-50/60 text-slate-400 hover:bg-slate-100/70'
+                      ? 'bg-white dark:bg-[#0E1B36] hover:bg-slate-50 dark:hover:bg-[#132342]'
+                      : 'bg-slate-50/60 dark:bg-[#091326] text-slate-400 dark:text-slate-600 hover:bg-slate-100/70 dark:hover:bg-[#0F1E3B]'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-1 w-full">
                     <span
                       className={`inline-flex items-center justify-center w-6 h-6 rounded-full text-xs font-bold ${
                         isToday
-                          ? 'bg-[#0B2545] text-white'
+                          ? 'bg-brand-primary dark:bg-blue-600 text-white'
                           : isSelected
-                          ? 'bg-amber-400 text-[#0B2545]'
+                          ? 'bg-brand-gold text-brand-primary'
                           : cell.inCurrentMonth
-                          ? 'text-slate-800'
-                          : 'text-slate-400'
+                          ? 'text-slate-800 dark:text-slate-200'
+                          : 'text-slate-400 dark:text-slate-600'
                       }`}
                     >
                       {cell.day}
                     </span>
                     {dayEvents.length > 0 && (
-                      <span className="text-[10px] font-bold text-[#0B2545] bg-slate-100 px-1.5 rounded-full sm:hidden">
+                      <span className="text-[10px] font-bold text-brand-primary dark:text-blue-300 bg-slate-100 dark:bg-slate-800 px-1.5 rounded-full sm:hidden">
                         {dayEvents.length}
                       </span>
                     )}
@@ -521,7 +521,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                           </span>
                         ))}
                         {dayEvents.length > 2 && (
-                          <span className="text-[10px] font-bold text-slate-500 pl-1">
+                          <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400 pl-1">
                             +{dayEvents.length - 2} more
                           </span>
                         )}
@@ -534,19 +534,19 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
           </div>
 
           {/* Empty Month Notice + Legend */}
-          <div className="p-4 bg-slate-50 border-t border-slate-200 space-y-3">
+          <div className="p-4 bg-slate-50 dark:bg-[#132342] border-t border-slate-200 dark:border-slate-700/80 space-y-3">
             {currentMonthEvents.length === 0 && (
-              <div className="p-3 rounded-xl bg-white border border-dashed border-slate-300 text-center text-xs text-slate-500">
+              <div className="p-3 rounded-xl bg-white dark:bg-[#0E1B36] border border-dashed border-slate-300 dark:border-slate-700 text-center text-xs text-slate-500 dark:text-slate-400">
                 No scheduled competition events in{' '}
-                <strong className="text-slate-700">
+                <strong className="text-slate-700 dark:text-slate-200">
                   {MONTH_NAMES[viewMonth]} {viewYear}
                 </strong>
                 . Use the arrows above to browse other months.
               </div>
             )}
 
-            <div className="flex flex-wrap items-center gap-3 text-[11px] text-slate-600">
-              <span className="font-bold text-slate-700 uppercase tracking-wider text-[10px]">
+            <div className="flex flex-wrap items-center gap-3 text-[11px] text-slate-600 dark:text-slate-300">
+              <span className="font-bold text-slate-700 dark:text-slate-200 uppercase tracking-wider text-[10px]">
                 Legend:
               </span>
               {(Object.keys(EVENT_TYPE_STYLES) as CalendarEventType[]).map((type) => (
@@ -560,23 +560,23 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
         </div>
 
         {/* Selected Date Events Panel */}
-        <div className="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 flex flex-col justify-between space-y-4">
+        <div className="bg-white dark:bg-[#0E1B36] rounded-2xl border border-slate-200 dark:border-slate-700/80 shadow-xs p-5 flex flex-col justify-between space-y-4">
           <div className="space-y-4">
-            <div className="border-b border-slate-100 pb-3">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 block">
+            <div className="border-b border-slate-100 dark:border-slate-800 pb-3">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 block">
                 Selected Date
               </span>
               <div className="flex items-center justify-between gap-2 mt-1">
-                <h3 className="text-lg font-extrabold text-[#0B2545]">
+                <h3 className="text-lg font-extrabold text-brand-primary dark:text-white">
                   {formatDateDdmmyyyy(selectedIsoDate)}
                 </h3>
                 {selectedIsoDate === todayIso && (
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-50 text-[#0B2545] border border-blue-200">
+                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-50 dark:bg-blue-950/60 text-brand-primary dark:text-blue-300 border border-blue-200 dark:border-blue-800/70">
                     Today
                   </span>
                 )}
               </div>
-              <p className="text-xs text-slate-500 mt-0.5">
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                 {selectedDateEvents.length}{' '}
                 {selectedDateEvents.length === 1 ? 'scheduled event' : 'scheduled events'}
               </p>
@@ -589,7 +589,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                     key={evt.id}
                     type="button"
                     onClick={() => onSelectCompetition(evt.competition)}
-                    className="w-full text-left p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-blue-50/50 hover:border-[#0B2545]/40 transition-all space-y-1.5 cursor-pointer group"
+                    className="w-full text-left p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-[#132342] hover:bg-blue-50/50 dark:hover:bg-[#182C54] hover:border-brand-primary/40 dark:hover:border-blue-500/60 transition-all space-y-1.5 cursor-pointer group"
                   >
                     <div className="flex items-center justify-between gap-2">
                       <span
@@ -599,30 +599,30 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                       >
                         {evt.type}
                       </span>
-                      <ChevronRight className="w-4 h-4 text-slate-400 group-hover:text-[#0B2545]" />
+                      <ChevronRight className="w-4 h-4 text-slate-400 group-hover:text-brand-primary dark:group-hover:text-blue-300" />
                     </div>
-                    <h4 className="text-xs font-extrabold text-slate-900 group-hover:text-[#0B2545]">
+                    <h4 className="text-xs font-extrabold text-slate-900 dark:text-white group-hover:text-brand-primary dark:group-hover:text-blue-300">
                       {evt.competition.name}
                     </h4>
-                    <p className="text-xs font-semibold text-slate-700">{evt.title}</p>
-                    <p className="text-[11px] text-slate-500 leading-relaxed">
+                    <p className="text-xs font-semibold text-slate-700 dark:text-slate-200">{evt.title}</p>
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
                       {evt.description}
                     </p>
                   </button>
                 ))}
               </div>
             ) : (
-              <div className="p-6 rounded-xl bg-slate-50 border border-dashed border-slate-300 text-center space-y-1.5">
-                <Clock className="w-6 h-6 text-slate-400 mx-auto" />
-                <p className="text-xs font-bold text-slate-700">No Events on This Date</p>
-                <p className="text-[11px] text-slate-500 leading-relaxed">
+              <div className="p-6 rounded-xl bg-slate-50 dark:bg-[#132342] border border-dashed border-slate-300 dark:border-slate-700 text-center space-y-1.5">
+                <Clock className="w-6 h-6 text-slate-400 dark:text-slate-500 mx-auto" />
+                <p className="text-xs font-bold text-slate-700 dark:text-slate-200">No Events on This Date</p>
+                <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
                   Select a highlighted date on the monthly calendar or browse the schedule below.
                 </p>
               </div>
             )}
           </div>
 
-          <div className="pt-3 border-t border-slate-100 text-[11px] text-slate-500">
+          <div className="pt-3 border-t border-slate-100 dark:border-slate-800 text-[11px] text-slate-500 dark:text-slate-400">
             Click any date cell with colored markers to inspect all deadlines and milestones falling on that day.
           </div>
         </div>
@@ -631,21 +631,21 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
       {/* Chronological Master Schedule List (Below Calendar) */}
       <div className="space-y-3">
         <div className="flex items-center justify-between">
-          <h2 className="text-base sm:text-lg font-extrabold text-[#0B2545]">
+          <h2 className="text-base sm:text-lg font-extrabold text-brand-primary dark:text-white">
             Upcoming Schedule &amp; Key Milestones
           </h2>
-          <span className="text-xs font-semibold text-slate-500">
+          <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
             Showing {filteredEvents.length}{' '}
             {filteredEvents.length === 1 ? 'entry' : 'entries'} (DD/MM/YYYY)
           </span>
         </div>
 
-        <div className="bg-white rounded-2xl border border-slate-200 shadow-xs divide-y divide-slate-100 overflow-hidden">
+        <div className="bg-white dark:bg-[#0E1B36] rounded-2xl border border-slate-200 dark:border-slate-700/80 shadow-xs divide-y divide-slate-100 dark:divide-slate-800 overflow-hidden">
           {filteredEvents.length === 0 ? (
             <div className="p-10 text-center space-y-2">
-              <CalendarIcon className="w-8 h-8 text-slate-300 mx-auto" />
-              <p className="text-sm font-bold text-slate-800">No Scheduled Events</p>
-              <p className="text-xs text-slate-500">
+              <CalendarIcon className="w-8 h-8 text-slate-300 dark:text-slate-600 mx-auto" />
+              <p className="text-sm font-bold text-slate-800 dark:text-slate-100">No Scheduled Events</p>
+              <p className="text-xs text-slate-500 dark:text-slate-400">
                 No competition deadlines or milestones match the selected filter.
               </p>
             </div>
@@ -660,15 +660,15 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                 <div
                   key={evt.id}
                   onClick={() => onSelectCompetition(evt.competition)}
-                  className="p-4 sm:p-5 hover:bg-slate-50/80 transition-colors cursor-pointer flex flex-col sm:flex-row sm:items-center justify-between gap-4 group"
+                  className="p-4 sm:p-5 hover:bg-slate-50/80 dark:hover:bg-[#152546] transition-colors cursor-pointer flex flex-col sm:flex-row sm:items-center justify-between gap-4 group"
                 >
                   <div className="flex items-start gap-4">
                     {/* Date stamp box */}
-                    <div className="w-14 h-14 rounded-xl bg-slate-100 border border-slate-200 flex flex-col items-center justify-center shrink-0 group-hover:bg-[#0B2545] group-hover:text-white transition-colors">
-                      <span className="text-[10px] font-bold uppercase tracking-wider group-hover:text-amber-400">
+                    <div className="w-14 h-14 rounded-xl bg-slate-100 dark:bg-[#132342] border border-slate-200 dark:border-slate-700 flex flex-col items-center justify-center shrink-0 group-hover:bg-brand-primary dark:group-hover:bg-blue-700 group-hover:text-white transition-colors">
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 group-hover:text-brand-gold">
                         {monthShort}
                       </span>
-                      <span className="text-base font-extrabold group-hover:text-white">
+                      <span className="text-base font-extrabold text-slate-900 dark:text-white group-hover:text-white">
                         {dayNum}
                       </span>
                     </div>
@@ -682,20 +682,20 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                         >
                           {evt.type}
                         </span>
-                        <h3 className="text-sm font-bold text-slate-900 group-hover:text-[#0B2545] transition-colors">
+                        <h3 className="text-sm font-bold text-slate-900 dark:text-white group-hover:text-brand-primary dark:group-hover:text-blue-300 transition-colors">
                           {evt.title}
                         </h3>
                       </div>
 
-                      <p className="text-xs text-slate-500 font-medium">{evt.description}</p>
-                      <p className="text-xs text-slate-400">
-                        Date: <strong className="text-slate-700 font-mono">{evt.formattedDate}</strong>
+                      <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">{evt.description}</p>
+                      <p className="text-xs text-slate-400 dark:text-slate-500">
+                        Date: <strong className="text-slate-700 dark:text-slate-200 font-mono">{evt.formattedDate}</strong>
                       </p>
                     </div>
                   </div>
 
                   <div className="flex items-center gap-3 shrink-0 self-end sm:self-center">
-                    <span className="text-xs font-bold text-[#0B2545] group-hover:underline flex items-center gap-1">
+                    <span className="text-xs font-bold text-brand-primary dark:text-blue-400 group-hover:underline flex items-center gap-1">
                       <span>View Competition</span>
                       <ChevronRight className="w-4 h-4" />
                     </span>

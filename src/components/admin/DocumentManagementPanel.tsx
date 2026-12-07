@@ -379,37 +379,37 @@ export const DocumentManagementPanel: React.FC<DocumentManagementPanelProps> = (
   const getTypeBadgeStyle = (type: DocumentType) => {
     switch (type) {
       case 'Moot Problem':
-        return 'bg-amber-50 text-amber-900 border-amber-200';
+        return 'bg-amber-50 dark:bg-amber-950/50 text-amber-900 dark:text-amber-300 border-amber-200 dark:border-amber-800/70';
       case 'Competition Rules':
-        return 'bg-blue-50 text-blue-900 border-blue-200';
+        return 'bg-blue-50 dark:bg-blue-950/50 text-blue-900 dark:text-blue-300 border-blue-200 dark:border-blue-800/70';
       case 'Clarifications':
-        return 'bg-purple-50 text-purple-900 border-purple-200';
+        return 'bg-purple-50 dark:bg-purple-950/50 text-purple-900 dark:text-purple-300 border-purple-200 dark:border-purple-800/70';
       case 'Memorial Template':
-        return 'bg-emerald-50 text-emerald-900 border-emerald-200';
+        return 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-900 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800/70';
       case 'Scoresheet Guidelines':
-        return 'bg-indigo-50 text-indigo-900 border-indigo-200';
+        return 'bg-indigo-50 dark:bg-indigo-950/50 text-indigo-900 dark:text-indigo-300 border-indigo-200 dark:border-indigo-800/70';
       default:
-        return 'bg-slate-100 text-slate-800 border-slate-200';
+        return 'bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border-slate-200 dark:border-slate-700';
     }
   };
 
   return (
     <div className="space-y-5 animate-fadeIn">
       {/* Header Card */}
-      <div className="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="bg-white dark:bg-[#0E1B36] rounded-2xl border border-slate-200 dark:border-slate-700/80 p-5 sm:p-6 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="space-y-1">
           <div className="flex flex-wrap items-center gap-2">
-            <h2 className="text-lg font-extrabold text-[#0B2545] tracking-tight">
+            <h2 className="text-lg font-extrabold text-brand-primary dark:text-white tracking-tight">
               Manage Documents
             </h2>
-            <span className="px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 font-bold text-xs border border-amber-200">
+            <span className="px-2 py-0.5 rounded-full bg-amber-50 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300 font-bold text-xs border border-amber-200 dark:border-amber-800/70">
               {documents.length} Total
             </span>
           </div>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-slate-500 dark:text-slate-400">
             Upload official moot problems, rules, clarifications, and templates to{' '}
-            <code className="font-mono text-slate-700">competition-documents</code> Storage and catalog them in{' '}
-            <code className="font-mono text-slate-700">public.competition_documents</code>.
+            <code className="font-mono text-slate-700 dark:text-slate-200">competition-documents</code> Storage and catalog them in{' '}
+            <code className="font-mono text-slate-700 dark:text-slate-200">public.competition_documents</code>.
           </p>
         </div>
 
@@ -417,25 +417,25 @@ export const DocumentManagementPanel: React.FC<DocumentManagementPanelProps> = (
           <button
             onClick={loadDocuments}
             disabled={isLoading}
-            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors cursor-pointer disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-xl bg-slate-100 dark:bg-[#132342] hover:bg-slate-200 dark:hover:bg-[#182C54] text-slate-700 dark:text-slate-200 transition-colors cursor-pointer disabled:opacity-50"
           >
-            <RefreshCw className={`w-3.5 h-3.5 ${isLoading ? 'animate-spin text-[#0B2545]' : ''}`} />
+            <RefreshCw className={`w-3.5 h-3.5 ${isLoading ? 'animate-spin text-brand-primary dark:text-blue-400' : ''}`} />
             <span className="hidden sm:inline">Refresh</span>
           </button>
 
           <button
             onClick={handleOpenUpload}
             disabled={competitions.length === 0}
-            className="inline-flex items-center gap-2 px-4 py-2 bg-[#0B2545] hover:bg-[#133E7C] text-white text-xs font-bold rounded-xl transition-all shadow-xs cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+            className="inline-flex items-center gap-2 px-4 py-2 bg-brand-primary dark:bg-blue-700 hover:bg-brand-secondary dark:hover:bg-blue-600 text-white text-xs font-bold rounded-xl transition-all shadow-xs cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
           >
-            <Upload className="w-4 h-4 text-amber-400" />
+            <Upload className="w-4 h-4 text-brand-gold" />
             <span>Upload Document</span>
           </button>
         </div>
       </div>
 
       {/* Filters Bar */}
-      <div className="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs space-y-3">
+      <div className="bg-white dark:bg-[#0E1B36] rounded-2xl border border-slate-200 dark:border-slate-700/80 p-4 shadow-xs space-y-3">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-3">
           <div className="md:col-span-5 relative">
             <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -444,7 +444,7 @@ export const DocumentManagementPanel: React.FC<DocumentManagementPanelProps> = (
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search by title, filename, or competition..."
-              className="w-full pl-9 pr-3.5 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#0B2545] bg-slate-50/50 hover:bg-white text-xs transition-colors"
+              className="w-full pl-9 pr-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-600 focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-400 bg-slate-50/50 dark:bg-[#091326] hover:bg-white dark:hover:bg-[#091326] dark:text-slate-100 dark:placeholder:text-slate-500 text-xs transition-colors"
             />
           </div>
 
@@ -452,7 +452,7 @@ export const DocumentManagementPanel: React.FC<DocumentManagementPanelProps> = (
             <select
               value={selectedCompetitionFilter}
               onChange={(e) => setSelectedCompetitionFilter(e.target.value)}
-              className="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#0B2545] bg-slate-50/50 hover:bg-white text-xs text-slate-700"
+              className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-600 focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-400 bg-slate-50/50 dark:bg-[#091326] hover:bg-white dark:hover:bg-[#091326] text-xs text-slate-700 dark:text-slate-100"
             >
               <option value="ALL">All Competitions ({competitions.length})</option>
               {competitions.map((comp) => (
@@ -468,7 +468,7 @@ export const DocumentManagementPanel: React.FC<DocumentManagementPanelProps> = (
             <select
               value={selectedTypeFilter}
               onChange={(e) => setSelectedTypeFilter(e.target.value)}
-              className="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#0B2545] bg-slate-50/50 hover:bg-white text-xs text-slate-700"
+              className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-600 focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-400 bg-slate-50/50 dark:bg-[#091326] hover:bg-white dark:hover:bg-[#091326] text-xs text-slate-700 dark:text-slate-100"
             >
               <option value="ALL">All Document Types</option>
               {DOCUMENT_TYPES.map((type) => (
@@ -480,16 +480,16 @@ export const DocumentManagementPanel: React.FC<DocumentManagementPanelProps> = (
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500 pt-1 border-t border-slate-100">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500 dark:text-slate-400 pt-1 border-t border-slate-100 dark:border-slate-700/80">
           <span>
-            Showing <strong className="text-slate-800">{filteredDocuments.length}</strong> of{' '}
-            <strong className="text-slate-800">{documents.length}</strong> cataloged documents
+            Showing <strong className="text-slate-800 dark:text-slate-200">{filteredDocuments.length}</strong> of{' '}
+            <strong className="text-slate-800 dark:text-slate-200">{documents.length}</strong> cataloged documents
           </span>
           {bucketConfig && (
-            <span className="inline-flex items-center gap-1.5 text-slate-500">
+            <span className="inline-flex items-center gap-1.5 text-slate-500 dark:text-slate-400">
               <HardDrive className="w-3.5 h-3.5 text-slate-400" />
               <span>
-                Bucket: <code className="font-mono text-slate-700">{bucketConfig.bucketName}</code>
+                Bucket: <code className="font-mono text-slate-700 dark:text-slate-200">{bucketConfig.bucketName}</code>
                 {bucketConfig.fileSizeLimitBytes
                   ? ` • Max ${formatFileSize(bucketConfig.fileSizeLimitBytes)}`
                   : ''}
@@ -501,16 +501,16 @@ export const DocumentManagementPanel: React.FC<DocumentManagementPanelProps> = (
 
       {/* Fetch Error Banner */}
       {fetchError && (
-        <div className="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-900 text-xs flex items-center justify-between gap-3">
+        <div className="p-4 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800/70 text-rose-900 dark:text-rose-200 text-xs flex items-center justify-between gap-3">
           <div className="flex items-center gap-2">
-            <AlertCircle className="w-4 h-4 text-rose-600 shrink-0" />
+            <AlertCircle className="w-4 h-4 text-rose-600 dark:text-rose-400 shrink-0" />
             <span>
               <strong>Error loading documents:</strong> {fetchError}
             </span>
           </div>
           <button
             onClick={loadDocuments}
-            className="px-3 py-1 rounded-lg bg-rose-600 text-white font-bold cursor-pointer"
+            className="px-3 py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-bold cursor-pointer"
           >
             Retry
           </button>
@@ -518,24 +518,24 @@ export const DocumentManagementPanel: React.FC<DocumentManagementPanelProps> = (
       )}
 
       {/* Documents List / Table */}
-      <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs">
+      <div className="bg-white dark:bg-[#0E1B36] rounded-2xl border border-slate-200 dark:border-slate-700/80 overflow-hidden shadow-xs">
         {isLoading ? (
           <div className="p-12 text-center space-y-3">
-            <RefreshCw className="w-6 h-6 animate-spin text-[#0B2545] mx-auto" />
-            <p className="text-xs text-slate-500 font-medium">
+            <RefreshCw className="w-6 h-6 animate-spin text-brand-primary dark:text-blue-400 mx-auto" />
+            <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">
               Loading competition documents from Supabase...
             </p>
           </div>
         ) : filteredDocuments.length === 0 ? (
           <div className="p-12 text-center space-y-4">
-            <div className="w-12 h-12 rounded-2xl bg-slate-100 flex items-center justify-center mx-auto text-slate-400">
+            <div className="w-12 h-12 rounded-2xl bg-slate-100 dark:bg-[#132342] flex items-center justify-center mx-auto text-slate-400">
               <FileText className="w-6 h-6" />
             </div>
             <div className="space-y-1 max-w-sm mx-auto">
-              <h3 className="font-bold text-slate-800 text-sm">
+              <h3 className="font-bold text-slate-800 dark:text-slate-100 text-sm">
                 {documents.length === 0 ? 'No Documents Uploaded Yet' : 'No Matching Documents'}
               </h3>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-slate-500 dark:text-slate-400">
                 {competitions.length === 0
                   ? 'Create a competition first before uploading documents.'
                   : documents.length === 0
@@ -546,9 +546,9 @@ export const DocumentManagementPanel: React.FC<DocumentManagementPanelProps> = (
             {competitions.length > 0 && documents.length === 0 && (
               <button
                 onClick={handleOpenUpload}
-                className="inline-flex items-center gap-2 px-4 py-2 bg-[#0B2545] text-white text-xs font-bold rounded-xl hover:bg-[#133E7C] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-brand-primary dark:bg-blue-700 text-white text-xs font-bold rounded-xl hover:bg-brand-secondary dark:hover:bg-blue-600 transition-colors cursor-pointer"
               >
-                <Plus className="w-4 h-4 text-amber-400" />
+                <Plus className="w-4 h-4 text-brand-gold" />
                 <span>Upload First Document</span>
               </button>
             )}
@@ -557,7 +557,7 @@ export const DocumentManagementPanel: React.FC<DocumentManagementPanelProps> = (
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-xs">
               <thead>
-                <tr className="bg-slate-50/80 border-b border-slate-200 text-slate-600 font-bold uppercase tracking-wider text-[10px]">
+                <tr className="bg-slate-50/80 dark:bg-[#132342] border-b border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 font-bold uppercase tracking-wider text-[10px]">
                   <th className="py-3.5 px-4 sm:px-6">Document</th>
                   <th className="py-3.5 px-4">Competition</th>
                   <th className="py-3.5 px-4">Type</th>
@@ -566,21 +566,21 @@ export const DocumentManagementPanel: React.FC<DocumentManagementPanelProps> = (
                   <th className="py-3.5 px-4 sm:px-6 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 text-slate-700">
+              <tbody className="divide-y divide-slate-100 dark:divide-slate-800 text-slate-700 dark:text-slate-200">
                 {filteredDocuments.map((doc) => {
                   const comp = competitionMap[doc.competition_id];
                   const isOpening = openingDocId === doc.id;
 
                   return (
-                    <tr key={doc.id} className="hover:bg-slate-50/70 transition-colors">
+                    <tr key={doc.id} className="hover:bg-slate-50/70 dark:hover:bg-[#152546] transition-colors">
                       <td className="py-4 px-4 sm:px-6 max-w-xs">
                         <div className="space-y-1">
                           <div className="flex items-center gap-2">
-                            <FileCheck2 className="w-4 h-4 text-[#0B2545] shrink-0" />
-                            <span className="font-bold text-slate-900">{doc.title}</span>
+                            <FileCheck2 className="w-4 h-4 text-brand-primary dark:text-blue-400 shrink-0" />
+                            <span className="font-bold text-slate-900 dark:text-white">{doc.title}</span>
                           </div>
                           {doc.description && (
-                            <p className="text-[11px] text-slate-500 line-clamp-2 pl-6">
+                            <p className="text-[11px] text-slate-500 dark:text-slate-400 line-clamp-2 pl-6">
                               {doc.description}
                             </p>
                           )}
@@ -589,12 +589,12 @@ export const DocumentManagementPanel: React.FC<DocumentManagementPanelProps> = (
 
                       <td className="py-4 px-4">
                         <div className="space-y-0.5">
-                          <span className="font-semibold text-slate-800 block max-w-[200px] truncate">
+                          <span className="font-semibold text-slate-800 dark:text-slate-100 block max-w-[200px] truncate">
                             {comp?.name || doc.competition_id}
                           </span>
                           <div className="flex flex-wrap items-center gap-1.5">
                             {comp?.abbreviation && (
-                              <span className="font-mono text-[10px] font-bold bg-slate-100 text-slate-600 px-1.5 py-0.5 rounded border border-slate-200">
+                              <span className="font-mono text-[10px] font-bold bg-slate-100 dark:bg-[#132342] text-slate-600 dark:text-slate-300 px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700">
                                 {comp.abbreviation}
                               </span>
                             )}
@@ -602,8 +602,8 @@ export const DocumentManagementPanel: React.FC<DocumentManagementPanelProps> = (
                               <span
                                 className={`text-[10px] font-bold px-1.5 py-0.5 rounded border ${
                                   comp.is_published
-                                    ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
-                                    : 'bg-amber-50 text-amber-800 border-amber-200'
+                                    ? 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800/70'
+                                    : 'bg-amber-50 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300 border-amber-200 dark:border-amber-800/70'
                                 }`}
                               >
                                 {comp.is_published ? 'Published' : 'Draft'}
@@ -625,10 +625,10 @@ export const DocumentManagementPanel: React.FC<DocumentManagementPanelProps> = (
 
                       <td className="py-4 px-4 whitespace-nowrap">
                         <div className="space-y-0.5">
-                          <span className="font-mono text-[11px] text-slate-700 block max-w-[180px] truncate" title={doc.filename}>
+                          <span className="font-mono text-[11px] text-slate-700 dark:text-slate-200 block max-w-[180px] truncate" title={doc.filename}>
                             {doc.filename}
                           </span>
-                          <span className="text-[11px] text-slate-500 font-medium">
+                          <span className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">
                             {doc.size_display ||
                               (doc.file_size_bytes ? formatFileSize(doc.file_size_bytes) : 'N/A')}
                             {doc.storage_path ? ' • Private Storage' : ' • Metadata only'}
@@ -636,7 +636,7 @@ export const DocumentManagementPanel: React.FC<DocumentManagementPanelProps> = (
                         </div>
                       </td>
 
-                      <td className="py-4 px-4 whitespace-nowrap text-slate-500 text-[11px]">
+                      <td className="py-4 px-4 whitespace-nowrap text-slate-500 dark:text-slate-400 text-[11px]">
                         {doc.uploaded_at ? formatDateDdmmyyyy(doc.uploaded_at, 'Recent') : 'Recent'}
                       </td>
 
@@ -647,7 +647,7 @@ export const DocumentManagementPanel: React.FC<DocumentManagementPanelProps> = (
                               type="button"
                               disabled={isOpening}
                               onClick={() => handleOpenSecureDocument(doc)}
-                              className="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-slate-600 hover:text-emerald-800 hover:bg-emerald-50 font-semibold text-[11px] transition-colors cursor-pointer disabled:opacity-50"
+                              className="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-slate-600 dark:text-slate-300 hover:text-emerald-800 dark:hover:text-emerald-300 hover:bg-emerald-50 dark:hover:bg-emerald-950/50 font-semibold text-[11px] transition-colors cursor-pointer disabled:opacity-50"
                               title="Open secure temporary file link"
                             >
                               {isOpening ? (
@@ -660,7 +660,7 @@ export const DocumentManagementPanel: React.FC<DocumentManagementPanelProps> = (
                           )}
                           <button
                             onClick={() => handleOpenEdit(doc)}
-                            className="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-slate-600 hover:text-amber-800 hover:bg-amber-50 font-semibold text-[11px] transition-colors cursor-pointer"
+                            className="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-slate-600 dark:text-slate-300 hover:text-amber-800 dark:hover:text-amber-300 hover:bg-amber-50 dark:hover:bg-amber-950/50 font-semibold text-[11px] transition-colors cursor-pointer"
                             title="Edit Document Metadata"
                           >
                             <Edit2 className="w-3.5 h-3.5" />
@@ -668,7 +668,7 @@ export const DocumentManagementPanel: React.FC<DocumentManagementPanelProps> = (
                           </button>
                           <button
                             onClick={() => handleOpenDelete(doc)}
-                            className="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-slate-600 hover:text-rose-700 hover:bg-rose-50 font-semibold text-[11px] transition-colors cursor-pointer"
+                            className="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-slate-600 dark:text-slate-300 hover:text-rose-700 dark:hover:text-rose-300 hover:bg-rose-50 dark:hover:bg-rose-950/50 font-semibold text-[11px] transition-colors cursor-pointer"
                             title="Delete Document"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
@@ -689,11 +689,11 @@ export const DocumentManagementPanel: React.FC<DocumentManagementPanelProps> = (
       {/* UPLOAD DOCUMENT MODAL                             */}
       {/* ================================================= */}
       {isUploadOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-fadeIn overflow-y-auto">
-          <div className="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-lg w-full my-6 overflow-hidden">
-            <div className="bg-[#0B2545] text-white p-5 flex items-start justify-between gap-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 dark:bg-slate-950/75 backdrop-blur-xs animate-fadeIn overflow-y-auto">
+          <div className="bg-white dark:bg-[#0E1B36] rounded-2xl border border-slate-200 dark:border-slate-700/80 shadow-2xl max-w-lg w-full my-6 overflow-hidden">
+            <div className="bg-brand-primary dark:bg-[#071226] text-white p-5 flex items-start justify-between gap-4 border-b border-transparent dark:border-slate-700/80">
               <div>
-                <span className="text-[10px] font-bold uppercase tracking-wider text-amber-300 bg-amber-400/20 px-2 py-0.5 rounded-full border border-amber-300/30">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-brand-gold bg-brand-gold/15 px-2 py-0.5 rounded-full border border-brand-gold/40">
                   Supabase Storage Upload
                 </span>
                 <h3 className="text-lg font-extrabold mt-1">Upload Competition Document</h3>
@@ -709,14 +709,14 @@ export const DocumentManagementPanel: React.FC<DocumentManagementPanelProps> = (
 
             <form onSubmit={handleUploadSubmit} className="p-5 sm:p-6 space-y-4 text-xs">
               {uploadError && (
-                <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 flex items-start gap-2">
-                  <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+                <div className="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800/70 text-rose-800 dark:text-rose-200 flex items-start gap-2">
+                  <AlertCircle className="w-4 h-4 text-rose-600 dark:text-rose-400 shrink-0 mt-0.5" />
                   <span>{uploadError}</span>
                 </div>
               )}
 
               <div className="space-y-1">
-                <label className="block font-bold text-slate-700 uppercase tracking-wide">
+                <label className="block font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wide">
                   Target Competition <span className="text-rose-500">*</span>
                 </label>
                 <select
@@ -724,7 +724,7 @@ export const DocumentManagementPanel: React.FC<DocumentManagementPanelProps> = (
                   onChange={(e) => setUploadCompId(e.target.value)}
                   required
                   disabled={Boolean(uploadStage)}
-                  className="w-full px-3 py-2.5 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#0B2545] bg-white text-xs"
+                  className="w-full px-3 py-2.5 rounded-lg border border-slate-300 dark:border-slate-600 focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-400 bg-white dark:bg-[#091326] dark:text-slate-100 text-xs"
                 >
                   <option value="">-- Select Competition --</option>
                   {competitions.map((comp) => (
@@ -738,7 +738,7 @@ export const DocumentManagementPanel: React.FC<DocumentManagementPanelProps> = (
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div className="space-y-1">
-                  <label className="block font-bold text-slate-700 uppercase tracking-wide">
+                  <label className="block font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wide">
                     Document Type <span className="text-rose-500">*</span>
                   </label>
                   <select
@@ -746,7 +746,7 @@ export const DocumentManagementPanel: React.FC<DocumentManagementPanelProps> = (
                     onChange={(e) => setUploadType(e.target.value as DocumentType)}
                     required
                     disabled={Boolean(uploadStage)}
-                    className="w-full px-3 py-2.5 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#0B2545] bg-white text-xs"
+                    className="w-full px-3 py-2.5 rounded-lg border border-slate-300 dark:border-slate-600 focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-400 bg-white dark:bg-[#091326] dark:text-slate-100 text-xs"
                   >
                     {DOCUMENT_TYPES.map((t) => (
                       <option key={t} value={t}>
@@ -757,7 +757,7 @@ export const DocumentManagementPanel: React.FC<DocumentManagementPanelProps> = (
                 </div>
 
                 <div className="space-y-1">
-                  <label className="block font-bold text-slate-700 uppercase tracking-wide">
+                  <label className="block font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wide">
                     Display Sort Order
                   </label>
                   <input
@@ -766,13 +766,13 @@ export const DocumentManagementPanel: React.FC<DocumentManagementPanelProps> = (
                     value={uploadSortOrder}
                     onChange={(e) => setUploadSortOrder(parseInt(e.target.value || '0', 10))}
                     disabled={Boolean(uploadStage)}
-                    className="w-full px-3 py-2.5 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#0B2545] bg-white text-xs"
+                    className="w-full px-3 py-2.5 rounded-lg border border-slate-300 dark:border-slate-600 focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-400 bg-white dark:bg-[#091326] dark:text-slate-100 text-xs"
                   />
                 </div>
               </div>
 
               <div className="space-y-1">
-                <label className="block font-bold text-slate-700 uppercase tracking-wide">
+                <label className="block font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wide">
                   Document Title <span className="text-rose-500">*</span>
                 </label>
                 <input
@@ -782,12 +782,12 @@ export const DocumentManagementPanel: React.FC<DocumentManagementPanelProps> = (
                   placeholder="e.g. Official 2027 Moot Compromis & Record"
                   required
                   disabled={Boolean(uploadStage)}
-                  className="w-full px-3 py-2.5 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#0B2545] bg-white text-xs"
+                  className="w-full px-3 py-2.5 rounded-lg border border-slate-300 dark:border-slate-600 focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-400 bg-white dark:bg-[#091326] dark:text-slate-100 dark:placeholder:text-slate-500 text-xs"
                 />
               </div>
 
               <div className="space-y-1">
-                <label className="block font-bold text-slate-700 uppercase tracking-wide">
+                <label className="block font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wide">
                   Description (Optional)
                 </label>
                 <textarea
@@ -796,32 +796,32 @@ export const DocumentManagementPanel: React.FC<DocumentManagementPanelProps> = (
                   onChange={(e) => setUploadDescription(e.target.value)}
                   placeholder="Brief summary of the file contents or revision notes..."
                   disabled={Boolean(uploadStage)}
-                  className="w-full px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#0B2545] bg-white text-xs"
+                  className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-400 bg-white dark:bg-[#091326] dark:text-slate-100 dark:placeholder:text-slate-500 text-xs"
                 />
               </div>
 
               <div className="space-y-1.5">
-                <label className="block font-bold text-slate-700 uppercase tracking-wide">
+                <label className="block font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wide">
                   Select File <span className="text-rose-500">*</span>
                 </label>
-                <div className="border-2 border-dashed border-slate-300 rounded-xl p-4 bg-slate-50/70 hover:bg-slate-50 transition-colors space-y-2 text-center">
+                <div className="border-2 border-dashed border-slate-300 dark:border-slate-600 rounded-xl p-4 bg-slate-50/70 dark:bg-[#132342] hover:bg-slate-50 dark:hover:bg-[#152546] transition-colors space-y-2 text-center">
                   <input
                     ref={fileInputRef}
                     type="file"
                     accept={DEFAULT_ACCEPTED_EXTENSIONS.join(',')}
                     onChange={handleFileChange}
                     disabled={Boolean(uploadStage)}
-                    className="block w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-[#0B2545] file:text-white hover:file:bg-[#133E7C] cursor-pointer"
+                    className="block w-full text-xs text-slate-600 dark:text-slate-300 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-brand-primary dark:file:bg-blue-700 file:text-white hover:file:bg-brand-secondary dark:hover:file:bg-blue-600 cursor-pointer"
                   />
-                  <p className="text-[11px] text-slate-500">
+                  <p className="text-[11px] text-slate-500 dark:text-slate-400">
                     Supported: PDF, Word (.doc/.docx), PowerPoint, Excel, ODT, RTF, TXT
                     {bucketConfig?.fileSizeLimitBytes
                       ? ` • Max ${formatFileSize(bucketConfig.fileSizeLimitBytes)}`
                       : ''}
                   </p>
                   {selectedFile && (
-                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] font-semibold">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800/70 text-emerald-800 dark:text-emerald-300 text-[11px] font-semibold">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
                       <span>
                         {selectedFile.name} ({formatFileSize(selectedFile.size)})
                       </span>
@@ -832,10 +832,10 @@ export const DocumentManagementPanel: React.FC<DocumentManagementPanelProps> = (
 
               {/* Upload Progress Indicator */}
               {uploadStage && (
-                <div className="p-3.5 rounded-xl bg-blue-50 border border-blue-200 space-y-2">
-                  <div className="flex items-center justify-between text-xs font-bold text-[#0B2545]">
+                <div className="p-3.5 rounded-xl bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-800/70 space-y-2">
+                  <div className="flex items-center justify-between text-xs font-bold text-brand-primary dark:text-blue-300">
                     <span className="inline-flex items-center gap-2">
-                      <Loader2 className="w-4 h-4 animate-spin text-[#0B2545]" />
+                      <Loader2 className="w-4 h-4 animate-spin text-brand-primary dark:text-blue-400" />
                       <span>
                         {uploadStage === 'validating' && 'Validating file and permissions...'}
                         {uploadStage === 'uploading-storage' && 'Uploading binary file to competition-documents...'}
@@ -844,9 +844,9 @@ export const DocumentManagementPanel: React.FC<DocumentManagementPanelProps> = (
                       </span>
                     </span>
                   </div>
-                  <div className="w-full h-1.5 bg-blue-200 rounded-full overflow-hidden">
+                  <div className="w-full h-1.5 bg-blue-200 dark:bg-blue-900 rounded-full overflow-hidden">
                     <div
-                      className="h-full bg-[#0B2545] transition-all duration-300"
+                      className="h-full bg-brand-primary dark:bg-blue-400 transition-all duration-300"
                       style={{
                         width:
                           uploadStage === 'validating'
@@ -862,28 +862,28 @@ export const DocumentManagementPanel: React.FC<DocumentManagementPanelProps> = (
                 </div>
               )}
 
-              <div className="pt-3 border-t border-slate-200 flex items-center justify-end gap-3">
+              <div className="pt-3 border-t border-slate-200 dark:border-slate-700 flex items-center justify-end gap-3">
                 <button
                   type="button"
                   onClick={() => setIsUploadOpen(false)}
                   disabled={Boolean(uploadStage)}
-                  className="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-lg cursor-pointer disabled:opacity-40"
+                  className="px-4 py-2 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg cursor-pointer disabled:opacity-40"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={Boolean(uploadStage) || !selectedFile}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#0B2545] hover:bg-[#133E7C] text-white text-xs font-bold rounded-lg transition-colors shadow-2xs cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 bg-brand-primary dark:bg-blue-700 hover:bg-brand-secondary dark:hover:bg-blue-600 text-white text-xs font-bold rounded-lg transition-colors shadow-2xs cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   {uploadStage ? (
                     <>
-                      <Loader2 className="w-3.5 h-3.5 animate-spin text-amber-400" />
+                      <Loader2 className="w-3.5 h-3.5 animate-spin text-brand-gold" />
                       <span>Uploading...</span>
                     </>
                   ) : (
                     <>
-                      <Upload className="w-3.5 h-3.5 text-amber-400" />
+                      <Upload className="w-3.5 h-3.5 text-brand-gold" />
                       <span>Upload &amp; Save</span>
                     </>
                   )}
@@ -898,9 +898,9 @@ export const DocumentManagementPanel: React.FC<DocumentManagementPanelProps> = (
       {/* EDIT DOCUMENT METADATA MODAL                      */}
       {/* ================================================= */}
       {editingDoc && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-fadeIn">
-          <div className="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-md w-full overflow-hidden">
-            <div className="bg-[#0B2545] text-white p-5 flex items-center justify-between">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 dark:bg-slate-950/75 backdrop-blur-xs animate-fadeIn">
+          <div className="bg-white dark:bg-[#0E1B36] rounded-2xl border border-slate-200 dark:border-slate-700/80 shadow-2xl max-w-md w-full overflow-hidden">
+            <div className="bg-brand-primary dark:bg-[#071226] text-white p-5 flex items-center justify-between border-b border-transparent dark:border-slate-700/80">
               <div>
                 <h3 className="text-base font-extrabold">Edit Document Metadata</h3>
                 <p className="text-[11px] text-slate-300 font-mono truncate max-w-xs">
@@ -909,7 +909,7 @@ export const DocumentManagementPanel: React.FC<DocumentManagementPanelProps> = (
               </div>
               <button
                 onClick={() => !isUpdating && setEditingDoc(null)}
-                className="p-1 rounded-lg text-slate-300 hover:text-white hover:bg-white/10"
+                className="p-1 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -917,13 +917,13 @@ export const DocumentManagementPanel: React.FC<DocumentManagementPanelProps> = (
 
             <form onSubmit={handleEditSubmit} className="p-5 space-y-4 text-xs">
               {editError && (
-                <div className="p-3 rounded-lg bg-rose-50 border border-rose-200 text-rose-800">
+                <div className="p-3 rounded-lg bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800/70 text-rose-800 dark:text-rose-200">
                   {editError}
                 </div>
               )}
 
               <div className="space-y-1">
-                <label className="block font-bold text-slate-700 uppercase tracking-wide">
+                <label className="block font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wide">
                   Document Title <span className="text-rose-500">*</span>
                 </label>
                 <input
@@ -931,19 +931,19 @@ export const DocumentManagementPanel: React.FC<DocumentManagementPanelProps> = (
                   value={editTitle}
                   onChange={(e) => setEditTitle(e.target.value)}
                   required
-                  className="w-full px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#0B2545]"
+                  className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-[#091326] dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-400"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-1">
-                  <label className="block font-bold text-slate-700 uppercase tracking-wide">
+                  <label className="block font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wide">
                     Document Type
                   </label>
                   <select
                     value={editType}
                     onChange={(e) => setEditType(e.target.value as DocumentType)}
-                    className="w-full px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#0B2545]"
+                    className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-[#091326] dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-400"
                   >
                     {DOCUMENT_TYPES.map((t) => (
                       <option key={t} value={t}>
@@ -954,7 +954,7 @@ export const DocumentManagementPanel: React.FC<DocumentManagementPanelProps> = (
                 </div>
 
                 <div className="space-y-1">
-                  <label className="block font-bold text-slate-700 uppercase tracking-wide">
+                  <label className="block font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wide">
                     Sort Order
                   </label>
                   <input
@@ -962,40 +962,40 @@ export const DocumentManagementPanel: React.FC<DocumentManagementPanelProps> = (
                     min={0}
                     value={editSortOrder}
                     onChange={(e) => setEditSortOrder(parseInt(e.target.value || '0', 10))}
-                    className="w-full px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#0B2545]"
+                    className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-[#091326] dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-400"
                   />
                 </div>
               </div>
 
               <div className="space-y-1">
-                <label className="block font-bold text-slate-700 uppercase tracking-wide">
+                <label className="block font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wide">
                   Description
                 </label>
                 <textarea
                   rows={3}
                   value={editDescription}
                   onChange={(e) => setEditDescription(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#0B2545]"
+                  className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-[#091326] dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-400"
                 />
               </div>
 
-              <div className="pt-3 border-t border-slate-200 flex items-center justify-end gap-2">
+              <div className="pt-3 border-t border-slate-200 dark:border-slate-700 flex items-center justify-end gap-2">
                 <button
                   type="button"
                   onClick={() => setEditingDoc(null)}
                   disabled={isUpdating}
-                  className="px-4 py-2 font-semibold text-slate-600 hover:bg-slate-100 rounded-lg cursor-pointer"
+                  className="px-4 py-2 font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={isUpdating}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#0B2545] hover:bg-[#133E7C] text-white font-bold rounded-lg cursor-pointer disabled:opacity-60"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 bg-brand-primary dark:bg-blue-700 hover:bg-brand-secondary dark:hover:bg-blue-600 text-white font-bold rounded-lg cursor-pointer disabled:opacity-60"
                 >
                   {isUpdating ? (
                     <>
-                      <Loader2 className="w-3.5 h-3.5 animate-spin text-amber-400" />
+                      <Loader2 className="w-3.5 h-3.5 animate-spin text-brand-gold" />
                       <span>Saving...</span>
                     </>
                   ) : (
@@ -1012,56 +1012,56 @@ export const DocumentManagementPanel: React.FC<DocumentManagementPanelProps> = (
       {/* DELETE DOCUMENT CONFIRMATION DIALOG               */}
       {/* ================================================= */}
       {deletingDoc && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-fadeIn">
-          <div className="bg-white rounded-2xl border border-rose-200 shadow-2xl max-w-md w-full overflow-hidden">
-            <div className="p-5 bg-rose-50 border-b border-rose-100 flex items-start justify-between gap-3">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 dark:bg-slate-950/75 backdrop-blur-xs animate-fadeIn">
+          <div className="bg-white dark:bg-[#0E1B36] rounded-2xl border border-rose-200 dark:border-rose-800/70 shadow-2xl max-w-md w-full overflow-hidden">
+            <div className="p-5 bg-rose-50 dark:bg-rose-950/50 border-b border-rose-100 dark:border-rose-800/70 flex items-start justify-between gap-3">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center border border-rose-200 shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-rose-100 dark:bg-rose-900/60 text-rose-700 dark:text-rose-300 flex items-center justify-center border border-rose-200 dark:border-rose-700/70 shrink-0">
                   <AlertTriangle className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="text-base font-extrabold text-rose-950">Delete Document</h3>
-                  <p className="text-xs text-rose-700">Storage &amp; Database Removal</p>
+                  <h3 className="text-base font-extrabold text-rose-950 dark:text-rose-200">Delete Document</h3>
+                  <p className="text-xs text-rose-700 dark:text-rose-300">Storage &amp; Database Removal</p>
                 </div>
               </div>
               <button
                 onClick={() => !isDeleting && setDeletingDoc(null)}
                 disabled={isDeleting}
-                className="text-slate-400 hover:text-slate-600 p-1 rounded-lg"
+                className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-1 rounded-lg cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <div className="p-5 space-y-4 text-xs text-slate-600">
+            <div className="p-5 space-y-4 text-xs text-slate-600 dark:text-slate-300">
               <p className="leading-relaxed">
                 Are you sure you want to permanently delete{' '}
-                <strong className="text-slate-900">{deletingDoc.title}</strong>?
+                <strong className="text-slate-900 dark:text-white">{deletingDoc.title}</strong>?
               </p>
 
-              <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1 text-[11px]">
+              <div className="p-3 rounded-xl bg-slate-50 dark:bg-[#132342] border border-slate-200 dark:border-slate-700 space-y-1 text-[11px]">
                 <div>
-                  <span className="text-slate-500">Filename:</span>{' '}
-                  <code className="font-mono text-slate-800">{deletingDoc.filename}</code>
+                  <span className="text-slate-500 dark:text-slate-400">Filename:</span>{' '}
+                  <code className="font-mono text-slate-800 dark:text-slate-200">{deletingDoc.filename}</code>
                 </div>
                 <div>
-                  <span className="text-slate-500">Competition:</span>{' '}
-                  <strong className="text-slate-800">
+                  <span className="text-slate-500 dark:text-slate-400">Competition:</span>{' '}
+                  <strong className="text-slate-800 dark:text-slate-100">
                     {competitionMap[deletingDoc.competition_id]?.name || deletingDoc.competition_id}
                   </strong>
                 </div>
                 {deletingDoc.storage_path && (
                   <div className="truncate">
-                    <span className="text-slate-500">Storage Path:</span>{' '}
-                    <code className="font-mono text-slate-700">{deletingDoc.storage_path}</code>
+                    <span className="text-slate-500 dark:text-slate-400">Storage Path:</span>{' '}
+                    <code className="font-mono text-slate-700 dark:text-slate-300">{deletingDoc.storage_path}</code>
                   </div>
                 )}
               </div>
 
               {deleteError && (
-                <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 space-y-1.5">
+                <div className="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800/70 text-rose-800 dark:text-rose-200 space-y-1.5">
                   <div className="flex items-start gap-2">
-                    <ShieldAlert className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+                    <ShieldAlert className="w-4 h-4 text-rose-600 dark:text-rose-400 shrink-0 mt-0.5" />
                     <span>{deleteError}</span>
                   </div>
                   {deleteFailedStage === 'storage' && (
@@ -1069,7 +1069,7 @@ export const DocumentManagementPanel: React.FC<DocumentManagementPanelProps> = (
                       type="button"
                       onClick={() => handleConfirmDelete(true)}
                       disabled={isDeleting}
-                      className="text-[11px] font-bold underline text-rose-900 hover:text-rose-700 cursor-pointer"
+                      className="text-[11px] font-bold underline text-rose-900 dark:text-rose-300 hover:text-rose-700 dark:hover:text-rose-200 cursor-pointer"
                     >
                       Force remove database record only (keep storage clean manually)
                     </button>
@@ -1078,12 +1078,12 @@ export const DocumentManagementPanel: React.FC<DocumentManagementPanelProps> = (
               )}
             </div>
 
-            <div className="p-4 bg-slate-50 border-t border-slate-200 flex items-center justify-end gap-2">
+            <div className="p-4 bg-slate-50 dark:bg-[#091326] border-t border-slate-200 dark:border-slate-700 flex items-center justify-end gap-2">
               <button
                 type="button"
                 onClick={() => setDeletingDoc(null)}
                 disabled={isDeleting}
-                className="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-200 rounded-lg cursor-pointer"
+                className="px-4 py-2 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg cursor-pointer"
               >
                 Cancel
               </button>

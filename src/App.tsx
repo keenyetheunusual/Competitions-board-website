@@ -300,7 +300,7 @@ export default function App() {
   const isPublicView = currentView !== 'admin-login' && currentView !== 'admin-dashboard';
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900 font-sans antialiased selection:bg-[#0B2545] selection:text-white">
+    <div className="min-h-screen flex flex-col bg-brand-bg dark:bg-[#071124] text-slate-900 dark:text-slate-100 font-sans antialiased selection:bg-brand-primary dark:selection:bg-blue-600 selection:text-white transition-colors duration-200">
       {/* Institutional Top Navbar */}
       <Navbar
         currentView={currentView}
@@ -310,30 +310,30 @@ export default function App() {
 
       {/* Supabase Status Banner (Only on public view pages) */}
       {isPublicView && (
-        <div className="bg-slate-100/90 border-b border-slate-200/80 px-4 py-2 text-xs">
+        <div className="bg-brand-surface/90 dark:bg-[#0C1933]/95 border-b border-brand-light/40 dark:border-slate-800 px-4 py-2 text-xs">
           <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <Database className="w-3.5 h-3.5 text-[#0B2545]" />
-              <span className="font-semibold text-slate-700">Supabase Integration:</span>
+              <Database className="w-3.5 h-3.5 text-brand-primary dark:text-blue-400" />
+              <span className="font-semibold text-slate-700 dark:text-slate-200">Supabase Integration:</span>
               {isLoading ? (
-                <span className="inline-flex items-center gap-1.5 text-slate-500">
+                <span className="inline-flex items-center gap-1.5 text-slate-500 dark:text-slate-400">
                   <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
                   <span>Connecting to public.public_competitions...</span>
                 </span>
               ) : isSupabaseConnected ? (
-                <span className="inline-flex items-center gap-1.5 text-emerald-700 font-medium">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+                <span className="inline-flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400 font-medium">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
                   <span>Connected</span>
-                  <span className="text-slate-400">•</span>
-                  <span className="text-slate-600">
+                  <span className="text-slate-400 dark:text-slate-500">•</span>
+                  <span className="text-slate-600 dark:text-slate-300">
                     {liveCompetitions.length === 1 
                       ? '1 live competition loaded' 
                       : `${liveCompetitions.length} live competitions loaded`}
                   </span>
                 </span>
               ) : (
-                <span className="inline-flex items-center gap-1.5 text-amber-700 font-medium">
-                  <AlertTriangle className="w-3.5 h-3.5 text-amber-600" />
+                <span className="inline-flex items-center gap-1.5 text-amber-700 dark:text-amber-400 font-medium">
+                  <AlertTriangle className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
                   <span>Connection pending</span>
                 </span>
               )}
@@ -343,7 +343,7 @@ export default function App() {
               {liveCompetitions.length === 0 && !isLoading && isSupabaseConnected && (
                 <button
                   onClick={() => setShowSamplePreview(!showSamplePreview)}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white border border-slate-200 hover:border-slate-300 text-slate-700 hover:text-[#0B2545] font-semibold text-[11px] transition-colors shadow-2xs"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white dark:bg-[#122242] border border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600 text-slate-700 dark:text-slate-200 hover:text-brand-primary dark:hover:text-blue-300 font-semibold text-[11px] transition-colors shadow-2xs"
                 >
                   <Sparkles className="w-3 h-3 text-amber-500" />
                   <span>{showSamplePreview ? 'Hide Sample Preview' : 'Preview with Sample Roster'}</span>
@@ -352,9 +352,9 @@ export default function App() {
               {adminProfile && (
                 <button
                   onClick={() => handleNavigate('admin-dashboard')}
-                  className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-[#0B2545] text-white text-[11px] font-bold"
+                  className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-brand-primary dark:bg-blue-700 text-white text-[11px] font-bold hover:bg-brand-secondary dark:hover:bg-blue-600 transition-colors"
                 >
-                  <Shield className="w-3 h-3 text-amber-400" />
+                  <Shield className="w-3 h-3 text-brand-gold" />
                   <span>Admin Portal</span>
                 </button>
               )}
@@ -362,9 +362,9 @@ export default function App() {
                 onClick={loadData}
                 disabled={isLoading}
                 title="Refresh from Supabase"
-                className="inline-flex items-center gap-1 text-slate-500 hover:text-[#0B2545] font-medium transition-colors"
+                className="inline-flex items-center gap-1 text-slate-500 dark:text-slate-400 hover:text-brand-primary dark:hover:text-blue-300 font-medium transition-colors"
               >
-                <RefreshCw className={`w-3 h-3 ${isLoading ? 'animate-spin text-[#0B2545]' : ''}`} />
+                <RefreshCw className={`w-3 h-3 ${isLoading ? 'animate-spin text-brand-primary dark:text-blue-400' : ''}`} />
                 <span className="hidden sm:inline">Refresh</span>
               </button>
             </div>
@@ -421,13 +421,13 @@ export default function App() {
             {/* Loading State */}
             {isLoading && (
               <div className="py-16 text-center space-y-4 animate-fadeIn">
-                <div className="w-12 h-12 rounded-2xl bg-blue-50 border border-blue-100 flex items-center justify-center mx-auto text-[#0B2545] shadow-xs">
-                  <RefreshCw className="w-6 h-6 animate-spin text-[#0B2545]" />
+                <div className="w-12 h-12 rounded-2xl bg-blue-50 dark:bg-blue-950/60 border border-blue-100 dark:border-blue-800/70 flex items-center justify-center mx-auto text-brand-primary dark:text-blue-300 shadow-xs">
+                  <RefreshCw className="w-6 h-6 animate-spin text-brand-primary dark:text-blue-400" />
                 </div>
                 <div className="space-y-1">
-                  <h3 className="text-base font-bold text-slate-800">Connecting to Supabase</h3>
-                  <p className="text-xs text-slate-500 max-w-sm mx-auto">
-                    Retrieving published legal and academic competitions from <code className="font-mono text-slate-700">public.public_competitions</code>...
+                  <h3 className="text-base font-bold text-slate-800 dark:text-slate-100">Connecting to Supabase</h3>
+                  <p className="text-xs text-slate-500 dark:text-slate-400 max-w-sm mx-auto">
+                    Retrieving published legal and academic competitions from <code className="font-mono text-slate-700 dark:text-slate-200">public.public_competitions</code>...
                   </p>
                 </div>
               </div>
@@ -435,23 +435,23 @@ export default function App() {
 
             {/* Error State */}
             {!isLoading && error && !isSupabaseConnected && (
-              <div className="bg-white rounded-2xl border border-rose-200 p-6 sm:p-8 shadow-xs text-center space-y-4 animate-fadeIn">
-                <div className="w-12 h-12 rounded-full bg-rose-50 border border-rose-200 text-rose-600 flex items-center justify-center mx-auto">
+              <div className="bg-white dark:bg-[#0E1B36] rounded-2xl border border-rose-200 dark:border-rose-800/70 p-6 sm:p-8 shadow-xs text-center space-y-4 animate-fadeIn">
+                <div className="w-12 h-12 rounded-full bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-800/70 text-rose-600 dark:text-rose-400 flex items-center justify-center mx-auto">
                   <AlertTriangle className="w-6 h-6" />
                 </div>
                 <div className="space-y-1 max-w-md mx-auto">
-                  <h3 className="text-base font-bold text-slate-900">Unable to Connect to Supabase</h3>
-                  <p className="text-xs text-slate-600 leading-relaxed">
+                  <h3 className="text-base font-bold text-slate-900 dark:text-white">Unable to Connect to Supabase</h3>
+                  <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
                     The application could not reach the Supabase view. Please verify that your Supabase credentials are set and the schema has been executed.
                   </p>
-                  <p className="text-xs font-mono bg-slate-100 text-slate-700 p-2.5 rounded-lg text-left mt-2 break-words">
+                  <p className="text-xs font-mono bg-slate-100 dark:bg-[#081226] text-slate-700 dark:text-slate-300 p-2.5 rounded-lg text-left mt-2 break-words border border-slate-200/70 dark:border-slate-700/70">
                     {error}
                   </p>
                 </div>
                 <div className="flex items-center justify-center gap-3 pt-2">
                   <button
                     onClick={loadData}
-                    className="inline-flex items-center gap-2 px-4 py-2 bg-[#0B2545] text-white text-xs font-bold rounded-lg hover:bg-[#133E7C] transition-colors shadow-2xs cursor-pointer"
+                    className="inline-flex items-center gap-2 px-4 py-2 bg-brand-primary dark:bg-blue-700 text-white text-xs font-bold rounded-lg hover:bg-brand-secondary dark:hover:bg-blue-600 transition-colors shadow-2xs cursor-pointer"
                   >
                     <RefreshCw className="w-3.5 h-3.5" />
                     <span>Retry Connection</span>
@@ -461,7 +461,7 @@ export default function App() {
                       setShowSamplePreview(true);
                       setError(null);
                     }}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 bg-slate-100 text-slate-700 text-xs font-semibold rounded-lg hover:bg-slate-200 transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-semibold rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors cursor-pointer"
                   >
                     <span>Continue in Offline Mode</span>
                   </button>
@@ -474,29 +474,29 @@ export default function App() {
               currentView === 'details' &&
               (unavailableCompetitionId || requestedCompetitionId) &&
               !selectedCompetition && (
-                <div className="bg-white rounded-2xl border border-slate-200 p-8 sm:p-12 shadow-xs text-center space-y-5 animate-fadeIn max-w-2xl mx-auto">
-                  <div className="w-14 h-14 rounded-2xl bg-slate-100 border border-slate-200 text-slate-600 flex items-center justify-center mx-auto">
+                <div className="bg-white dark:bg-[#0E1B36] rounded-2xl border border-slate-200 dark:border-slate-700/80 p-8 sm:p-12 shadow-xs text-center space-y-5 animate-fadeIn max-w-2xl mx-auto">
+                  <div className="w-14 h-14 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 flex items-center justify-center mx-auto">
                     <Lock className="w-7 h-7" />
                   </div>
                   <div className="space-y-2 max-w-md mx-auto">
-                    <h2 className="text-xl font-extrabold text-[#0B2545]">
+                    <h2 className="text-xl font-extrabold text-brand-primary dark:text-white">
                       Competition Unavailable
                     </h2>
-                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                       This competition record could not be found or is not currently published for public viewing.
                     </p>
                   </div>
                   <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
                     <button
                       onClick={() => handleNavigate('competitions')}
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0B2545] hover:bg-[#133E7C] text-white font-bold text-xs shadow-xs transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-primary dark:bg-blue-700 hover:bg-brand-secondary dark:hover:bg-blue-600 text-white font-bold text-xs shadow-xs transition-colors cursor-pointer"
                     >
-                      <ArrowLeft className="w-4 h-4 text-amber-400" />
+                      <ArrowLeft className="w-4 h-4 text-brand-gold" />
                       <span>Browse Published Competitions</span>
                     </button>
                     <button
                       onClick={() => handleNavigate('dashboard')}
-                      className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-xs transition-colors cursor-pointer"
                     >
                       <span>Return to Dashboard</span>
                     </button>
@@ -510,19 +510,19 @@ export default function App() {
               liveCompetitions.length === 0 &&
               !showSamplePreview &&
               !(currentView === 'details' && (unavailableCompetitionId || requestedCompetitionId) && !selectedCompetition) && (
-              <div className="bg-white rounded-2xl border border-slate-200 p-8 sm:p-12 shadow-xs text-center space-y-5 animate-fadeIn">
-                <div className="w-14 h-14 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center justify-center mx-auto shadow-2xs">
+              <div className="bg-white dark:bg-[#0E1B36] rounded-2xl border border-slate-200 dark:border-slate-700/80 p-8 sm:p-12 shadow-xs text-center space-y-5 animate-fadeIn">
+                <div className="w-14 h-14 rounded-2xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800/70 text-emerald-700 dark:text-emerald-400 flex items-center justify-center mx-auto shadow-2xs">
                   <CheckCircle2 className="w-7 h-7" />
                 </div>
                 <div className="space-y-2 max-w-md mx-auto">
-                  <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900 text-xs font-bold">
+                  <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950/80 text-emerald-900 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60 text-xs font-bold">
                     <span>Supabase Connected Successfully</span>
                   </div>
-                  <h2 className="text-xl font-bold text-[#0B2545]">
+                  <h2 className="text-xl font-bold text-brand-primary dark:text-white">
                     No Published Competitions Available
                   </h2>
-                  <p className="text-xs text-slate-600 leading-relaxed">
-                    The connection to your Supabase project was verified with HTTP 200, and <code className="font-mono text-slate-800">public.public_competitions</code> is ready.
+                  <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                    The connection to your Supabase project was verified with HTTP 200, and <code className="font-mono text-slate-800 dark:text-slate-200">public.public_competitions</code> is ready.
                     Published competitions will appear here once released by the Competitions Board.
                   </p>
                 </div>
@@ -530,14 +530,14 @@ export default function App() {
                 <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
                   <button
                     onClick={() => setShowSamplePreview(true)}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0B2545] hover:bg-[#133E7C] text-white font-bold text-xs shadow-xs transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-primary dark:bg-blue-700 hover:bg-brand-secondary dark:hover:bg-blue-600 text-white font-bold text-xs shadow-xs transition-colors cursor-pointer"
                   >
-                    <Sparkles className="w-4 h-4 text-amber-400" />
+                    <Sparkles className="w-4 h-4 text-brand-gold" />
                     <span>Preview with Sample Competitions</span>
                   </button>
                   <button
                     onClick={loadData}
-                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-xs transition-colors cursor-pointer"
                   >
                     <RefreshCw className="w-3.5 h-3.5" />
                     <span>Check for New Records</span>
@@ -552,16 +552,16 @@ export default function App() {
               !(currentView === 'details' && (unavailableCompetitionId || requestedCompetitionId) && !selectedCompetition) && (
               <>
                 {showSamplePreview && liveCompetitions.length === 0 && (
-                  <div className="mb-6 p-3 rounded-xl bg-amber-50 border border-amber-200/80 text-amber-900 text-xs flex flex-wrap items-center justify-between gap-3 animate-fadeIn">
+                  <div className="mb-6 p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200/80 dark:border-amber-800/60 text-amber-900 dark:text-amber-200 text-xs flex flex-wrap items-center justify-between gap-3 animate-fadeIn">
                     <div className="flex items-center gap-2">
-                      <Sparkles className="w-4 h-4 text-amber-600 shrink-0" />
+                      <Sparkles className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0" />
                       <span>
                         <strong>Sample Preview Active:</strong> Demonstrating UI layouts with sample moot competitions. Your live Supabase database is connected (0 published records currently in <code className="font-mono font-bold">public.public_competitions</code>).
                       </span>
                     </div>
                     <button
                       onClick={() => setShowSamplePreview(false)}
-                      className="font-bold underline text-amber-900 hover:text-amber-800 text-xs shrink-0 cursor-pointer"
+                      className="font-bold underline text-amber-900 dark:text-amber-200 hover:text-amber-800 dark:hover:text-amber-100 text-xs shrink-0 cursor-pointer"
                     >
                       Return to Empty Database State
                     </button>
