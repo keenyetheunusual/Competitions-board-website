@@ -6,6 +6,15 @@ import fs from 'fs';
 import { createClient } from '@supabase/supabase-js';
 
 import crypto from 'crypto';
+import { executeInterestSubmissionDeletion } from './server/deleteInterestSubmission.ts';
+import {
+  generatePendingUploadDeleteToken,
+  verifyPendingUploadOwnership,
+} from './server/uploadTokenUtils.ts';
+import {
+  getEoiClosedReason,
+  isEffectiveEoiOpen,
+} from './src/utils/eoiDeadline.ts';
 
 dotenv.config();
 
@@ -170,14 +179,19 @@ app.get('/api/competitions', async (_req, res) => {
   }
 
   try {
-    const { data, error, status } = await supabaseClient
-      .from('public_competitions')
-      .select(`
-        *,
-        documents:competition_documents(*),
-        timeline:competition_milestones(*)
-      `)
-      .order('registration_deadline', { ascending: true, nullsFirst: false });
+    const [compResult, interestResult] = await Promise.all([
+      supabaseClient
+        .from('public_competitions')
+        .select(`
+          *,
+          documents:competition_documents(*),
+          timeline:competition_milestones(*)
+        `)
+        .order('registration_deadline', { ascending: true, nullsFirst: false }),
+      loadPublicInterestSettingsRows(),
+    ]);
+
+    const { data, error, status } = compResult;
 
     if (error) {
       console.error('[Supabase] Query error:', error);
@@ -187,6 +201,20 @@ app.get('/api/competitions', async (_req, res) => {
         connected: false,
         competitions: [],
       });
+    }
+
+    const nowMs = Date.now();
+    const eoiInfoMap = new Map<string, { isOpen: boolean; closesAt: string | null }>();
+    if (!interestResult.error && Array.isArray(interestResult.rows)) {
+      for (const row of interestResult.rows) {
+        if (row?.competition_id) {
+          const closesAt = row.closes_at ? String(row.closes_at) : null;
+          eoiInfoMap.set(String(row.competition_id), {
+            isOpen: isEffectiveEoiOpen(Boolean(row.is_open), closesAt, nowMs),
+            closesAt,
+          });
+        }
+      }
     }
 
     const publishedRows = (data || []).filter((comp: any) => comp.is_published !== false);
@@ -224,8 +252,11 @@ app.get('/api/competitions', async (_req, res) => {
         return String(a.created_at || '').localeCompare(String(b.created_at || ''));
       });
 
+      const eoiInfo = eoiInfoMap.get(String(comp.id));
       return {
         ...comp,
+        eoi_open: Boolean(eoiInfo?.isOpen),
+        eoi_closes_at: eoiInfo?.closesAt || null,
         documents: enrichedDocs,
         timeline,
       };
@@ -442,10 +473,6 @@ function sanitizeDisplayFilename(raw: string): string {
   return baseName.slice(0, 180) || 'document';
 }
 
-function sha256Hex(value: string): string {
-  return crypto.createHash('sha256').update(value).digest('hex');
-}
-
 // Verify caller holds a valid Supabase Auth JWT AND exists in public.admin_users
 async function verifyAdminFromRequest(req: express.Request): Promise<{
   ok: boolean;
@@ -535,6 +562,213 @@ async function cleanupAbandonedPendingUploads(olderThanHours = 24): Promise<{
   return { cleanedCount: ids.length };
 }
 
+function isMissingRelationOrTableError(error: any): boolean {
+  if (!error) return false;
+  const msg = String(error.message || '').toLowerCase();
+  const code = String(error.code || '');
+  return (
+    code === '42P01' ||
+    code === 'PGRST205' ||
+    (msg.includes('does not exist') && !msg.includes('closes_at')) ||
+    msg.includes('could not find the table') ||
+    (msg.includes('schema cache') && !msg.includes('closes_at'))
+  );
+}
+
+function isMissingClosesAtColumnError(error: any): boolean {
+  if (!error) return false;
+  const msg = String(error.message || '').toLowerCase();
+  const code = String(error.code || '');
+  return (
+    code === '42703' ||
+    code === 'PGRST204' ||
+    msg.includes('closes_at')
+  );
+}
+
+/**
+ * Loads public EOI settings rows safely across pre-migration (no closes_at column)
+ * and post-migration schemas without ever exposing private columns like whatsapp_group_url.
+ */
+async function loadPublicInterestSettingsRows(competitionId?: string): Promise<{
+  rows: Array<{
+    competition_id: string;
+    is_open: boolean;
+    closes_at: string | null;
+    custom_questions: any[];
+    updated_at?: string;
+  }>;
+  schemaPending?: boolean;
+  error?: string;
+}> {
+  if (!supabaseClient) {
+    return { rows: [], error: 'Supabase credentials not configured.' };
+  }
+
+  let query = supabaseClient
+    .from('public_competition_interest_settings')
+    .select('competition_id, is_open, closes_at, custom_questions, updated_at');
+
+  if (competitionId) {
+    query = query.eq('competition_id', competitionId);
+  }
+
+  const { data, error } = await query;
+
+  if (!error) {
+    return {
+      rows: (data || []).map((row: any) => ({
+        competition_id: String(row.competition_id),
+        is_open: Boolean(row.is_open),
+        closes_at: row.closes_at ? String(row.closes_at) : null,
+        custom_questions: Array.isArray(row.custom_questions) ? row.custom_questions : [],
+        updated_at: row.updated_at || undefined,
+      })),
+    };
+  }
+
+  if (isMissingRelationOrTableError(error)) {
+    return { rows: [], schemaPending: true };
+  }
+
+  if (!isMissingClosesAtColumnError(error)) {
+    return { rows: [], error: error.message || 'Failed to load EOI settings.' };
+  }
+
+  // Graceful fallback when public_competition_interest_settings view does not yet expose closes_at
+  let fallbackQuery = supabaseClient
+    .from('public_competition_interest_settings')
+    .select('competition_id, is_open, custom_questions, updated_at');
+
+  if (competitionId) {
+    fallbackQuery = fallbackQuery.eq('competition_id', competitionId);
+  }
+
+  const { data: fbData, error: fbError } = await fallbackQuery;
+  if (fbError) {
+    if (isMissingRelationOrTableError(fbError)) {
+      return { rows: [], schemaPending: true };
+    }
+    return { rows: [], error: fbError.message || 'Failed to load EOI settings.' };
+  }
+
+  const closesAtByComp = new Map<string, string | null>();
+  if (supabaseAdminClient) {
+    try {
+      let adminDeadlineQuery = supabaseAdminClient
+        .from('competition_interest_settings')
+        .select('competition_id, closes_at');
+      if (competitionId) {
+        adminDeadlineQuery = adminDeadlineQuery.eq('competition_id', competitionId);
+      }
+      const { data: dlData, error: dlErr } = await adminDeadlineQuery;
+      if (!dlErr && Array.isArray(dlData)) {
+        for (const r of dlData) {
+          if (r?.competition_id) {
+            closesAtByComp.set(
+              String(r.competition_id),
+              r.closes_at ? String(r.closes_at) : null
+            );
+          }
+        }
+      }
+    } catch {
+      // Table may not have closes_at column yet before migration; ignore safely
+    }
+  }
+
+  return {
+    rows: (fbData || []).map((row: any) => ({
+      competition_id: String(row.competition_id),
+      is_open: Boolean(row.is_open),
+      closes_at: closesAtByComp.get(String(row.competition_id)) ?? null,
+      custom_questions: Array.isArray(row.custom_questions) ? row.custom_questions : [],
+      updated_at: row.updated_at || undefined,
+    })),
+  };
+}
+
+// Public summary of EOI open/closed status for published competitions only (zero private fields)
+app.get('/api/interest/statuses', async (_req, res) => {
+  if (!supabaseClient) {
+    return res.status(503).json({
+      configured: false,
+      statuses: {},
+      deadlines: {},
+      error: 'Supabase credentials not configured.',
+    });
+  }
+
+  try {
+    const [compResult, interestResult] = await Promise.all([
+      supabaseClient.from('public_competitions').select('id, is_published'),
+      loadPublicInterestSettingsRows(),
+    ]);
+
+    if (compResult.error) {
+      return res.status(500).json({
+        configured: false,
+        statuses: {},
+        deadlines: {},
+        error: compResult.error.message,
+      });
+    }
+
+    if (interestResult.schemaPending) {
+      return res.json({
+        configured: false,
+        schemaPending: true,
+        statuses: {},
+        deadlines: {},
+      });
+    }
+
+    if (interestResult.error) {
+      return res.status(500).json({
+        configured: false,
+        statuses: {},
+        deadlines: {},
+        error: interestResult.error,
+      });
+    }
+
+    const publishedIds = new Set<string>(
+      (compResult.data || [])
+        .filter((c: any) => c && c.id && c.is_published !== false)
+        .map((c: any) => String(c.id))
+    );
+
+    const nowMs = Date.now();
+    const statuses: Record<string, boolean> = {};
+    const deadlines: Record<string, string | null> = {};
+    publishedIds.forEach((id) => {
+      statuses[id] = false;
+      deadlines[id] = null;
+    });
+
+    for (const row of interestResult.rows) {
+      const compId = row.competition_id;
+      if (compId && publishedIds.has(compId)) {
+        statuses[compId] = isEffectiveEoiOpen(row.is_open, row.closes_at, nowMs);
+        deadlines[compId] = row.closes_at || null;
+      }
+    }
+
+    return res.json({
+      configured: true,
+      statuses,
+      deadlines,
+    });
+  } catch (err: any) {
+    return res.status(500).json({
+      configured: false,
+      statuses: {},
+      deadlines: {},
+      error: err.message || 'Failed to load public EOI statuses.',
+    });
+  }
+});
+
 // Public Expression of Interest form configuration (strictly excludes whatsapp_group_url & submissions)
 app.get('/api/competitions/:id/interest', async (req, res) => {
   const competitionId = (req.params.id || '').trim();
@@ -546,77 +780,77 @@ app.get('/api/competitions/:id/interest', async (req, res) => {
     return res.status(503).json({
       configured: false,
       error: 'Supabase credentials not configured.',
-      settings: { competitionId, isOpen: false, customQuestions: [] },
+      settings: { competitionId, isOpen: false, closesAt: null, customQuestions: [] },
     });
   }
 
   try {
-    const { data, error } = await supabaseClient
-      .from('public_competition_interest_settings')
-      .select('competition_id, is_open, custom_questions, updated_at')
-      .eq('competition_id', competitionId)
-      .maybeSingle();
+    const interestResult = await loadPublicInterestSettingsRows(competitionId);
 
-    if (error) {
-      const msg = String(error.message || '').toLowerCase();
-      const code = String(error.code || '');
-      if (
-        code === '42P01' ||
-        code === 'PGRST205' ||
-        msg.includes('does not exist') ||
-        msg.includes('could not find the table') ||
-        msg.includes('schema cache')
-      ) {
-        return res.json({
-          configured: false,
-          schemaPending: true,
-          uploadsConfigured: Boolean(supabaseAdminClient),
-          settings: {
-            competitionId,
-            isOpen: false,
-            customQuestions: [],
-          },
-        });
-      }
-      return res.status(500).json({
+    if (interestResult.schemaPending) {
+      return res.json({
         configured: false,
-        error: error.message,
-        settings: { competitionId, isOpen: false, customQuestions: [] },
+        schemaPending: true,
+        uploadsConfigured: Boolean(supabaseAdminClient),
+        settings: {
+          competitionId,
+          isOpen: false,
+          closesAt: null,
+          closedReason: 'MANUAL_CLOSED',
+          customQuestions: [],
+        },
       });
     }
 
-    if (!data) {
+    if (interestResult.error) {
+      return res.status(500).json({
+        configured: false,
+        error: interestResult.error,
+        settings: { competitionId, isOpen: false, closesAt: null, customQuestions: [] },
+      });
+    }
+
+    const row = interestResult.rows[0];
+    if (!row) {
       return res.json({
         configured: false,
         uploadsConfigured: Boolean(supabaseAdminClient),
         settings: {
           competitionId,
           isOpen: false,
+          closesAt: null,
+          closedReason: 'MANUAL_CLOSED',
           customQuestions: [],
         },
       });
     }
 
+    const nowMs = Date.now();
+    const effectiveOpen = isEffectiveEoiOpen(row.is_open, row.closes_at, nowMs);
+    const closedReason = getEoiClosedReason(row.is_open, row.closes_at, nowMs);
+
     return res.json({
       configured: true,
       uploadsConfigured: Boolean(supabaseAdminClient),
       settings: {
-        competitionId: data.competition_id,
-        isOpen: Boolean(data.is_open),
-        customQuestions: Array.isArray(data.custom_questions) ? data.custom_questions : [],
-        updatedAt: data.updated_at || undefined,
+        competitionId: row.competition_id,
+        isOpen: effectiveOpen,
+        closesAt: row.closes_at || null,
+        closedReason,
+        customQuestions: row.custom_questions,
+        updatedAt: row.updated_at || undefined,
       },
     });
   } catch (err: any) {
     return res.status(500).json({
       configured: false,
       error: err.message || 'Failed to load interest form configuration',
-      settings: { competitionId, isOpen: false, customQuestions: [] },
+      settings: { competitionId, isOpen: false, closesAt: null, customQuestions: [] },
     });
   }
 });
 
-// Secure private EOI file upload endpoint (validates form open, question config, extension, MIME, magic bytes, size)
+// Secure private EOI file upload endpoint (validates form open, deadline, question config, extension, MIME, magic bytes, size)
 app.post(
   '/api/competitions/:id/interest/upload',
   express.raw({ type: () => true, limit: '25mb' }),
@@ -680,26 +914,35 @@ app.post(
     }
 
     try {
-      // 1. Verify competition exists & EOI form is currently open
-      const { data: settingsData, error: settingsErr } = await supabaseClient
-        .from('public_competition_interest_settings')
-        .select('competition_id, is_open, custom_questions')
-        .eq('competition_id', competitionId)
-        .maybeSingle();
+      // 1. Verify competition is published, EOI form is manually open, and deadline has not passed
+      const interestResult = await loadPublicInterestSettingsRows(competitionId);
 
-      if (settingsErr) {
+      if (interestResult.error) {
         return res.status(500).json({
           success: false,
           code: 'SERVER_ERROR',
-          error: settingsErr.message,
+          error: interestResult.error,
         });
       }
 
-      if (!settingsData || settingsData.is_open !== true) {
+      const settingsData = interestResult.rows[0];
+      const uploadCheckNowMs = Date.now();
+      if (
+        !settingsData ||
+        !isEffectiveEoiOpen(settingsData.is_open === true, settingsData.closes_at, uploadCheckNowMs)
+      ) {
+        const closedReason = settingsData
+          ? getEoiClosedReason(settingsData.is_open === true, settingsData.closes_at, uploadCheckNowMs)
+          : 'MANUAL_CLOSED';
         return res.status(403).json({
           success: false,
           code: 'INTEREST_CLOSED',
-          error: 'Expressions of interest are closed for this competition.',
+          closedReason,
+          closesAt: settingsData?.closes_at || null,
+          error:
+            closedReason === 'DEADLINE_EXPIRED'
+              ? 'The Expression of Interest deadline for this competition has passed.'
+              : 'Expressions of interest are closed for this competition.',
         });
       }
 
@@ -777,8 +1020,7 @@ app.post(
       // 5. Generate safe server-controlled UUID storage path & pending delete token
       const safeCompSegment = competitionId.replace(/[^a-zA-Z0-9_-]/g, '-').slice(0, 64);
       const storagePath = `pending/${safeCompSegment}/${questionId}/${crypto.randomUUID()}.${rawExt}`;
-      const deleteToken = crypto.randomBytes(24).toString('hex');
-      const deleteTokenHash = sha256Hex(deleteToken);
+      const { deleteToken, deleteTokenHash } = generatePendingUploadDeleteToken();
 
       const { error: uploadErr } = await supabaseAdminClient.storage
         .from(EOI_STORAGE_BUCKET)
@@ -879,10 +1121,9 @@ app.delete('/api/competitions/:id/interest/upload/:uploadId', async (req, res) =
   }
 
   try {
-    const tokenHash = sha256Hex(deleteToken);
     const { data: row, error: fetchErr } = await supabaseAdminClient
       .from('competition_interest_uploads')
-      .select('id, storage_path, status, delete_token_hash, competition_id')
+      .select('id, storage_path, status, submission_id, delete_token_hash, competition_id')
       .eq('id', uploadId)
       .eq('competition_id', competitionId)
       .maybeSingle();
@@ -891,7 +1132,7 @@ app.delete('/api/competitions/:id/interest/upload/:uploadId', async (req, res) =
       return res.status(404).json({ success: false, error: 'Pending upload not found.' });
     }
 
-    if (row.status !== 'pending' || row.delete_token_hash !== tokenHash) {
+    if (!verifyPendingUploadOwnership(row, deleteToken)) {
       return res.status(403).json({
         success: false,
         error: 'Not authorized to remove this file.',
@@ -1031,6 +1272,56 @@ app.post('/api/admin/interest/cleanup-uploads', async (req, res) => {
   return res.json({ success: true, cleanedCount: result.cleanedCount });
 });
 
+// Admin-only individual EOI submission deletion (verifies DB records, deletes private eoi-documents files first, then DB rows)
+app.delete('/api/admin/interest/submissions/:submissionId', async (req, res) => {
+  res.setHeader('Cache-Control', 'no-store, private');
+
+  const authCheck = await verifyAdminFromRequest(req);
+  if (!authCheck.ok) {
+    return res.status(authCheck.status || 403).json({
+      success: false,
+      error: authCheck.error || 'Unauthorized.',
+    });
+  }
+
+  if (!supabaseAdminClient) {
+    return res.status(503).json({
+      success: false,
+      error:
+        'Server admin credentials are not configured, so private EOI document deletion cannot be completed safely.',
+    });
+  }
+
+  try {
+    const result = await executeInterestSubmissionDeletion(
+      supabaseAdminClient,
+      req.params.submissionId,
+      EOI_STORAGE_BUCKET
+    );
+
+    if (!result.ok) {
+      return res.status(result.status).json({
+        success: false,
+        code: result.code,
+        partialStorageDeleted: Boolean(result.partialStorageDeleted),
+        error: result.error || 'Failed to delete Expression of Interest submission.',
+      });
+    }
+
+    return res.status(200).json({
+      success: true,
+      deletedSubmissionId: result.deletedSubmissionId,
+      deletedUploadRecordsCount: result.deletedUploadRecordsCount ?? 0,
+      deletedStorageFilesCount: result.deletedStorageFilesCount ?? 0,
+    });
+  } catch (err: any) {
+    return res.status(500).json({
+      success: false,
+      error: err?.message || 'Unexpected server error deleting submission.',
+    });
+  }
+});
+
 // Admin-only short-lived signed download URL for private competition documents (published or draft)
 app.post('/api/admin/documents/signed-url', async (req, res) => {
   const authCheck = await verifyAdminFromRequest(req);
@@ -1166,6 +1457,28 @@ app.post('/api/competitions/:id/interest', async (req, res) => {
   }
 
   try {
+    // Enforce publication, manual open status, and server-side deadline expiry before invoking RPC
+    const interestCheck = await loadPublicInterestSettingsRows(competitionId);
+    if (!interestCheck.schemaPending && !interestCheck.error) {
+      const settingsRow = interestCheck.rows[0];
+      const nowMs = Date.now();
+      if (!settingsRow || !isEffectiveEoiOpen(settingsRow.is_open, settingsRow.closes_at, nowMs)) {
+        const closedReason = settingsRow
+          ? getEoiClosedReason(settingsRow.is_open, settingsRow.closes_at, nowMs)
+          : 'MANUAL_CLOSED';
+        return res.status(403).json({
+          success: false,
+          code: 'INTEREST_CLOSED',
+          closedReason,
+          closesAt: settingsRow?.closes_at || null,
+          error:
+            closedReason === 'DEADLINE_EXPIRED'
+              ? 'The Expression of Interest deadline for this competition has passed.'
+              : 'Expressions of interest are no longer being accepted for this competition.',
+        });
+      }
+    }
+
     const { data, error } = await supabaseClient.rpc('submit_competition_interest', {
       p_competition_id: competitionId,
       p_full_name: fullName,
@@ -1203,11 +1516,14 @@ app.post('/api/competitions/:id/interest', async (req, res) => {
       }
 
       if (msg.includes('INTEREST_CLOSED')) {
+        const isDeadlineClosed = /deadline|passed|expired/i.test(msg);
         return res.status(403).json({
           success: false,
           code: 'INTEREST_CLOSED',
-          error:
-            'Expressions of interest are no longer being accepted for this competition.',
+          closedReason: isDeadlineClosed ? 'DEADLINE_EXPIRED' : 'MANUAL_CLOSED',
+          error: isDeadlineClosed
+            ? 'The Expression of Interest deadline for this competition has passed.'
+            : 'Expressions of interest are no longer being accepted for this competition.',
         });
       }
 
@@ -1217,6 +1533,20 @@ app.post('/api/competitions/:id/interest', async (req, res) => {
           success: false,
           code: 'VALIDATION_ERROR',
           error: cleanMsg || 'Please complete all required fields.',
+        });
+      }
+
+      if (code === '23502' || code === '23503' || code === '23514') {
+        console.error('[EOI Submit] Database constraint error:', {
+          code,
+          message: msg,
+          competitionId,
+        });
+        return res.status(500).json({
+          success: false,
+          code: 'SERVER_ERROR',
+          error:
+            'Unable to finalize your submission right now due to an upload tracking configuration error. Please contact the Competitions Board.',
         });
       }
 

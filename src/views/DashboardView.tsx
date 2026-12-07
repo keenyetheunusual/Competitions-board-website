@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Competition, ViewMode } from '../types/competition';
 import { StatusBadge } from '../components/StatusBadge';
 import {
@@ -14,8 +14,14 @@ import {
   AlertTriangle,
   Sparkles,
   Search,
+  MessageSquarePlus,
 } from 'lucide-react';
 import { parseIsoLocalDate } from '../utils/dateFormat';
+import {
+  formatEoiCountdown,
+  formatLagosDeadlineDisplay,
+  isEffectiveEoiOpen,
+} from '../utils/eoiDeadline';
 
 interface DashboardViewProps {
   competitions: Competition[];
@@ -40,9 +46,23 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
   onNavigate,
   onSelectCompetition,
 }) => {
+  const [nowMs, setNowMs] = useState<number>(() => Date.now());
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setNowMs(Date.now());
+    }, 15000);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  const visibleCompetitions = competitions.filter((c) => c.isPublished !== false);
+  const openOpportunities = visibleCompetitions.filter((c) =>
+    isEffectiveEoiOpen(c.eoiOpen === true, c.eoiClosesAt, nowMs)
+  );
+
   // Compute stats
-  const totalCompetitions = competitions.length;
-  const registeredCompetitions = competitions.filter((c) => c.registeredStatus).length;
+  const totalCompetitions = visibleCompetitions.length;
+  const registeredCompetitions = visibleCompetitions.filter((c) => c.registeredStatus).length;
   const registeredPercentage = Math.round((registeredCompetitions / totalCompetitions) * 100) || 0;
 
   // Compute upcoming deadlines relative to current date
@@ -51,7 +71,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
 
   const allDeadlines: DeadlineItem[] = [];
 
-  competitions.forEach((c) => {
+  visibleCompetitions.forEach((c) => {
     const regDate = parseIsoLocalDate(c.registrationDeadlineIso);
     if (regDate) {
       const regDiffDays = Math.ceil((regDate.getTime() - today.getTime()) / (1000 * 60 * 60 * 24));
@@ -229,6 +249,109 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
         </div>
       </div>
 
+      {/* Open Opportunities Section */}
+      <section
+        aria-labelledby="open-opportunities-heading"
+        className="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs"
+      >
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100">
+          <div>
+            <div className="flex items-center gap-2">
+              <MessageSquarePlus className="w-5 h-5 text-emerald-700" />
+              <h2
+                id="open-opportunities-heading"
+                className="text-lg font-bold text-[#0B2545]"
+              >
+                Open Opportunities
+              </h2>
+              <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">
+                {openOpportunities.length} Open
+              </span>
+            </div>
+            <p className="text-xs text-slate-500 mt-0.5">
+              Published competitions currently accepting student Expressions of Interest
+            </p>
+          </div>
+
+          <button
+            onClick={() => onNavigate('competitions')}
+            className="text-xs font-bold text-[#0B2545] hover:text-[#133E7C] inline-flex items-center gap-1 hover:underline self-start sm:self-auto cursor-pointer"
+          >
+            <span>Browse All Competitions</span>
+            <ChevronRight className="w-4 h-4" />
+          </button>
+        </div>
+
+        {openOpportunities.length === 0 ? (
+          <div className="py-8 text-center">
+            <p className="text-sm text-slate-600 font-medium">
+              There are currently no open opportunities. Check back soon.
+            </p>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mt-4">
+            {openOpportunities.map((comp) => {
+              const countdownText = comp.eoiClosesAt
+                ? formatEoiCountdown(comp.eoiClosesAt, nowMs)
+                : null;
+              const lagosDeadlineTitle = comp.eoiClosesAt
+                ? formatLagosDeadlineDisplay(comp.eoiClosesAt)
+                : undefined;
+
+              return (
+                <a
+                  key={comp.id}
+                  href={`?competition=${encodeURIComponent(comp.id)}`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onSelectCompetition(comp);
+                  }}
+                  className="p-4 rounded-xl border border-slate-200 bg-slate-50/60 hover:bg-white hover:border-[#0B2545]/40 hover:shadow-md transition-all flex flex-col justify-between gap-3 group"
+                >
+                  <div className="space-y-2.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-mono text-xs font-bold px-2 py-0.5 rounded bg-white text-[#0B2545] border border-slate-200">
+                        {comp.abbreviation}
+                      </span>
+                      <span className="inline-flex items-center gap-1.5 text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">
+                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-600" />
+                        <span>EOI Open</span>
+                      </span>
+                    </div>
+
+                    <h3 className="text-sm font-bold text-slate-900 group-hover:text-[#0B2545] transition-colors line-clamp-2 leading-snug">
+                      {comp.name}
+                    </h3>
+                  </div>
+
+                  <div className="pt-2.5 border-t border-slate-200/70 flex items-center justify-between gap-2 text-xs">
+                    {countdownText ? (
+                      <div
+                        className="flex items-center gap-1.5 text-slate-700 font-semibold truncate"
+                        title={lagosDeadlineTitle ? `Closes ${lagosDeadlineTitle}` : undefined}
+                      >
+                        <Clock className="w-3.5 h-3.5 text-amber-600 shrink-0" />
+                        <span className="truncate">{countdownText}</span>
+                      </div>
+                    ) : (
+                      <div className="flex items-center gap-1.5 text-emerald-700 font-semibold truncate">
+                        <Clock className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                        <span className="truncate">EOI open</span>
+                      </div>
+                    )}
+
+                    <span className="font-bold text-[#0B2545] group-hover:underline inline-flex items-center gap-0.5 shrink-0">
+                      <span>Apply</span>
+                      <ChevronRight className="w-3.5 h-3.5" />
+                    </span>
+                  </div>
+                </a>
+              );
+            })}
+          </div>
+        )}
+      </section>
+
       {/* Main Content Grid: Upcoming Deadlines List & Registered Competitions Quick View */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         {/* Required: List of Upcoming Deadlines (2 cols on large screen) */}
@@ -254,7 +377,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
 
           <div className="divide-y divide-slate-100 mt-3">
             {upcomingDeadlines.slice(0, 7).map((item) => {
-              const matchedComp = competitions.find((c) => c.id === item.competitionId);
+              const matchedComp = visibleCompetitions.find((c) => c.id === item.competitionId);
 
               // Countdown badge style
               let urgencyColor = 'bg-slate-100 text-slate-700 border-slate-200';
@@ -360,7 +483,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             </p>
 
             <div className="space-y-3">
-              {competitions
+              {visibleCompetitions
                 .filter((c) => c.registeredStatus)
                 .map((comp) => (
                   <div

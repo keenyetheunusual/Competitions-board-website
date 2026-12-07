@@ -15,6 +15,7 @@ import { CalendarView } from './views/CalendarView';
 import { AdminLoginView } from './views/AdminLoginView';
 import { AdminDashboardView } from './views/AdminDashboardView';
 import { fetchCompetitionsFromApi } from './services/competitionsService';
+import { fetchPublicInterestStatuses } from './services/interestService';
 import { getSupabaseClient, verifyAdminProfile } from './lib/supabase';
 import { Database, AlertTriangle, RefreshCw, CheckCircle2, Sparkles, Shield, Lock, ArrowLeft } from 'lucide-react';
 
@@ -116,6 +117,48 @@ export default function App() {
   useEffect(() => {
     loadData();
   }, [loadData]);
+
+  // Keep public EOI Open / Closed indicators synced when revisiting discovery views
+  useEffect(() => {
+    if (
+      (currentView !== 'dashboard' && currentView !== 'competitions') ||
+      liveCompetitions.length === 0
+    ) {
+      return;
+    }
+
+    let cancelled = false;
+    fetchPublicInterestStatuses().then((res) => {
+      if (cancelled || !res.configured) return;
+      setLiveCompetitions((prev) => {
+        let changed = false;
+        const next = prev.map((comp) => {
+          const updatedOpen = res.statuses[comp.id] === true;
+          const updatedClosesAt =
+            res.deadlines && Object.prototype.hasOwnProperty.call(res.deadlines, comp.id)
+              ? res.deadlines[comp.id] ?? null
+              : comp.eoiClosesAt ?? null;
+          if (
+            Boolean(comp.eoiOpen) !== updatedOpen ||
+            (comp.eoiClosesAt ?? null) !== updatedClosesAt
+          ) {
+            changed = true;
+            return {
+              ...comp,
+              eoiOpen: updatedOpen,
+              eoiClosesAt: updatedClosesAt,
+            };
+          }
+          return comp;
+        });
+        return changed ? next : prev;
+      });
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [currentView, liveCompetitions.length]);
 
   // Synchronize direct URL navigation via browser Back/Forward buttons
   useEffect(() => {

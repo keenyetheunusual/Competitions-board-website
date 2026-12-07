@@ -23,6 +23,7 @@ import {
 import { fetchAdminMilestones } from '../services/adminTimelinesService';
 import { fetchAllAdminInterestSettings } from '../services/adminInterestService';
 import { mapSupabaseToCompetition } from '../services/competitionsService';
+import { getEoiClosedReason, isEffectiveEoiOpen } from '../utils/eoiDeadline';
 import { CompetitionDetailsView } from './CompetitionDetailsView';
 import { CompetitionManagementTable } from '../components/admin/CompetitionManagementTable';
 import { CompetitionFormModal } from '../components/admin/CompetitionFormModal';
@@ -408,7 +409,11 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
       const compSetting = settingsRes.settingsMap[comp.id];
       const previewInterestSettings: PublicInterestSettings = {
         competitionId: comp.id,
-        isOpen: Boolean(compSetting?.isOpen),
+        isOpen: isEffectiveEoiOpen(Boolean(compSetting?.isOpen), compSetting?.closesAt ?? null),
+        closesAt: compSetting?.closesAt ?? null,
+        closedReason: compSetting
+          ? getEoiClosedReason(Boolean(compSetting.isOpen), compSetting.closesAt ?? null)
+          : 'MANUAL_CLOSED',
         customQuestions: compSetting?.customQuestions || [],
       };
 
@@ -983,6 +988,8 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
         <InterestManagementPanel
           competitions={competitions}
           onNotify={showToast}
+          onSettingsChanged={() => onCompetitionsUpdated?.()}
+          onSubmissionDeleted={fetchMetrics}
         />
       )}
 

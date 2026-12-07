@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Competition, ViewMode } from '../types/competition';
 import { StatusBadge } from '../components/StatusBadge';
 import {
@@ -16,6 +16,7 @@ import {
   Clock,
   Sparkles,
 } from 'lucide-react';
+import { isEffectiveEoiOpen } from '../utils/eoiDeadline';
 
 interface CompetitionsListViewProps {
   competitions: Competition[];
@@ -50,18 +51,31 @@ export const CompetitionsListView: React.FC<CompetitionsListViewProps> = ({
   const [sortField, setSortField] = useState<SortField>('regDeadline');
   const [sortOrder, setSortOrder] = useState<SortOrder>('asc');
   const [viewFormat, setViewFormat] = useState<'table' | 'cards'>('cards');
+  const [nowMs, setNowMs] = useState<number>(() => Date.now());
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setNowMs(Date.now());
+    }, 30000);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  const publishedCompetitions = useMemo(
+    () => competitions.filter((c) => c.isPublished !== false),
+    [competitions]
+  );
 
   const categoryOptions = useMemo(() => {
     const set = new Set<string>(BASE_CATEGORIES);
-    competitions.forEach((c) => {
+    publishedCompetitions.forEach((c) => {
       if (c.category) set.add(c.category);
     });
     return Array.from(set);
-  }, [competitions]);
+  }, [publishedCompetitions]);
 
   // Filter and sort competitions
   const filteredCompetitions = useMemo(() => {
-    let result = [...competitions];
+    let result = [...publishedCompetitions];
 
     // Filter by search query
     if (searchQuery.trim()) {
@@ -111,7 +125,7 @@ export const CompetitionsListView: React.FC<CompetitionsListViewProps> = ({
     });
 
     return result;
-  }, [competitions, searchQuery, categoryFilter, statusFilter, sortField, sortOrder]);
+  }, [publishedCompetitions, searchQuery, categoryFilter, statusFilter, sortField, sortOrder]);
 
   const handleSortToggle = (field: SortField) => {
     if (sortField === field) {
@@ -128,8 +142,8 @@ export const CompetitionsListView: React.FC<CompetitionsListViewProps> = ({
     setCategoryFilter('all');
   };
 
-  const totalRegistered = competitions.filter((c) => c.registeredStatus).length;
-  const totalNotRegistered = competitions.length - totalRegistered;
+  const totalRegistered = publishedCompetitions.filter((c) => c.registeredStatus).length;
+  const totalNotRegistered = publishedCompetitions.length - totalRegistered;
 
   return (
     <div className="space-y-6 animate-fadeIn">
@@ -226,7 +240,7 @@ export const CompetitionsListView: React.FC<CompetitionsListViewProps> = ({
                   : 'text-slate-600 hover:text-slate-900'
               }`}
             >
-              All ({competitions.length})
+              All ({publishedCompetitions.length})
             </button>
             <button
               onClick={() => setStatusFilter('registered')}
@@ -256,7 +270,7 @@ export const CompetitionsListView: React.FC<CompetitionsListViewProps> = ({
         {/* Status bar info */}
         <div className="flex items-center justify-between text-xs text-slate-500 pt-2 border-t border-slate-100 flex-wrap gap-2">
           <div className="flex items-center gap-2 flex-wrap">
-            <span>Showing <strong className="text-slate-800">{filteredCompetitions.length}</strong> of {competitions.length} competitions</span>
+            <span>Showing <strong className="text-slate-800">{filteredCompetitions.length}</strong> of {publishedCompetitions.length} competitions</span>
             {searchQuery && (
               <span className="text-amber-700 font-medium">
                 (filtered by &ldquo;{searchQuery}&rdquo;)
@@ -347,6 +361,9 @@ export const CompetitionsListView: React.FC<CompetitionsListViewProps> = ({
                   <th scope="col" className="py-3.5 px-3 text-center">
                     Registration Status
                   </th>
+                  <th scope="col" className="py-3.5 px-3 text-center">
+                    EOI Status
+                  </th>
                   <th scope="col" className="py-3.5 px-4 sm:px-6 text-right">
                     Action
                   </th>
@@ -355,7 +372,7 @@ export const CompetitionsListView: React.FC<CompetitionsListViewProps> = ({
               <tbody className="divide-y divide-slate-100 text-sm">
                 {filteredCompetitions.length === 0 ? (
                   <tr>
-                    <td colSpan={7} className="py-12 text-center text-slate-500">
+                    <td colSpan={8} className="py-12 text-center text-slate-500">
                       <div className="max-w-sm mx-auto space-y-2">
                         <Trophy className="w-8 h-8 text-slate-300 mx-auto" />
                         <p className="font-semibold text-slate-800">No competitions found</p>
@@ -428,6 +445,26 @@ export const CompetitionsListView: React.FC<CompetitionsListViewProps> = ({
                         <StatusBadge registered={comp.registeredStatus} size="sm" />
                       </td>
 
+                      {/* Column 7: EOI Status */}
+                      <td className="py-4 px-3 text-center whitespace-nowrap">
+                        {(() => {
+                          const eoiCurrentlyOpen =
+                            comp.isPublished !== false &&
+                            isEffectiveEoiOpen(comp.eoiOpen === true, comp.eoiClosesAt, nowMs);
+                          return (
+                            <span
+                              className={`inline-flex items-center gap-1.5 text-xs px-2.5 py-0.5 rounded-full font-semibold border ${
+                                eoiCurrentlyOpen
+                                  ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
+                                  : 'bg-slate-100 text-slate-600 border-slate-200'
+                              }`}
+                            >
+                              {eoiCurrentlyOpen ? 'EOI Open' : 'EOI Closed'}
+                            </span>
+                          );
+                        })()}
+                      </td>
+
                       {/* Column 7: Action */}
                       <td className="py-4 px-4 sm:px-6 text-right whitespace-nowrap">
                         <button
@@ -486,7 +523,32 @@ export const CompetitionsListView: React.FC<CompetitionsListViewProps> = ({
                       {comp.edition}
                     </span>
                   </div>
-                  <StatusBadge registered={comp.registeredStatus} size="sm" />
+                  <div className="flex flex-wrap items-center justify-end gap-1.5 shrink-0">
+                    {(() => {
+                      const eoiCurrentlyOpen =
+                        comp.isPublished !== false &&
+                        isEffectiveEoiOpen(comp.eoiOpen === true, comp.eoiClosesAt, nowMs);
+                      return (
+                        <span
+                          className={`inline-flex items-center gap-1.5 text-xs px-2.5 py-0.5 rounded-full font-semibold border shadow-xs ${
+                            eoiCurrentlyOpen
+                              ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
+                              : 'bg-slate-100 text-slate-600 border-slate-200'
+                          }`}
+                        >
+                          {eoiCurrentlyOpen ? (
+                            <>
+                              <span className="w-1.5 h-1.5 rounded-full bg-emerald-600" />
+                              <span>EOI Open</span>
+                            </>
+                          ) : (
+                            <span>EOI Closed</span>
+                          )}
+                        </span>
+                      );
+                    })()}
+                    <StatusBadge registered={comp.registeredStatus} size="sm" />
+                  </div>
                 </div>
 
                 <h3 className="font-bold text-base text-slate-900 group-hover:text-[#0B2545] transition-colors line-clamp-2 leading-snug">

@@ -6,6 +6,10 @@ import {
   InterestUploadedFileRef,
 } from '../types/competition';
 import { formatDateDdmmyyyy } from '../utils/dateFormat';
+import {
+  isEoiDeadlineExpired,
+  parseEoiTimestampMs,
+} from '../utils/eoiDeadline';
 import { formatBytesCompact, EOI_FILE_TYPE_PRESETS } from './interestService';
 
 const VALID_FILE_TYPE_KEYS = new Set(EOI_FILE_TYPE_PRESETS.map((p) => p.key));
@@ -17,16 +21,24 @@ function isSchemaMissingError(error: any): boolean {
   return (
     code === '42P01' ||
     code === 'PGRST205' ||
-    msg.includes('does not exist') ||
+    (msg.includes('does not exist') && !msg.includes('closes_at')) ||
     msg.includes('could not find the table') ||
-    msg.includes('schema cache')
+    (msg.includes('schema cache') && !msg.includes('closes_at'))
   );
+}
+
+function isMissingClosesAtColumnError(error: any): boolean {
+  if (!error) return false;
+  const msg = String(error.message || '').toLowerCase();
+  const code = String(error.code || '');
+  return code === '42703' || code === 'PGRST204' || msg.includes('closes_at');
 }
 
 function mapSettingsRow(row: any): AdminInterestSettings {
   return {
     competitionId: row.competition_id,
     isOpen: Boolean(row.is_open),
+    closesAt: row.closes_at ? String(row.closes_at) : null,
     whatsappGroupUrl: row.whatsapp_group_url || '',
     customQuestions: Array.isArray(row.custom_questions) ? row.custom_questions : [],
     createdAt: row.created_at,
@@ -126,6 +138,16 @@ export async function fetchAdminInterestSubmissions(
 export function validateAdminInterestSettings(
   settings: AdminInterestSettings
 ): string | null {
+  if (settings.closesAt !== undefined && settings.closesAt !== null && settings.closesAt !== '') {
+    const parsedMs = parseEoiTimestampMs(settings.closesAt);
+    if (parsedMs === null) {
+      return 'EOI Closing Date & Time must be a valid date and time.';
+    }
+    if (settings.isOpen && isEoiDeadlineExpired(settings.closesAt)) {
+      return 'Cannot keep or reopen an EOI form with an expired deadline. Set a new future EOI Closing Date & Time (Africa/Lagos) or clear the expired deadline first.';
+    }
+  }
+
   const url = (settings.whatsappGroupUrl || '').trim();
   if (url && !/^https?:\/\/\S+$/i.test(url)) {
     return 'WhatsApp invitation link must be a valid URL starting with https:// or http://';
@@ -275,11 +297,13 @@ export async function upsertAdminInterestSettings(
   }
 
   const sanitizedQuestions = sanitizeQuestionsForStorage(settings.customQuestions);
+  const normalizedClosesAt = settings.closesAt ? String(settings.closesAt).trim() : null;
 
   try {
     const payload = {
       competition_id: settings.competitionId,
       is_open: Boolean(settings.isOpen),
+      closes_at: normalizedClosesAt,
       whatsapp_group_url: settings.whatsappGroupUrl.trim() || null,
       custom_questions: sanitizedQuestions,
       updated_at: new Date().toISOString(),
@@ -292,6 +316,35 @@ export async function upsertAdminInterestSettings(
       .single();
 
     if (error) {
+      if (isMissingClosesAtColumnError(error)) {
+        if (normalizedClosesAt) {
+          return {
+            success: false,
+            error:
+              'Database update required: run the Phase 5C.5 SQL migration to add closes_at before saving an EOI closing deadline.',
+          };
+        }
+
+        // Pre-migration compatibility when no deadline is set
+        const legacyPayload = {
+          competition_id: settings.competitionId,
+          is_open: Boolean(settings.isOpen),
+          whatsapp_group_url: settings.whatsappGroupUrl.trim() || null,
+          custom_questions: sanitizedQuestions,
+          updated_at: new Date().toISOString(),
+        };
+        const { data: legacyData, error: legacyErr } = await client
+          .from('competition_interest_settings')
+          .upsert(legacyPayload, { onConflict: 'competition_id' })
+          .select('*')
+          .single();
+
+        if (legacyErr) {
+          return { success: false, error: legacyErr.message };
+        }
+        return { success: true, data: mapSettingsRow(legacyData) };
+      }
+
       return { success: false, error: error.message };
     }
 
@@ -311,15 +364,20 @@ export async function toggleInterestFormStatus(
   client: SupabaseClient,
   competitionId: string,
   nextOpen: boolean,
-  existing?: AdminInterestSettings
+  existing?: AdminInterestSettings,
+  overrideClosesAt?: string | null
 ): Promise<{
   success: boolean;
   data?: AdminInterestSettings;
   error?: string;
 }> {
+  const nextClosesAt =
+    overrideClosesAt !== undefined ? overrideClosesAt : existing?.closesAt ?? null;
+
   return upsertAdminInterestSettings(client, {
     competitionId,
     isOpen: nextOpen,
+    closesAt: nextClosesAt,
     whatsappGroupUrl: existing?.whatsappGroupUrl || '',
     customQuestions: existing?.customQuestions || [],
   });
@@ -406,6 +464,68 @@ export async function cleanupAdminPendingUploads(
     return { success: true, cleanedCount: data.cleanedCount ?? 0 };
   } catch (err: any) {
     return { success: false, error: err.message || 'Failed to clean up pending uploads.' };
+  }
+}
+
+export interface DeleteAdminInterestSubmissionResult {
+  success: boolean;
+  deletedSubmissionId?: string;
+  deletedUploadRecordsCount?: number;
+  deletedStorageFilesCount?: number;
+  code?: string;
+  partialStorageDeleted?: boolean;
+  error?: string;
+}
+
+export async function deleteAdminInterestSubmission(
+  client: SupabaseClient,
+  submissionId: string
+): Promise<DeleteAdminInterestSubmissionResult> {
+  const cleanId = (submissionId || '').trim();
+  if (!cleanId) {
+    return { success: false, error: 'Missing submission ID.' };
+  }
+
+  try {
+    const { data: sessionData } = await client.auth.getSession();
+    const token = sessionData?.session?.access_token;
+    if (!token) {
+      return { success: false, error: 'Administrator session expired. Please sign in again.' };
+    }
+
+    const res = await fetch(
+      `/api/admin/interest/submissions/${encodeURIComponent(cleanId)}`,
+      {
+        method: 'DELETE',
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    );
+
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !data.success) {
+      return {
+        success: false,
+        code: data.code,
+        partialStorageDeleted: Boolean(data.partialStorageDeleted),
+        error:
+          data.error ||
+          `Failed to delete Expression of Interest submission (status ${res.status}).`,
+      };
+    }
+
+    return {
+      success: true,
+      deletedSubmissionId: data.deletedSubmissionId || cleanId,
+      deletedUploadRecordsCount: data.deletedUploadRecordsCount ?? 0,
+      deletedStorageFilesCount: data.deletedStorageFilesCount ?? 0,
+    };
+  } catch (err: any) {
+    return {
+      success: false,
+      error: err?.message || 'Unexpected error deleting submission.',
+    };
   }
 }
 

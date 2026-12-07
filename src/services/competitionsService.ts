@@ -1,5 +1,6 @@
 import { Competition, CompetitionDocument, TimelineMilestone } from '../types/competition';
 import { formatDateDdmmyyyy } from '../utils/dateFormat';
+import { isEffectiveEoiOpen } from '../utils/eoiDeadline';
 
 export interface CompetitionsResponse {
   competitions: Competition[];
@@ -147,6 +148,8 @@ export function mapSupabaseToCompetition(row: any): Competition {
     teamCoach: row.team_coach,
     priorityLevel: row.priority_level || 'Medium',
     isPublished: row.is_published !== undefined ? Boolean(row.is_published) : true,
+    eoiOpen: isEffectiveEoiOpen(row.eoi_open === true, row.eoi_closes_at || null),
+    eoiClosesAt: row.eoi_closes_at || null,
   };
 }
 

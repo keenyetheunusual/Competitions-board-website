@@ -11,6 +11,7 @@ import {
 import {
   buildSubmissionsCsv,
   cleanupAdminPendingUploads,
+  deleteAdminInterestSubmission,
   fetchAdminInterestSubmissions,
   fetchAdminSignedDownloadUrl,
   fetchAllAdminInterestSettings,
@@ -25,7 +26,17 @@ import {
   formatBytesCompact,
 } from '../../services/interestService';
 import { ExpressionOfInterestSection } from '../ExpressionOfInterestSection';
+import { DeleteInterestSubmissionDialog } from './DeleteInterestSubmissionDialog';
+import { ReopenExpiredEoiDialog } from './ReopenExpiredEoiDialog';
 import { formatDateDdmmyyyy } from '../../utils/dateFormat';
+import {
+  formatLagosDeadlineDisplay,
+  getEoiClosedReason,
+  isEffectiveEoiOpen,
+  isEoiDeadlineExpired,
+  lagosDateTimeToUtcIso,
+  utcIsoToLagosInputParts,
+} from '../../utils/eoiDeadline';
 import {
   MessageSquarePlus,
   Users,
@@ -51,11 +62,14 @@ import {
   Sparkles,
   Globe,
   EyeOff,
+  CalendarClock,
 } from 'lucide-react';
 
 interface InterestManagementPanelProps {
   competitions: CompetitionDbRecord[];
   onNotify: (type: 'success' | 'error', message: string) => void;
+  onSettingsChanged?: () => void;
+  onSubmissionDeleted?: () => void;
 }
 
 const QUESTION_TYPE_LABELS: Record<InterestQuestionType, string> = {
@@ -93,6 +107,8 @@ function createQuestionId(): string {
 export const InterestManagementPanel: React.FC<InterestManagementPanelProps> = ({
   competitions,
   onNotify,
+  onSettingsChanged,
+  onSubmissionDeleted,
 }) => {
   const [subTab, setSubTab] = useState<'submissions' | 'configure' | 'preview'>('submissions');
   const [selectedCompetitionId, setSelectedCompetitionId] = useState<string>('');
@@ -104,22 +120,34 @@ export const InterestManagementPanel: React.FC<InterestManagementPanelProps> = (
   const [schemaPending, setSchemaPending] = useState<boolean>(false);
   const [fetchError, setFetchError] = useState<string | null>(null);
 
-  // Submission filters & download states
+  // Submission filters, download, & individual deletion states
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [levelFilter, setLevelFilter] = useState<string>('ALL');
   const [downloadingFileKey, setDownloadingFileKey] = useState<string | null>(null);
   const [isCleaningUploads, setIsCleaningUploads] = useState<boolean>(false);
+  const [deleteTargetSubmission, setDeleteTargetSubmission] =
+    useState<InterestSubmissionRecord | null>(null);
+  const [isDeletingSubmission, setIsDeletingSubmission] = useState<boolean>(false);
+  const [deleteSubmissionError, setDeleteSubmissionError] = useState<string | null>(null);
 
   // Draft configuration state for selected competition
   const [draftSettings, setDraftSettings] = useState<AdminInterestSettings>({
     competitionId: '',
     isOpen: false,
+    closesAt: null,
     whatsappGroupUrl: '',
     customQuestions: [],
   });
+  const [deadlineDateInput, setDeadlineDateInput] = useState<string>('');
+  const [deadlineTimeInput, setDeadlineTimeInput] = useState<string>('');
+  const [deadlineError, setDeadlineError] = useState<string | null>(null);
   const [isDirty, setIsDirty] = useState<boolean>(false);
   const [isSavingConfig, setIsSavingConfig] = useState<boolean>(false);
   const [togglingCompId, setTogglingCompId] = useState<string | null>(null);
+  const [reopenTargetCompId, setReopenTargetCompId] = useState<string | null>(null);
+  const [isReopeningExpired, setIsReopeningExpired] = useState<boolean>(false);
+  const [reopenExpiredError, setReopenExpiredError] = useState<string | null>(null);
+  const [nowMs, setNowMs] = useState<number>(() => Date.now());
 
   // Question Composer State
   const [editingQuestionId, setEditingQuestionId] = useState<string | null>(null);
@@ -192,25 +220,37 @@ export const InterestManagementPanel: React.FC<InterestManagementPanelProps> = (
   }, []);
 
   useEffect(() => {
+    const timer = window.setInterval(() => {
+      setNowMs(Date.now());
+    }, 15000);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  useEffect(() => {
     loadData();
   }, [loadData]);
 
   useEffect(() => {
     if (!selectedCompetitionId) return;
     const existing = settingsMap[selectedCompetitionId];
-    setDraftSettings(
-      existing
-        ? {
-            ...existing,
-            customQuestions: [...existing.customQuestions],
-          }
-        : {
-            competitionId: selectedCompetitionId,
-            isOpen: false,
-            whatsappGroupUrl: '',
-            customQuestions: [],
-          }
-    );
+    const nextSettings: AdminInterestSettings = existing
+      ? {
+          ...existing,
+          closesAt: existing.closesAt ?? null,
+          customQuestions: [...existing.customQuestions],
+        }
+      : {
+          competitionId: selectedCompetitionId,
+          isOpen: false,
+          closesAt: null,
+          whatsappGroupUrl: '',
+          customQuestions: [],
+        };
+    setDraftSettings(nextSettings);
+    const parts = utcIsoToLagosInputParts(nextSettings.closesAt);
+    setDeadlineDateInput(parts.date);
+    setDeadlineTimeInput(parts.time);
+    setDeadlineError(null);
     setIsDirty(false);
     resetQuestionComposer();
   }, [selectedCompetitionId, settingsMap]);
@@ -237,8 +277,11 @@ export const InterestManagementPanel: React.FC<InterestManagementPanelProps> = (
   }, [submissions]);
 
   const openFormsCount = useMemo(
-    () => Object.values(settingsMap).filter((s) => s.isOpen).length,
-    [settingsMap]
+    () =>
+      Object.values(settingsMap).filter((s) =>
+        isEffectiveEoiOpen(s.isOpen, s.closesAt, nowMs)
+      ).length,
+    [settingsMap, nowMs]
   );
 
   const filteredSubmissions = useMemo(() => {
@@ -516,9 +559,73 @@ export const InterestManagementPanel: React.FC<InterestManagementPanelProps> = (
     setIsDirty(true);
   };
 
+  const resolveDraftClosesAt = (
+    dateStr: string,
+    timeStr: string
+  ): { ok: boolean; closesAt: string | null; error?: string } => {
+    const cleanDate = dateStr.trim();
+    const cleanTime = timeStr.trim();
+    if (!cleanDate && !cleanTime) {
+      return { ok: true, closesAt: null };
+    }
+    if (!cleanDate || !cleanTime) {
+      return {
+        ok: false,
+        closesAt: null,
+        error:
+          'Provide both a closing date and time (Africa/Lagos), or click Clear Deadline.',
+      };
+    }
+    const utcIso = lagosDateTimeToUtcIso(cleanDate, cleanTime);
+    if (!utcIso) {
+      return {
+        ok: false,
+        closesAt: null,
+        error: 'Enter a valid EOI Closing Date & Time (HH:MM in Africa/Lagos).',
+      };
+    }
+    return { ok: true, closesAt: utcIso };
+  };
+
+  const handleClearDraftDeadline = () => {
+    setDeadlineDateInput('');
+    setDeadlineTimeInput('');
+    setDeadlineError(null);
+    setDraftSettings((prev) => ({
+      ...prev,
+      closesAt: null,
+    }));
+    setIsDirty(true);
+  };
+
   const handleSaveConfiguration = async (e?: React.FormEvent) => {
     if (e) e.preventDefault();
     if (!draftSettings.competitionId || isSavingConfig) return;
+
+    setDeadlineError(null);
+    const resolved = resolveDraftClosesAt(deadlineDateInput, deadlineTimeInput);
+    if (!resolved.ok) {
+      setDeadlineError(resolved.error || 'Invalid EOI Closing Date & Time.');
+      onNotify('error', resolved.error || 'Invalid EOI Closing Date & Time.');
+      return;
+    }
+
+    if (
+      draftSettings.isOpen &&
+      resolved.closesAt &&
+      isEoiDeadlineExpired(resolved.closesAt)
+    ) {
+      const msg =
+        'This EOI deadline has passed. To reopen or keep this form open, set a new future EOI Closing Date & Time (Africa/Lagos) or click "Clear Deadline" first.';
+      setDeadlineError(msg);
+      onNotify('error', msg);
+      return;
+    }
+
+    const payloadToSave: AdminInterestSettings = {
+      ...draftSettings,
+      closesAt: resolved.closesAt,
+    };
 
     setIsSavingConfig(true);
     const client = await getSupabaseClient();
@@ -528,10 +635,16 @@ export const InterestManagementPanel: React.FC<InterestManagementPanelProps> = (
       return;
     }
 
-    const res = await upsertAdminInterestSettings(client, draftSettings);
+    const res = await upsertAdminInterestSettings(client, payloadToSave);
     setIsSavingConfig(false);
 
     if (!res.success || !res.data) {
+      if (
+        res.error?.toLowerCase().includes('deadline') ||
+        res.error?.toLowerCase().includes('closes_at')
+      ) {
+        setDeadlineError(res.error);
+      }
       onNotify('error', res.error || 'Failed to save interest form settings.');
       return;
     }
@@ -541,6 +654,7 @@ export const InterestManagementPanel: React.FC<InterestManagementPanelProps> = (
       [res.data!.competitionId]: res.data!,
     }));
     setIsDirty(false);
+    onSettingsChanged?.();
     onNotify(
       'success',
       `Saved Expression of Interest settings for "${selectedCompetition?.abbreviation || draftSettings.competitionId}".`
@@ -549,6 +663,18 @@ export const InterestManagementPanel: React.FC<InterestManagementPanelProps> = (
 
   const handleQuickToggleOpen = async (competitionId: string, nextOpen: boolean) => {
     if (togglingCompId) return;
+
+    const existing = settingsMap[competitionId];
+    if (
+      nextOpen &&
+      existing?.closesAt &&
+      isEoiDeadlineExpired(existing.closesAt, Date.now())
+    ) {
+      setReopenExpiredError(null);
+      setReopenTargetCompId(competitionId);
+      return;
+    }
+
     setTogglingCompId(competitionId);
 
     const client = await getSupabaseClient();
@@ -562,7 +688,7 @@ export const InterestManagementPanel: React.FC<InterestManagementPanelProps> = (
       client,
       competitionId,
       nextOpen,
-      settingsMap[competitionId]
+      existing
     );
     setTogglingCompId(null);
 
@@ -576,8 +702,13 @@ export const InterestManagementPanel: React.FC<InterestManagementPanelProps> = (
       [competitionId]: res.data!,
     }));
     if (draftSettings.competitionId === competitionId) {
-      setDraftSettings((prev) => ({ ...prev, isOpen: nextOpen }));
+      setDraftSettings((prev) => ({
+        ...prev,
+        isOpen: res.data!.isOpen,
+        closesAt: res.data!.closesAt ?? null,
+      }));
     }
+    onSettingsChanged?.();
 
     onNotify(
       'success',
@@ -585,6 +716,69 @@ export const InterestManagementPanel: React.FC<InterestManagementPanelProps> = (
         nextOpen ? 'opened' : 'closed'
       }.`
     );
+  };
+
+  const executeReopenWithDeadlineChange = async (nextClosesAt: string | null) => {
+    if (!reopenTargetCompId || isReopeningExpired) return;
+    setIsReopeningExpired(true);
+    setReopenExpiredError(null);
+
+    try {
+      const client = await getSupabaseClient();
+      if (!client) {
+        const msg = 'Supabase session unavailable.';
+        setReopenExpiredError(msg);
+        onNotify('error', msg);
+        return;
+      }
+
+      const targetId = reopenTargetCompId;
+      const existing = settingsMap[targetId];
+      const res = await toggleInterestFormStatus(
+        client,
+        targetId,
+        true,
+        existing,
+        nextClosesAt
+      );
+
+      if (!res.success || !res.data) {
+        const msg = res.error || 'Failed to reopen EOI form.';
+        setReopenExpiredError(msg);
+        onNotify('error', msg);
+        return;
+      }
+
+      setSettingsMap((prev) => ({
+        ...prev,
+        [targetId]: res.data!,
+      }));
+
+      if (draftSettings.competitionId === targetId) {
+        const parts = utcIsoToLagosInputParts(res.data!.closesAt);
+        setDeadlineDateInput(parts.date);
+        setDeadlineTimeInput(parts.time);
+        setDeadlineError(null);
+        setDraftSettings((prev) => ({
+          ...prev,
+          isOpen: res.data!.isOpen,
+          closesAt: res.data!.closesAt ?? null,
+        }));
+      }
+
+      setReopenTargetCompId(null);
+      setReopenExpiredError(null);
+      onSettingsChanged?.();
+
+      onNotify(
+        'success',
+        nextClosesAt
+          ? `${competitionNameLookup[targetId] || targetId} reopened with new deadline (${formatLagosDeadlineDisplay(nextClosesAt)}).`
+          : `${competitionNameLookup[targetId] || targetId} deadline cleared and EOI reopened.`
+      );
+    } finally {
+      setIsReopeningExpired(false);
+    }
   };
 
   const handleSecureFileDownload = async (
@@ -647,6 +841,74 @@ export const InterestManagementPanel: React.FC<InterestManagementPanelProps> = (
       );
     } finally {
       setIsCleaningUploads(false);
+    }
+  };
+
+  const countSubmissionAttachedFiles = useCallback(
+    (sub: InterestSubmissionRecord | null): number => {
+      if (!sub || !sub.answers) return 0;
+      let count = 0;
+      Object.values(sub.answers).forEach((val) => {
+        if (isFileUploadAnswerArray(val)) {
+          count += val.length;
+        }
+      });
+      return count;
+    },
+    []
+  );
+
+  const handleOpenDeleteSubmission = (sub: InterestSubmissionRecord) => {
+    setDeleteSubmissionError(null);
+    setDeleteTargetSubmission(sub);
+  };
+
+  const handleCloseDeleteSubmission = () => {
+    if (isDeletingSubmission) return;
+    setDeleteTargetSubmission(null);
+    setDeleteSubmissionError(null);
+  };
+
+  const handleConfirmDeleteSubmission = async (submissionId: string) => {
+    if (isDeletingSubmission) return;
+    setIsDeletingSubmission(true);
+    setDeleteSubmissionError(null);
+
+    try {
+      const client = await getSupabaseClient();
+      if (!client) {
+        const msg = 'Supabase session unavailable. Please refresh and sign in again.';
+        setDeleteSubmissionError(msg);
+        onNotify('error', msg);
+        return;
+      }
+
+      const res = await deleteAdminInterestSubmission(client, submissionId);
+      if (!res.success) {
+        const errMsg = res.error || 'Failed to delete Expression of Interest submission.';
+        setDeleteSubmissionError(errMsg);
+        onNotify('error', errMsg);
+        return;
+      }
+
+      const deletedName = deleteTargetSubmission?.fullName || 'Student';
+      const deletedFiles = res.deletedStorageFilesCount ?? 0;
+
+      setSubmissions((prev) => prev.filter((item) => item.id !== submissionId));
+      setDeleteTargetSubmission(null);
+      setDeleteSubmissionError(null);
+
+      onNotify(
+        'success',
+        deletedFiles > 0
+          ? `Deleted ${deletedName}'s EOI submission and ${deletedFiles} associated uploaded ${
+              deletedFiles === 1 ? 'document' : 'documents'
+            }.`
+          : `Deleted ${deletedName}'s EOI submission.`
+      );
+      onSubmissionDeleted?.();
+    } finally {
+      setIsDeletingSubmission(false);
     }
   };
 
@@ -908,7 +1170,18 @@ export const InterestManagementPanel: React.FC<InterestManagementPanelProps> = (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
               {competitions.map((comp) => {
                 const count = submissionCountsByCompetition[comp.id] || 0;
-                const isOpen = Boolean(settingsMap[comp.id]?.isOpen);
+                const compSetting = settingsMap[comp.id];
+                const effectiveOpen = isEffectiveEoiOpen(
+                  Boolean(compSetting?.isOpen),
+                  compSetting?.closesAt,
+                  nowMs
+                );
+                const deadlineExpired =
+                  Boolean(compSetting?.closesAt) &&
+                  isEoiDeadlineExpired(compSetting?.closesAt, nowMs);
+                const lagosDeadline = compSetting?.closesAt
+                  ? formatLagosDeadlineDisplay(compSetting.closesAt)
+                  : '';
                 const isSelectedFilter = submissionsCompFilter === comp.id;
 
                 return (
@@ -953,15 +1226,31 @@ export const InterestManagementPanel: React.FC<InterestManagementPanelProps> = (
                         </span>
                         <span
                           className={`px-2 py-0.5 rounded-full text-[10px] font-bold border ${
-                            isOpen
+                            effectiveOpen
                               ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
+                              : deadlineExpired
+                              ? 'bg-rose-50 text-rose-800 border-rose-200'
                               : 'bg-slate-100 text-slate-600 border-slate-200'
                           }`}
                         >
-                          {isOpen ? 'Open' : 'Closed'}
+                          {effectiveOpen
+                            ? 'Open'
+                            : deadlineExpired
+                            ? 'Deadline Passed'
+                            : 'Closed'}
                         </span>
                       </div>
                     </div>
+
+                    {lagosDeadline && (
+                      <div className="text-[11px] text-slate-500 flex items-center gap-1.5">
+                        <CalendarClock className="w-3 h-3 text-amber-600 shrink-0" />
+                        <span className="truncate">
+                          {deadlineExpired ? 'Closed: ' : 'Closes: '}
+                          <span className="font-mono text-slate-700">{lagosDeadline}</span>
+                        </span>
+                      </div>
+                    )}
 
                     <div className="flex items-center justify-between pt-2 border-t border-slate-100 text-xs">
                       <span className="font-extrabold text-[#0B2545]">
@@ -971,13 +1260,15 @@ export const InterestManagementPanel: React.FC<InterestManagementPanelProps> = (
                         <button
                           type="button"
                           disabled={schemaPending || togglingCompId === comp.id}
-                          onClick={() => handleQuickToggleOpen(comp.id, !isOpen)}
+                          onClick={() => handleQuickToggleOpen(comp.id, !effectiveOpen)}
                           className="text-[11px] font-semibold text-slate-600 hover:text-[#0B2545] hover:underline cursor-pointer disabled:opacity-40"
                         >
                           {togglingCompId === comp.id
                             ? 'Updating...'
-                            : isOpen
+                            : effectiveOpen
                             ? 'Close'
+                            : deadlineExpired
+                            ? 'Reopen'
                             : 'Open'}
                         </button>
                         <span className="text-slate-300">•</span>
@@ -1170,33 +1461,42 @@ export const InterestManagementPanel: React.FC<InterestManagementPanelProps> = (
                           <Download className="w-3.5 h-3.5 text-emerald-600" />
                           <span>CSV</span>
                         </button>
-                        <button
-                          type="button"
-                          disabled={togglingCompId === group.competitionId}
-                          onClick={() =>
-                            handleQuickToggleOpen(
-                              group.competitionId,
-                              !compSettings?.isOpen
-                            )
-                          }
-                          className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border text-xs font-bold cursor-pointer ${
-                            compSettings?.isOpen
-                              ? 'bg-rose-50 border-rose-200 text-rose-800 hover:bg-rose-100'
-                              : 'bg-emerald-50 border-emerald-200 text-emerald-800 hover:bg-emerald-100'
-                          }`}
-                        >
-                          {compSettings?.isOpen ? (
-                            <>
-                              <Lock className="w-3.5 h-3.5" />
-                              <span>Close Form</span>
-                            </>
-                          ) : (
-                            <>
-                              <Unlock className="w-3.5 h-3.5" />
-                              <span>Reopen Form</span>
-                            </>
-                          )}
-                        </button>
+                        {(() => {
+                          const groupEffectiveOpen = isEffectiveEoiOpen(
+                            Boolean(compSettings?.isOpen),
+                            compSettings?.closesAt,
+                            nowMs
+                          );
+                          return (
+                            <button
+                              type="button"
+                              disabled={togglingCompId === group.competitionId}
+                              onClick={() =>
+                                handleQuickToggleOpen(
+                                  group.competitionId,
+                                  !groupEffectiveOpen
+                                )
+                              }
+                              className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border text-xs font-bold cursor-pointer ${
+                                groupEffectiveOpen
+                                  ? 'bg-rose-50 border-rose-200 text-rose-800 hover:bg-rose-100'
+                                  : 'bg-emerald-50 border-emerald-200 text-emerald-800 hover:bg-emerald-100'
+                              }`}
+                            >
+                              {groupEffectiveOpen ? (
+                                <>
+                                  <Lock className="w-3.5 h-3.5" />
+                                  <span>Close Form</span>
+                                </>
+                              ) : (
+                                <>
+                                  <Unlock className="w-3.5 h-3.5" />
+                                  <span>Reopen Form</span>
+                                </>
+                              )}
+                            </button>
+                          );
+                        })()}
                       </div>
                     </div>
 
@@ -1222,9 +1522,21 @@ export const InterestManagementPanel: React.FC<InterestManagementPanelProps> = (
                                   {sub.level}
                                 </span>
                               </div>
-                              <span className="text-[11px] font-mono text-slate-400">
-                                {formatTimestamp(sub.submittedAt)}
-                              </span>
+                              <div className="flex flex-wrap items-center gap-2.5">
+                                <span className="text-[11px] font-mono text-slate-400">
+                                  {formatTimestamp(sub.submittedAt)}
+                                </span>
+                                <button
+                                  type="button"
+                                  onClick={() => handleOpenDeleteSubmission(sub)}
+                                  disabled={isDeletingSubmission && deleteTargetSubmission?.id === sub.id}
+                                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-[11px] font-bold transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                                  title={`Delete submission from ${sub.fullName}`}
+                                >
+                                  <Trash2 className="w-3 h-3" />
+                                  <span>Delete Submission</span>
+                                </button>
+                              </div>
                             </div>
 
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-600">
@@ -1293,13 +1605,29 @@ export const InterestManagementPanel: React.FC<InterestManagementPanelProps> = (
                 {competitions.length === 0 ? (
                   <option value="">No competitions available</option>
                 ) : (
-                  competitions.map((comp) => (
-                    <option key={comp.id} value={comp.id}>
-                      {comp.abbreviation ? `[${comp.abbreviation}] ` : ''}
-                      {comp.name} [{comp.is_published ? 'Published' : 'Draft'}] (
-                      {settingsMap[comp.id]?.isOpen ? 'Open' : 'Closed'})
-                    </option>
-                  ))
+                  competitions.map((comp) => {
+                    const compSetting = settingsMap[comp.id];
+                    const effectiveOpen = isEffectiveEoiOpen(
+                      Boolean(compSetting?.isOpen),
+                      compSetting?.closesAt,
+                      nowMs
+                    );
+                    const deadlineExpired =
+                      Boolean(compSetting?.closesAt) &&
+                      isEoiDeadlineExpired(compSetting?.closesAt, nowMs);
+                    return (
+                      <option key={comp.id} value={comp.id}>
+                        {comp.abbreviation ? `[${comp.abbreviation}] ` : ''}
+                        {comp.name} [{comp.is_published ? 'Published' : 'Draft'}] (
+                        {effectiveOpen
+                          ? 'Open'
+                          : deadlineExpired
+                          ? 'Deadline Passed'
+                          : 'Closed'}
+                        )
+                      </option>
+                    );
+                  })
                 )}
               </select>
             </div>
@@ -1314,29 +1642,63 @@ export const InterestManagementPanel: React.FC<InterestManagementPanelProps> = (
 
           {subTab === 'preview' ? (
             selectedCompetition ? (
-              <div className="space-y-3">
-                <div className="p-3 rounded-xl bg-slate-100 border border-slate-200 text-xs text-slate-700 flex flex-wrap items-center justify-between gap-2">
-                  <span>
-                    Previewing live draft configuration for{' '}
-                    <strong>{selectedCompetition.name}</strong> (
-                    <strong>{draftSettings.isOpen ? 'Open' : 'Closed'}</strong>).
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => setSubTab('configure')}
-                    className="font-bold text-[#0B2545] hover:underline cursor-pointer"
-                  >
-                    &larr; Back to Form Builder
-                  </button>
-                </div>
+              (() => {
+                const draftResolved = resolveDraftClosesAt(
+                  deadlineDateInput,
+                  deadlineTimeInput
+                );
+                const previewClosesAt = draftResolved.ok
+                  ? draftResolved.closesAt
+                  : draftSettings.closesAt ?? null;
+                const previewEffectiveOpen = isEffectiveEoiOpen(
+                  draftSettings.isOpen,
+                  previewClosesAt,
+                  nowMs
+                );
+                const previewClosedReason = getEoiClosedReason(
+                  draftSettings.isOpen,
+                  previewClosesAt,
+                  nowMs
+                );
 
-                <ExpressionOfInterestSection
-                  competitionId={selectedCompetition.id}
-                  competitionName={selectedCompetition.name}
-                  competitionAbbreviation={selectedCompetition.abbreviation || undefined}
-                  previewSettings={draftSettings}
-                />
-              </div>
+                return (
+                  <div className="space-y-3">
+                    <div className="p-3 rounded-xl bg-slate-100 border border-slate-200 text-xs text-slate-700 flex flex-wrap items-center justify-between gap-2">
+                      <span>
+                        Previewing live draft configuration for{' '}
+                        <strong>{selectedCompetition.name}</strong> (
+                        <strong>
+                          {previewEffectiveOpen
+                            ? 'Open'
+                            : previewClosedReason === 'DEADLINE_EXPIRED'
+                            ? 'Closed (Deadline Passed)'
+                            : 'Closed'}
+                        </strong>
+                        ).
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => setSubTab('configure')}
+                        className="font-bold text-[#0B2545] hover:underline cursor-pointer"
+                      >
+                        &larr; Back to Form Builder
+                      </button>
+                    </div>
+
+                    <ExpressionOfInterestSection
+                      competitionId={selectedCompetition.id}
+                      competitionName={selectedCompetition.name}
+                      competitionAbbreviation={selectedCompetition.abbreviation || undefined}
+                      previewSettings={{
+                        ...draftSettings,
+                        isOpen: previewEffectiveOpen,
+                        closesAt: previewClosesAt,
+                        closedReason: previewClosedReason,
+                      }}
+                    />
+                  </div>
+                );
+              })()
             ) : null
           ) : (
             /* GOOGLE FORMS-STYLE BUILDER */
@@ -1371,7 +1733,7 @@ export const InterestManagementPanel: React.FC<InterestManagementPanelProps> = (
                       )}
                     </div>
                     <p className="text-xs text-slate-500">
-                      Control whether students can submit interest and provide the post-submission WhatsApp group invite link.
+                      Control manual open/closed state, schedule an automatic Nigeria-time closing deadline, and provide the post-submission WhatsApp invite link.
                     </p>
                   </div>
 
@@ -1385,9 +1747,26 @@ export const InterestManagementPanel: React.FC<InterestManagementPanelProps> = (
                         type="checkbox"
                         checked={draftSettings.isOpen}
                         onChange={(e) => {
+                          const nextChecked = e.target.checked;
+                          const resolved = resolveDraftClosesAt(
+                            deadlineDateInput,
+                            deadlineTimeInput
+                          );
+                          if (
+                            nextChecked &&
+                            resolved.ok &&
+                            resolved.closesAt &&
+                            isEoiDeadlineExpired(resolved.closesAt, Date.now())
+                          ) {
+                            setDeadlineError(
+                              'This EOI Closing Date & Time has passed. Set a new future deadline in Nigeria time or click "Clear Deadline" before reopening.'
+                            );
+                          } else if (!nextChecked) {
+                            setDeadlineError(null);
+                          }
                           setDraftSettings((prev) => ({
                             ...prev,
-                            isOpen: e.target.checked,
+                            isOpen: nextChecked,
                           }));
                           setIsDirty(true);
                         }}
@@ -1411,6 +1790,168 @@ export const InterestManagementPanel: React.FC<InterestManagementPanelProps> = (
                     </div>
                   </div>
                 )}
+
+                {/* Scheduled EOI Closing Date & Time (Africa/Lagos, UTC+1) */}
+                {(() => {
+                  const savedClosesAt = settingsMap[draftSettings.competitionId]?.closesAt ?? null;
+                  const savedDisplay = formatLagosDeadlineDisplay(savedClosesAt);
+                  const draftResolved = resolveDraftClosesAt(
+                    deadlineDateInput,
+                    deadlineTimeInput
+                  );
+                  const activePreviewIso = draftResolved.ok ? draftResolved.closesAt : null;
+                  const activePreviewDisplay = formatLagosDeadlineDisplay(activePreviewIso);
+                  const activePreviewExpired =
+                    Boolean(activePreviewIso) && isEoiDeadlineExpired(activePreviewIso, nowMs);
+
+                  return (
+                    <div className="p-4 rounded-xl bg-slate-50/80 border border-slate-200 space-y-3">
+                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div className="flex items-center gap-2">
+                          <CalendarClock className="w-4 h-4 text-[#0B2545] shrink-0" />
+                          <label
+                            htmlFor="eoi-closing-date-input"
+                            className="text-xs font-bold text-slate-800 uppercase tracking-wide"
+                          >
+                            EOI Closing Date &amp; Time
+                          </label>
+                          <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-50 text-[#0B2545] border border-blue-200">
+                            Nigeria Time (Africa/Lagos, UTC+1)
+                          </span>
+                        </div>
+
+                        {(deadlineDateInput || deadlineTimeInput || savedClosesAt) && (
+                          <button
+                            type="button"
+                            onClick={handleClearDraftDeadline}
+                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white hover:bg-rose-50 text-rose-700 border border-rose-200 text-[11px] font-bold transition-colors cursor-pointer self-start sm:self-auto"
+                          >
+                            <Trash2 className="w-3 h-3" />
+                            <span>Clear Deadline</span>
+                          </button>
+                        )}
+                      </div>
+
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div className="space-y-1">
+                          <label
+                            htmlFor="eoi-closing-date-input"
+                            className="block text-[11px] font-semibold text-slate-600"
+                          >
+                            Closing Date (Africa/Lagos)
+                          </label>
+                          <input
+                            id="eoi-closing-date-input"
+                            type="date"
+                            value={deadlineDateInput}
+                            onChange={(e) => {
+                              const nextDate = e.target.value;
+                              setDeadlineDateInput(nextDate);
+                              if (nextDate && !deadlineTimeInput) {
+                                setDeadlineTimeInput('23:59');
+                              }
+                              if (!nextDate) {
+                                setDeadlineTimeInput('');
+                              }
+                              setDeadlineError(null);
+                              const nextIso = nextDate
+                                ? lagosDateTimeToUtcIso(
+                                    nextDate,
+                                    deadlineTimeInput || '23:59'
+                                  )
+                                : null;
+                              setDraftSettings((prev) => ({
+                                ...prev,
+                                closesAt: nextIso,
+                              }));
+                              setIsDirty(true);
+                            }}
+                            className="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-[#0B2545] text-xs"
+                          />
+                        </div>
+
+                        <div className="space-y-1">
+                          <label
+                            htmlFor="eoi-closing-time-input"
+                            className="block text-[11px] font-semibold text-slate-600"
+                          >
+                            Closing Time (24h WAT)
+                          </label>
+                          <input
+                            id="eoi-closing-time-input"
+                            type="time"
+                            value={deadlineTimeInput}
+                            onChange={(e) => {
+                              const nextTime = e.target.value;
+                              setDeadlineTimeInput(nextTime);
+                              setDeadlineError(null);
+                              const nextIso =
+                                deadlineDateInput && nextTime
+                                  ? lagosDateTimeToUtcIso(deadlineDateInput, nextTime)
+                                  : null;
+                              setDraftSettings((prev) => ({
+                                ...prev,
+                                closesAt: nextIso,
+                              }));
+                              setIsDirty(true);
+                            }}
+                            className="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-[#0B2545] text-xs"
+                          />
+                        </div>
+                      </div>
+
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                        <div className="text-slate-600">
+                          {activePreviewDisplay ? (
+                            <span>
+                              Configured deadline:{' '}
+                              <strong className="font-mono text-slate-900">
+                                {activePreviewDisplay}
+                              </strong>
+                            </span>
+                          ) : (
+                            <span>
+                              No closing deadline scheduled — form follows the manual Open/Closed switch only.
+                            </span>
+                          )}
+                        </div>
+
+                        {activePreviewDisplay && (
+                          <span
+                            className={`px-2 py-0.5 rounded-full text-[10px] font-bold border ${
+                              activePreviewExpired
+                                ? 'bg-rose-50 text-rose-800 border-rose-200'
+                                : 'bg-emerald-50 text-emerald-800 border-emerald-200'
+                            }`}
+                          >
+                            {activePreviewExpired ? 'Deadline Passed' : 'Scheduled Closure Active'}
+                          </span>
+                        )}
+                      </div>
+
+                      {savedDisplay && (
+                        <p className="text-[11px] text-slate-500">
+                          Currently saved in database:{' '}
+                          <span className="font-mono font-semibold text-slate-700">
+                            {savedDisplay}
+                          </span>
+                        </p>
+                      )}
+
+                      {activePreviewExpired && !deadlineError && (
+                        <div className="p-2.5 rounded-lg bg-amber-50 border border-amber-200 text-amber-900 text-[11px] leading-relaxed">
+                          This deadline has passed, so submissions are automatically blocked. To reopen this EOI, set a new future closing date/time or click <strong>Clear Deadline</strong>.
+                        </div>
+                      )}
+
+                      {deadlineError && (
+                        <div className="p-2.5 rounded-lg bg-rose-50 border border-rose-200 text-rose-800 text-[11px] font-semibold leading-relaxed">
+                          {deadlineError}
+                        </div>
+                      )}
+                    </div>
+                  );
+                })()}
 
                 <div className="space-y-1.5">
                   <label className="block text-xs font-bold text-slate-800 uppercase tracking-wide">
@@ -1931,6 +2472,47 @@ export const InterestManagementPanel: React.FC<InterestManagementPanelProps> = (
           )}
         </div>
       )}
+
+      {/* Confirmation dialog for deleting an individual EOI submission */}
+      <DeleteInterestSubmissionDialog
+        submission={deleteTargetSubmission}
+        competitionName={
+          deleteTargetSubmission
+            ? competitionNameLookup[deleteTargetSubmission.competitionId] ||
+              deleteTargetSubmission.competitionId
+            : ''
+        }
+        attachedFilesCount={countSubmissionAttachedFiles(deleteTargetSubmission)}
+        isOpen={Boolean(deleteTargetSubmission)}
+        isDeleting={isDeletingSubmission}
+        error={deleteSubmissionError}
+        onClose={handleCloseDeleteSubmission}
+        onConfirmDelete={handleConfirmDeleteSubmission}
+      />
+
+      {/* Guarded dialog for reopening an EOI whose closing deadline has passed */}
+      <ReopenExpiredEoiDialog
+        isOpen={Boolean(reopenTargetCompId)}
+        competitionName={
+          reopenTargetCompId
+            ? competitionNameLookup[reopenTargetCompId] || reopenTargetCompId
+            : ''
+        }
+        expiredClosesAt={
+          reopenTargetCompId ? settingsMap[reopenTargetCompId]?.closesAt ?? null : null
+        }
+        isSubmitting={isReopeningExpired}
+        error={reopenExpiredError}
+        onClose={() => {
+          if (isReopeningExpired) return;
+          setReopenTargetCompId(null);
+          setReopenExpiredError(null);
+        }}
+        onReopenWithNewDeadline={(newClosesAt) =>
+          executeReopenWithDeadlineChange(newClosesAt)
+        }
+        onClearDeadlineAndReopen={() => executeReopenWithDeadlineChange(null)}
+      />
     </div>
   );
 };

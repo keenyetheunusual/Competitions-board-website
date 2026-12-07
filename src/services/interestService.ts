@@ -66,6 +66,47 @@ export interface PublicInterestFetchResult {
   error?: string;
 }
 
+export interface PublicInterestStatusesResult {
+  configured: boolean;
+  schemaPending?: boolean;
+  statuses: Record<string, boolean>;
+  deadlines: Record<string, string | null>;
+  error?: string;
+}
+
+export async function fetchPublicInterestStatuses(): Promise<PublicInterestStatusesResult> {
+  try {
+    const res = await fetch('/api/interest/statuses');
+    const data = await res.json().catch(() => ({}));
+
+    if (!res.ok) {
+      return {
+        configured: false,
+        statuses: {},
+        deadlines: {},
+        error: data.error || `Server responded with status ${res.status}`,
+      };
+    }
+
+    return {
+      configured: Boolean(data.configured),
+      schemaPending: Boolean(data.schemaPending),
+      statuses:
+        data.statuses && typeof data.statuses === 'object' ? data.statuses : {},
+      deadlines:
+        data.deadlines && typeof data.deadlines === 'object' ? data.deadlines : {},
+      error: data.error,
+    };
+  } catch (err: any) {
+    return {
+      configured: false,
+      statuses: {},
+      deadlines: {},
+      error: err.message || 'Unable to load public EOI statuses.',
+    };
+  }
+}
+
 export async function fetchPublicInterestSettings(
   competitionId: string
 ): Promise<PublicInterestFetchResult> {
@@ -79,6 +120,8 @@ export async function fetchPublicInterestSettings(
         settings: {
           competitionId,
           isOpen: false,
+          closesAt: null,
+          closedReason: null,
           customQuestions: [],
         },
         error: data.error || `Server responded with status ${res.status}`,
@@ -93,6 +136,8 @@ export async function fetchPublicInterestSettings(
       settings: {
         competitionId: data.settings?.competitionId || competitionId,
         isOpen: Boolean(data.settings?.isOpen),
+        closesAt: data.settings?.closesAt || null,
+        closedReason: data.settings?.closedReason || null,
         customQuestions: Array.isArray(data.settings?.customQuestions)
           ? data.settings.customQuestions
           : [],
@@ -106,6 +151,8 @@ export async function fetchPublicInterestSettings(
       settings: {
         competitionId,
         isOpen: false,
+        closesAt: null,
+        closedReason: null,
         customQuestions: [],
       },
       error: err.message || 'Unable to load Expression of Interest settings.',
@@ -455,6 +502,8 @@ export async function submitStudentInterest(
       return {
         success: false,
         code: data.code || 'SERVER_ERROR',
+        closedReason: data.closedReason || null,
+        closesAt: data.closesAt || null,
         error: data.error || `Submission failed (status ${res.status}).`,
       };
     }

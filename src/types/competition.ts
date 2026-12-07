@@ -81,6 +81,8 @@ export interface Competition {
   teamCoach?: string;
   priorityLevel?: 'High' | 'Medium' | 'Routine';
   isPublished?: boolean;
+  eoiOpen?: boolean;
+  eoiClosesAt?: string | null;
 }
 
 export type ViewMode = 
@@ -263,6 +265,8 @@ export type InterestAnswerValue =
 export interface PublicInterestSettings {
   competitionId: string;
   isOpen: boolean;
+  closesAt?: string | null;
+  closedReason?: 'DEADLINE_EXPIRED' | 'MANUAL_CLOSED' | null;
   customQuestions: InterestQuestion[];
   updatedAt?: string;
 }
@@ -288,6 +292,8 @@ export interface InterestSubmissionResponse {
   submittedAt?: string;
   whatsappGroupUrl?: string | null;
   error?: string;
+  closedReason?: 'DEADLINE_EXPIRED' | 'MANUAL_CLOSED' | null;
+  closesAt?: string | null;
   code?:
     | 'DUPLICATE_SUBMISSION'
     | 'INTEREST_CLOSED'

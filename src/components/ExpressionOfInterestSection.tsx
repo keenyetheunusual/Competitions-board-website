@@ -35,6 +35,12 @@ import {
   Calendar,
   Clock,
 } from 'lucide-react';
+import {
+  formatEoiCountdown,
+  formatLagosDeadlineDisplay,
+  isEffectiveEoiOpen,
+  isEoiDeadlineExpired,
+} from '../utils/eoiDeadline';
 
 interface ExpressionOfInterestSectionProps {
   competitionId: string;
@@ -93,6 +99,24 @@ export const ExpressionOfInterestSection: React.FC<ExpressionOfInterestSectionPr
     whatsappGroupUrl: string | null;
     submittedEmail: string;
   } | null>(null);
+  const [nowMs, setNowMs] = useState<number>(() => Date.now());
+
+  useEffect(() => {
+    if (!settings.closesAt) return;
+    const timer = window.setInterval(() => {
+      setNowMs(Date.now());
+    }, 15000);
+    return () => window.clearInterval(timer);
+  }, [settings.closesAt]);
+
+  const isDeadlineExpired =
+    settings.closedReason === 'DEADLINE_EXPIRED' ||
+    isEoiDeadlineExpired(settings.closesAt, nowMs);
+  const effectiveIsOpen = isEffectiveEoiOpen(settings.isOpen, settings.closesAt, nowMs);
+  const lagosDeadlineDisplay = formatLagosDeadlineDisplay(settings.closesAt);
+  const countdownText = effectiveIsOpen
+    ? formatEoiCountdown(settings.closesAt, nowMs)
+    : null;
 
   useEffect(() => {
     if (previewSettings) {
@@ -301,6 +325,16 @@ export const ExpressionOfInterestSection: React.FC<ExpressionOfInterestSectionPr
       return;
     }
 
+    if (!effectiveIsOpen) {
+      setIsFormExpanded(false);
+      setSubmitError(
+        isDeadlineExpired
+          ? 'The Expression of Interest deadline for this competition has passed.'
+          : 'Expressions of interest are closed for this competition.'
+      );
+      return;
+    }
+
     setIsSubmitting(true);
     const res = await submitStudentInterest(payload, settings.customQuestions);
     setIsSubmitting(false);
@@ -308,7 +342,12 @@ export const ExpressionOfInterestSection: React.FC<ExpressionOfInterestSectionPr
     if (!res.success) {
       setSubmitError(res.error || 'Could not submit your expression of interest.');
       if (res.code === 'INTEREST_CLOSED') {
-        setSettings((prev) => ({ ...prev, isOpen: false }));
+        setSettings((prev) => ({
+          ...prev,
+          isOpen: false,
+          closedReason: res.closedReason || prev.closedReason || null,
+          closesAt: res.closesAt !== undefined ? res.closesAt : prev.closesAt,
+        }));
         setIsFormExpanded(false);
       }
       return;
@@ -847,29 +886,51 @@ export const ExpressionOfInterestSection: React.FC<ExpressionOfInterestSectionPr
 
         {/* Status Badge */}
         {!isLoading && (
-          <span
-            className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold border self-start sm:self-auto ${
-              settings.isOpen
-                ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
-                : 'bg-slate-100 text-slate-700 border-slate-200'
-            }`}
-          >
+          <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto">
+            {effectiveIsOpen && countdownText && (
+              <span
+                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold border bg-amber-50 text-amber-900 border-amber-200"
+                title={lagosDeadlineDisplay ? `Closes ${lagosDeadlineDisplay}` : undefined}
+              >
+                <Clock className="w-3.5 h-3.5 text-amber-600" />
+                <span>{countdownText}</span>
+              </span>
+            )}
             <span
-              className={`w-2 h-2 rounded-full ${
-                settings.isOpen ? 'bg-emerald-600' : 'bg-slate-400'
+              className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold border ${
+                effectiveIsOpen
+                  ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
+                  : 'bg-slate-100 text-slate-700 border-slate-200'
               }`}
-            />
-            <span>{settings.isOpen ? 'Open for Interest' : 'Closed'}</span>
-          </span>
+            >
+              <span
+                className={`w-2 h-2 rounded-full ${
+                  effectiveIsOpen ? 'bg-emerald-600' : 'bg-slate-400'
+                }`}
+              />
+              <span>{effectiveIsOpen ? 'Open for Interest' : 'Closed'}</span>
+            </span>
+          </div>
         )}
       </div>
 
       {/* Explicit non-registration disclaimer */}
       <div className="p-3.5 rounded-xl bg-blue-50/70 border border-blue-200/80 flex items-start gap-2.5 text-xs text-slate-700">
         <Info className="w-4 h-4 text-[#0B2545] shrink-0 mt-0.5" />
-        <p className="leading-relaxed">
-          <strong className="text-[#0B2545]">Important Notice:</strong> Submitting an expression of interest simply lets the Competitions Board know you are interested in this competition. It does <strong>not</strong> constitute official competition registration.
-        </p>
+        <div className="space-y-1 leading-relaxed">
+          <p>
+            <strong className="text-[#0B2545]">Important Notice:</strong> Submitting an expression of interest simply lets the Competitions Board know you are interested in this competition. It does <strong>not</strong> constitute official competition registration.
+          </p>
+          {!isLoading && effectiveIsOpen && lagosDeadlineDisplay && (
+            <p className="text-[11px] font-semibold text-[#0B2545] flex items-center gap-1.5">
+              <Clock className="w-3.5 h-3.5 text-amber-600 shrink-0" />
+              <span>
+                EOI Closing Date &amp; Time: <span className="font-mono">{lagosDeadlineDisplay}</span>
+                {countdownText ? ` (${countdownText})` : ''}
+              </span>
+            </p>
+          )}
+        </div>
       </div>
 
       {/* Loading State */}
@@ -885,18 +946,24 @@ export const ExpressionOfInterestSection: React.FC<ExpressionOfInterestSectionPr
           <AlertCircle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
           <span>Unable to load the expression of interest form right now: {loadError}</span>
         </div>
-      ) : !settings.isOpen ? (
+      ) : !effectiveIsOpen ? (
         /* CLOSED STATE */
         <div className="p-6 rounded-xl bg-slate-50 border border-slate-200 text-center space-y-2">
           <div className="w-10 h-10 rounded-full bg-slate-200/80 text-slate-600 flex items-center justify-center mx-auto">
             <Lock className="w-5 h-5" />
           </div>
           <h3 className="text-sm font-bold text-slate-800">
-            Expressions of Interest Closed
+            {isDeadlineExpired
+              ? 'Expression of Interest Deadline Passed'
+              : 'Expressions of Interest Closed'}
           </h3>
           <p className="text-xs text-slate-600 max-w-md mx-auto leading-relaxed">
             {schemaPending
               ? 'Expressions of interest are not open yet for this competition.'
+              : isDeadlineExpired
+              ? lagosDeadlineDisplay
+                ? `The Expression of Interest deadline has passed (${lagosDeadlineDisplay}). Submissions are no longer being accepted for this competition.`
+                : 'The Expression of Interest deadline for this competition has passed. Submissions are no longer being accepted.'
               : 'Expressions of interest are no longer being accepted for this competition.'}
           </p>
         </div>

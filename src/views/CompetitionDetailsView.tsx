@@ -259,6 +259,142 @@ export const CompetitionDetailsView: React.FC<CompetitionDetailsViewProps> = ({
         </div>
       </div>
 
+      {/* Student Expression of Interest */}
+      <ExpressionOfInterestSection
+        competitionId={competition.id}
+        competitionName={competition.name}
+        competitionAbbreviation={competition.abbreviation}
+        previewSettings={
+          isAdminPreview
+            ? previewInterestSettings || {
+                competitionId: competition.id,
+                isOpen: false,
+                customQuestions: [],
+              }
+            : undefined
+        }
+      />
+
+      {/* Competition Documents & Resources (Moot problem, Competition rules, Other materials) */}
+      <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-xs space-y-6">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+          <div>
+            <div className="flex items-center gap-2">
+              <Scale className="w-5 h-5 text-[#0B2545]" />
+              <h2 className="text-lg font-bold text-slate-900">
+                Official Competition Documents &amp; Materials
+              </h2>
+            </div>
+            <p className="text-xs text-slate-500 mt-0.5">
+              Download the official moot problem, case dossier, rules of procedure, and study templates.
+            </p>
+          </div>
+
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-semibold self-start sm:self-auto">
+            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+            <span>{competition.documents.length} {competition.documents.length === 1 ? 'Document' : 'Documents'} Available</span>
+          </div>
+        </div>
+
+        {competition.documents.length === 0 ? (
+          <div className="p-8 rounded-xl bg-slate-50 border border-dashed border-slate-300 text-center space-y-2">
+            <FileText className="w-8 h-8 text-slate-400 mx-auto" />
+            <h3 className="text-sm font-bold text-slate-800">No Documents Uploaded Yet</h3>
+            <p className="text-xs text-slate-500 max-w-md mx-auto leading-relaxed">
+              Official moot problems, competition rules, and clarifications for this competition will appear here for public download once uploaded by the Competitions Board.
+            </p>
+          </div>
+        ) : (
+          <>
+            {/* Moot Problem Sub-section */}
+            <div className="space-y-4">
+              <div className="flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-amber-500"></span>
+                <h3 className="text-sm font-bold uppercase tracking-wider text-slate-800">
+                  1. Moot Problem &amp; Case Record
+                </h3>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                {mootProblems.length > 0 ? (
+                  mootProblems.map((doc) => (
+                    <DocumentCard
+                      key={doc.id}
+                      document={doc}
+                      onResolveUrl={
+                        onAdminResolveDocumentUrl
+                          ? (download) => onAdminResolveDocumentUrl(doc, download)
+                          : undefined
+                      }
+                    />
+                  ))
+                ) : (
+                  <div className="col-span-full p-4 rounded-xl bg-slate-50 text-slate-500 text-xs border border-dashed border-slate-300 text-center">
+                    Moot problem or clarifications pending official publication.
+                  </div>
+                )}
+              </div>
+            </div>
+
+            {/* Competition Rules Sub-section */}
+            <div className="space-y-4 pt-4 border-t border-slate-100">
+              <div className="flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-[#0B2545]"></span>
+                <h3 className="text-sm font-bold uppercase tracking-wider text-slate-800">
+                  2. Competition Rules, Regulations &amp; Templates
+                </h3>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                {competitionRules.length > 0 ? (
+                  competitionRules.map((doc) => (
+                    <DocumentCard
+                      key={doc.id}
+                      document={doc}
+                      onResolveUrl={
+                        onAdminResolveDocumentUrl
+                          ? (download) => onAdminResolveDocumentUrl(doc, download)
+                          : undefined
+                      }
+                    />
+                  ))
+                ) : (
+                  <div className="col-span-full p-4 rounded-xl bg-slate-50 text-slate-500 text-xs border border-dashed border-slate-300 text-center">
+                    Rules and template files pending release.
+                  </div>
+                )}
+              </div>
+            </div>
+
+            {/* Other Supplementary Materials Sub-section (rendered when Other docs exist) */}
+            {otherDocuments.length > 0 && (
+              <div className="space-y-4 pt-4 border-t border-slate-100">
+                <div className="flex items-center gap-2">
+                  <span className="w-2 h-2 rounded-full bg-slate-500"></span>
+                  <h3 className="text-sm font-bold uppercase tracking-wider text-slate-800">
+                    3. Supplementary &amp; Other Materials
+                  </h3>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                  {otherDocuments.map((doc) => (
+                    <DocumentCard
+                      key={doc.id}
+                      document={doc}
+                      onResolveUrl={
+                        onAdminResolveDocumentUrl
+                          ? (download) => onAdminResolveDocumentUrl(doc, download)
+                          : undefined
+                      }
+                    />
+                  ))}
+                </div>
+              </div>
+            )}
+          </>
+        )}
+      </div>
+
       {/* 2-Column Layout: Dates & Registration on Left, Timeline on Right */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         {/* Left Column: Dates and Registration Requirements (2 cols) */}
@@ -509,142 +645,6 @@ export const CompetitionDetailsView: React.FC<CompetitionDetailsViewProps> = ({
             )}
           </div>
         </div>
-      </div>
-
-      {/* Student Expression of Interest */}
-      <ExpressionOfInterestSection
-        competitionId={competition.id}
-        competitionName={competition.name}
-        competitionAbbreviation={competition.abbreviation}
-        previewSettings={
-          isAdminPreview
-            ? previewInterestSettings || {
-                competitionId: competition.id,
-                isOpen: false,
-                customQuestions: [],
-              }
-            : undefined
-        }
-      />
-
-      {/* Required Section 3: Documents (Moot problem, Competition rules, Other materials) */}
-      <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-xs space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
-          <div>
-            <div className="flex items-center gap-2">
-              <Scale className="w-5 h-5 text-[#0B2545]" />
-              <h2 className="text-lg font-bold text-slate-900">
-                Official Competition Documents &amp; Materials
-              </h2>
-            </div>
-            <p className="text-xs text-slate-500 mt-0.5">
-              Download the official moot problem, case dossier, rules of procedure, and study templates.
-            </p>
-          </div>
-
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-semibold self-start sm:self-auto">
-            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
-            <span>{competition.documents.length} {competition.documents.length === 1 ? 'Document' : 'Documents'} Available</span>
-          </div>
-        </div>
-
-        {competition.documents.length === 0 ? (
-          <div className="p-8 rounded-xl bg-slate-50 border border-dashed border-slate-300 text-center space-y-2">
-            <FileText className="w-8 h-8 text-slate-400 mx-auto" />
-            <h3 className="text-sm font-bold text-slate-800">No Documents Uploaded Yet</h3>
-            <p className="text-xs text-slate-500 max-w-md mx-auto leading-relaxed">
-              Official moot problems, competition rules, and clarifications for this competition will appear here for public download once uploaded by the Competitions Board.
-            </p>
-          </div>
-        ) : (
-          <>
-            {/* Moot Problem Sub-section */}
-            <div className="space-y-4">
-              <div className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-amber-500"></span>
-                <h3 className="text-sm font-bold uppercase tracking-wider text-slate-800">
-                  1. Moot Problem &amp; Case Record
-                </h3>
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                {mootProblems.length > 0 ? (
-                  mootProblems.map((doc) => (
-                    <DocumentCard
-                      key={doc.id}
-                      document={doc}
-                      onResolveUrl={
-                        onAdminResolveDocumentUrl
-                          ? (download) => onAdminResolveDocumentUrl(doc, download)
-                          : undefined
-                      }
-                    />
-                  ))
-                ) : (
-                  <div className="col-span-full p-4 rounded-xl bg-slate-50 text-slate-500 text-xs border border-dashed border-slate-300 text-center">
-                    Moot problem or clarifications pending official publication.
-                  </div>
-                )}
-              </div>
-            </div>
-
-            {/* Competition Rules Sub-section */}
-            <div className="space-y-4 pt-4 border-t border-slate-100">
-              <div className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-[#0B2545]"></span>
-                <h3 className="text-sm font-bold uppercase tracking-wider text-slate-800">
-                  2. Competition Rules, Regulations &amp; Templates
-                </h3>
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                {competitionRules.length > 0 ? (
-                  competitionRules.map((doc) => (
-                    <DocumentCard
-                      key={doc.id}
-                      document={doc}
-                      onResolveUrl={
-                        onAdminResolveDocumentUrl
-                          ? (download) => onAdminResolveDocumentUrl(doc, download)
-                          : undefined
-                      }
-                    />
-                  ))
-                ) : (
-                  <div className="col-span-full p-4 rounded-xl bg-slate-50 text-slate-500 text-xs border border-dashed border-slate-300 text-center">
-                    Rules and template files pending release.
-                  </div>
-                )}
-              </div>
-            </div>
-
-            {/* Other Supplementary Materials Sub-section (rendered when Other docs exist) */}
-            {otherDocuments.length > 0 && (
-              <div className="space-y-4 pt-4 border-t border-slate-100">
-                <div className="flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-slate-500"></span>
-                  <h3 className="text-sm font-bold uppercase tracking-wider text-slate-800">
-                    3. Supplementary &amp; Other Materials
-                  </h3>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                  {otherDocuments.map((doc) => (
-                    <DocumentCard
-                      key={doc.id}
-                      document={doc}
-                      onResolveUrl={
-                        onAdminResolveDocumentUrl
-                          ? (download) => onAdminResolveDocumentUrl(doc, download)
-                          : undefined
-                      }
-                    />
-                  ))}
-                </div>
-              </div>
-            )}
-          </>
-        )}
       </div>
     </div>
   );
