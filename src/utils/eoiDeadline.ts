@@ -1,4 +1,4 @@
-import { isValidCalendarDate } from './dateFormat';
+import { isValidCalendarDate } from './dateFormat.js';
 
 export const EOI_TIMEZONE = 'Africa/Lagos';
 const LAGOS_UTC_OFFSET_MS = 60 * 60 * 1000; // Africa/Lagos is permanently UTC+1 (no DST)

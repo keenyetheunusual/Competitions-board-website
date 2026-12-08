@@ -6,15 +6,15 @@ import fs from 'fs';
 import { createClient } from '@supabase/supabase-js';
 
 import crypto from 'crypto';
-import { executeInterestSubmissionDeletion } from './server/deleteInterestSubmission.ts';
+import { executeInterestSubmissionDeletion } from './server/deleteInterestSubmission.js';
 import {
   generatePendingUploadDeleteToken,
   verifyPendingUploadOwnership,
-} from './server/uploadTokenUtils.ts';
+} from './server/uploadTokenUtils.js';
 import {
   getEoiClosedReason,
   isEffectiveEoiOpen,
-} from './src/utils/eoiDeadline.ts';
+} from './src/utils/eoiDeadline.js';
 
 dotenv.config();
 
@@ -35,7 +35,9 @@ function getPublicSupabaseCredentials() {
   let url = process.env.SUPABASE_URL;
   let key = process.env.SUPABASE_PUBLISHABLE_KEY;
 
-  if (!url || !key) {
+  const isVercelEnv = Boolean(process.env.VERCEL || process.env.VERCEL_ENV);
+
+  if ((!url || !key) && !isVercelEnv) {
     try {
       const candidateFiles = ['/proc/self/environ', '/proc/1/environ', '/proc/116/environ'];
       try {
@@ -1593,4 +1595,28 @@ async function startServer() {
   });
 }
 
-startServer();
+function isRunningAsStandaloneEntry(): boolean {
+  if (
+    process.env.VERCEL ||
+    process.env.VERCEL_ENV ||
+    process.env.AWS_LAMBDA_FUNCTION_NAME
+  ) {
+    return false;
+  }
+
+  try {
+    const entryArg = process.argv[1];
+    if (!entryArg) return false;
+    const resolvedEntry = fs.realpathSync(path.resolve(entryArg));
+    const resolvedCurrent = fs.realpathSync(path.resolve(__filename));
+    return resolvedEntry === resolvedCurrent;
+  } catch {
+    return false;
+  }
+}
+
+if (isRunningAsStandaloneEntry()) {
+  startServer();
+}
+
+export default app;
