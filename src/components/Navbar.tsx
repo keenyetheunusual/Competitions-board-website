@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { ViewMode } from '../types/competition';
-import { LayoutDashboard, Trophy, Calendar as CalendarIcon, Menu, X, ExternalLink, School } from 'lucide-react';
+import { LayoutDashboard, Trophy, Calendar as CalendarIcon, Menu, X, School } from 'lucide-react';
 import { ThemeToggle } from './ThemeToggle';
 
 interface NavbarProps {
@@ -32,7 +32,6 @@ export const Navbar: React.FC<NavbarProps> = ({
       id: 'calendar' as ViewMode,
       label: 'Calendar',
       icon: CalendarIcon,
-      isNew: true,
     },
   ];
 
@@ -44,19 +43,10 @@ export const Navbar: React.FC<NavbarProps> = ({
   return (
     <header className="sticky top-0 z-40 bg-white dark:bg-[#0B1730] border-b border-brand-light/40 dark:border-slate-800 shadow-xs transition-colors duration-200">
       {/* Top institutional strip */}
-      <div className="bg-brand-strip dark:bg-[#050D1D] text-slate-200 text-xs py-1.5 px-4 sm:px-6">
-        <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2">
-            <span className="inline-block w-2 h-2 rounded-full bg-brand-gold"></span>
-            <span className="font-semibold tracking-wide text-white">UNIVERSITY OF UYO</span>
-          </div>
-          <div className="flex items-center gap-3 text-xs text-slate-300">
-            <span className="text-brand-gold font-medium">Academic Year 2026/2027</span>
-            <span className="text-slate-500 hidden md:inline">|</span>
-            <span className="hidden md:inline text-slate-400">Public Information Portal</span>
-          </div>
-        </div>
-      </div>
+      <div
+        aria-hidden="true"
+        className="bg-brand-strip dark:bg-[#050D1D] py-1.5 px-4 sm:px-6 min-h-[28px]"
+      />
 
       {/* Main navigation container */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -111,29 +101,14 @@ export const Navbar: React.FC<NavbarProps> = ({
                       {item.badge}
                     </span>
                   )}
-                  {item.isNew && !isActive && (
-                    <span className="text-[10px] bg-blue-50 dark:bg-blue-950/70 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800/60 px-1.5 py-0.2 rounded font-medium">
-                      Preview
-                    </span>
-                  )}
                 </button>
               );
             })}
           </nav>
 
-          {/* Right Action: Theme switcher, Official Uniuyo Portal link and Mobile hamburger */}
+          {/* Right Action: Theme switcher and Mobile hamburger */}
           <div className="flex items-center gap-2">
             <ThemeToggle variant="header" />
-
-            <a
-              href="https://uniuyo.edu.ng"
-              target="_blank"
-              rel="noreferrer"
-              className="hidden lg:inline-flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400 hover:text-brand-primary dark:hover:text-blue-300 font-medium px-3 py-1.5 rounded-md hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
-            >
-              <span>uniuyo.edu.ng</span>
-              <ExternalLink className="w-3.5 h-3.5 text-slate-400 dark:text-slate-500" />
-            </a>
 
             {/* Mobile menu button */}
             <button
@@ -175,11 +150,6 @@ export const Navbar: React.FC<NavbarProps> = ({
                     }`}
                   >
                     {item.badge}
-                  </span>
-                )}
-                {item.isNew && (
-                  <span className={`text-[10px] px-1.5 py-0.5 rounded ${isActive ? 'bg-white/20 text-white' : 'bg-blue-50 dark:bg-blue-950/70 text-blue-700 dark:text-blue-300'}`}>
-                    Preview
                   </span>
                 )}
               </button>

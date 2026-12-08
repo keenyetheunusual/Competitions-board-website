@@ -132,7 +132,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
               Team Uniuyo Competitions Hub
             </h1>
             <p className="text-sm sm:text-base text-slate-200 leading-relaxed">
-              Welcome to the official competitions hub for the Faculty of Law, University of Uyo. Explore upcoming national and international moot courts, access case problems and rules, track deadlines, and follow our student advocacy delegations.
+              Welcome to the official Competitions Hub for the Faculty of Law, University of Uyo. Explore upcoming national and international moot, arbitration and academic competitions. Access case problems and rules, track deadlines, and follow our student advocacy programmes.
             </p>
           </div>
 

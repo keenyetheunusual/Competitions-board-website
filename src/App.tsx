@@ -17,7 +17,7 @@ import { AdminDashboardView } from './views/AdminDashboardView';
 import { fetchCompetitionsFromApi } from './services/competitionsService';
 import { fetchPublicInterestStatuses } from './services/interestService';
 import { getSupabaseClient, verifyAdminProfile } from './lib/supabase';
-import { Database, AlertTriangle, RefreshCw, CheckCircle2, Sparkles, Shield, Lock, ArrowLeft } from 'lucide-react';
+import { AlertTriangle, RefreshCw, CheckCircle2, Sparkles, Lock, ArrowLeft } from 'lucide-react';
 
 function readCompetitionIdFromUrl(): string | null {
   try {
@@ -307,70 +307,6 @@ export default function App() {
         onNavigate={handleNavigate}
         totalCompetitionsCount={activeCompetitions.length}
       />
-
-      {/* Supabase Status Banner (Only on public view pages) */}
-      {isPublicView && (
-        <div className="bg-brand-surface/90 dark:bg-[#0C1933]/95 border-b border-brand-light/40 dark:border-slate-800 px-4 py-2 text-xs">
-          <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-2">
-              <Database className="w-3.5 h-3.5 text-brand-primary dark:text-blue-400" />
-              <span className="font-semibold text-slate-700 dark:text-slate-200">Supabase Integration:</span>
-              {isLoading ? (
-                <span className="inline-flex items-center gap-1.5 text-slate-500 dark:text-slate-400">
-                  <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
-                  <span>Connecting to public.public_competitions...</span>
-                </span>
-              ) : isSupabaseConnected ? (
-                <span className="inline-flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400 font-medium">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-                  <span>Connected</span>
-                  <span className="text-slate-400 dark:text-slate-500">•</span>
-                  <span className="text-slate-600 dark:text-slate-300">
-                    {liveCompetitions.length === 1 
-                      ? '1 live competition loaded' 
-                      : `${liveCompetitions.length} live competitions loaded`}
-                  </span>
-                </span>
-              ) : (
-                <span className="inline-flex items-center gap-1.5 text-amber-700 dark:text-amber-400 font-medium">
-                  <AlertTriangle className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
-                  <span>Connection pending</span>
-                </span>
-              )}
-            </div>
-
-            <div className="flex items-center gap-3">
-              {liveCompetitions.length === 0 && !isLoading && isSupabaseConnected && (
-                <button
-                  onClick={() => setShowSamplePreview(!showSamplePreview)}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white dark:bg-[#122242] border border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600 text-slate-700 dark:text-slate-200 hover:text-brand-primary dark:hover:text-blue-300 font-semibold text-[11px] transition-colors shadow-2xs"
-                >
-                  <Sparkles className="w-3 h-3 text-amber-500" />
-                  <span>{showSamplePreview ? 'Hide Sample Preview' : 'Preview with Sample Roster'}</span>
-                </button>
-              )}
-              {adminProfile && (
-                <button
-                  onClick={() => handleNavigate('admin-dashboard')}
-                  className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-brand-primary dark:bg-blue-700 text-white text-[11px] font-bold hover:bg-brand-secondary dark:hover:bg-blue-600 transition-colors"
-                >
-                  <Shield className="w-3 h-3 text-brand-gold" />
-                  <span>Admin Portal</span>
-                </button>
-              )}
-              <button
-                onClick={loadData}
-                disabled={isLoading}
-                title="Refresh from Supabase"
-                className="inline-flex items-center gap-1 text-slate-500 dark:text-slate-400 hover:text-brand-primary dark:hover:text-blue-300 font-medium transition-colors"
-              >
-                <RefreshCw className={`w-3 h-3 ${isLoading ? 'animate-spin text-brand-primary dark:text-blue-400' : ''}`} />
-                <span className="hidden sm:inline">Refresh</span>
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
 
       {/* Main Content Area */}
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
