@@ -373,7 +373,7 @@ export const ExpressionOfInterestSection: React.FC<ExpressionOfInterestSectionPr
           className={`w-full px-3.5 py-2.5 rounded-lg border text-xs sm:text-sm dark:text-slate-100 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-500 ${
             err
               ? 'border-rose-400 dark:border-rose-500 bg-rose-50/30 dark:bg-rose-950/30'
-              : 'border-slate-300 dark:border-slate-600 bg-white dark:bg-[#091326]'
+              : 'border-slate-300 dark:border-slate-600 bg-white dark:bg-ink-sunken'
           }`}
         />
       );
@@ -392,7 +392,7 @@ export const ExpressionOfInterestSection: React.FC<ExpressionOfInterestSectionPr
               className={`flex items-center gap-2.5 p-2.5 rounded-lg border text-xs cursor-pointer transition-colors ${
                 !isOtherActive && valStr === opt
                   ? 'bg-blue-50/70 dark:bg-blue-950/60 border-brand-primary dark:border-blue-500 text-brand-primary dark:text-blue-300 font-semibold'
-                  : 'bg-white dark:bg-[#132342] border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-[#182C54]'
+                  : 'bg-white dark:bg-ink-inset border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-ink-hover'
               }`}
             >
               <input
@@ -415,7 +415,7 @@ export const ExpressionOfInterestSection: React.FC<ExpressionOfInterestSectionPr
               className={`p-2.5 rounded-lg border space-y-2 transition-colors ${
                 isOtherActive
                   ? 'bg-blue-50/70 dark:bg-blue-950/60 border-brand-primary dark:border-blue-500'
-                  : 'bg-white dark:bg-[#132342] border-slate-200 dark:border-slate-700'
+                  : 'bg-white dark:bg-ink-inset border-slate-200 dark:border-slate-700'
               }`}
             >
               <label className="flex items-center gap-2.5 text-xs cursor-pointer text-slate-700 dark:text-slate-200 font-medium">
@@ -441,7 +441,7 @@ export const ExpressionOfInterestSection: React.FC<ExpressionOfInterestSectionPr
                     setQuestionAnswer(q.id, `Other: ${txt}`);
                   }}
                   placeholder="Please specify..."
-                  className="w-full px-3 py-1.5 rounded-md border border-slate-300 dark:border-slate-600 bg-white dark:bg-[#091326] text-xs dark:text-slate-100 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-500"
+                  className="w-full px-3 py-1.5 rounded-md border border-slate-300 dark:border-slate-600 bg-white dark:bg-ink-sunken text-xs dark:text-slate-100 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-500"
                 />
               )}
             </div>
@@ -466,7 +466,7 @@ export const ExpressionOfInterestSection: React.FC<ExpressionOfInterestSectionPr
                 className={`flex items-center gap-2.5 p-2.5 rounded-lg border text-xs cursor-pointer transition-colors ${
                   checked
                     ? 'bg-blue-50/70 dark:bg-blue-950/60 border-brand-primary dark:border-blue-500 text-brand-primary dark:text-blue-300 font-semibold'
-                    : 'bg-white dark:bg-[#132342] border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-[#182C54]'
+                    : 'bg-white dark:bg-ink-inset border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-ink-hover'
                 }`}
               >
                 <input
@@ -485,7 +485,7 @@ export const ExpressionOfInterestSection: React.FC<ExpressionOfInterestSectionPr
               className={`p-2.5 rounded-lg border space-y-2 transition-colors ${
                 isOtherChecked
                   ? 'bg-blue-50/70 dark:bg-blue-950/60 border-brand-primary dark:border-blue-500'
-                  : 'bg-white dark:bg-[#132342] border-slate-200 dark:border-slate-700'
+                  : 'bg-white dark:bg-ink-inset border-slate-200 dark:border-slate-700'
               }`}
             >
               <label className="flex items-center gap-2.5 text-xs cursor-pointer text-slate-700 dark:text-slate-200 font-medium">
@@ -503,7 +503,7 @@ export const ExpressionOfInterestSection: React.FC<ExpressionOfInterestSectionPr
                   value={otherInputs[q.id] || ''}
                   onChange={(e) => handleCheckboxOtherTextChange(q, e.target.value)}
                   placeholder="Please specify..."
-                  className="w-full px-3 py-1.5 rounded-md border border-slate-300 dark:border-slate-600 bg-white dark:bg-[#091326] text-xs dark:text-slate-100 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-500"
+                  className="w-full px-3 py-1.5 rounded-md border border-slate-300 dark:border-slate-600 bg-white dark:bg-ink-sunken text-xs dark:text-slate-100 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-500"
                 />
               )}
             </div>
@@ -534,7 +534,7 @@ export const ExpressionOfInterestSection: React.FC<ExpressionOfInterestSectionPr
             className={`w-full px-3.5 py-2.5 rounded-lg border text-xs sm:text-sm dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-500 ${
               err
                 ? 'border-rose-400 dark:border-rose-500 bg-rose-50/30 dark:bg-rose-950/30'
-                : 'border-slate-300 dark:border-slate-600 bg-white dark:bg-[#091326]'
+                : 'border-slate-300 dark:border-slate-600 bg-white dark:bg-ink-sunken'
             }`}
           >
             <option value="">Choose an option...</option>
@@ -556,7 +556,7 @@ export const ExpressionOfInterestSection: React.FC<ExpressionOfInterestSectionPr
                 setQuestionAnswer(q.id, `Other: ${txt}`);
               }}
               placeholder="Please specify your answer..."
-              className="w-full px-3.5 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-[#091326] text-xs sm:text-sm dark:text-slate-100 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-500"
+              className="w-full px-3.5 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-ink-sunken text-xs sm:text-sm dark:text-slate-100 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-500"
             />
           )}
         </div>
@@ -595,12 +595,12 @@ export const ExpressionOfInterestSection: React.FC<ExpressionOfInterestSectionPr
           )}
 
           <div
-            className={`p-4 rounded-xl border-2 border-dashed text-center space-y-2 transition-colors ${
+            className={`p-4 rounded-lg border-2 border-dashed text-center space-y-2 transition-colors ${
               err || upError
                 ? 'border-rose-300 dark:border-rose-700/70 bg-rose-50/40 dark:bg-rose-950/25'
                 : atLimit
                 ? 'border-emerald-200 dark:border-emerald-800/70 bg-emerald-50/30 dark:bg-emerald-950/25'
-                : 'border-slate-300 dark:border-slate-600 bg-slate-50/70 dark:bg-[#132342]/70 hover:bg-slate-50 dark:hover:bg-[#132342]'
+                : 'border-slate-300 dark:border-slate-600 bg-slate-50/70 dark:bg-ink-inset/70 hover:bg-slate-50 dark:hover:bg-ink-inset'
             }`}
           >
             <UploadCloud className="w-6 h-6 text-brand-primary dark:text-blue-400 mx-auto" />
@@ -617,7 +617,7 @@ export const ExpressionOfInterestSection: React.FC<ExpressionOfInterestSectionPr
             </div>
 
             {!atLimit && (
-              <label className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-brand-primary dark:bg-blue-700 hover:bg-brand-secondary dark:hover:bg-blue-600 text-white text-xs font-bold cursor-pointer transition-colors">
+              <label className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-brand-primary dark:bg-blue-500 hover:bg-brand-secondary dark:hover:bg-blue-400 text-white dark:text-slate-950 text-xs font-bold cursor-pointer transition-colors">
                 <UploadCloud className="w-3.5 h-3.5 text-brand-gold" />
                 <span>{activeUpload ? 'Uploading...' : 'Choose File'}</span>
                 <input
@@ -675,7 +675,7 @@ export const ExpressionOfInterestSection: React.FC<ExpressionOfInterestSectionPr
                   <button
                     type="button"
                     onClick={() => handleRemoveUploadedFile(q, fileRef)}
-                    className="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-white dark:bg-[#132342] border border-slate-200 dark:border-slate-600 text-rose-700 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 text-[11px] font-semibold cursor-pointer shrink-0"
+                    className="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-white dark:bg-ink-inset border border-slate-200 dark:border-slate-600 text-rose-700 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 text-[11px] font-semibold cursor-pointer shrink-0"
                   >
                     <Trash2 className="w-3 h-3" />
                     <span>Remove</span>
@@ -696,7 +696,7 @@ export const ExpressionOfInterestSection: React.FC<ExpressionOfInterestSectionPr
         answers[q.id] !== undefined && answers[q.id] !== '' ? Number(answers[q.id]) : null;
 
       return (
-        <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-[#132342] border border-slate-200 dark:border-slate-700 space-y-3">
+        <div className="p-3.5 rounded-lg bg-slate-50 dark:bg-ink-inset border border-slate-200 dark:border-slate-700 space-y-3">
           {(q.scaleMinLabel || q.scaleMaxLabel) && (
             <div className="flex items-center justify-between gap-4 text-[11px] font-semibold text-slate-600 dark:text-slate-300">
               <span>{q.scaleMinLabel || min}</span>
@@ -713,8 +713,8 @@ export const ExpressionOfInterestSection: React.FC<ExpressionOfInterestSectionPr
                   onClick={() => setQuestionAnswer(q.id, val)}
                   className={`flex-1 min-w-[36px] py-2 px-2 rounded-lg border text-xs font-bold transition-all cursor-pointer ${
                     active
-                      ? 'bg-brand-primary dark:bg-blue-600 border-brand-primary dark:border-blue-500 text-white shadow-2xs'
-                      : 'bg-white dark:bg-[#091326] border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-200 hover:border-brand-primary dark:hover:border-blue-500'
+                      ? 'bg-brand-primary dark:bg-blue-500 border-brand-primary dark:border-blue-500 text-white dark:text-slate-950'
+                      : 'bg-white dark:bg-ink-sunken border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-200 hover:border-brand-primary dark:hover:border-blue-500'
                   }`}
                 >
                   {val}
@@ -742,7 +742,7 @@ export const ExpressionOfInterestSection: React.FC<ExpressionOfInterestSectionPr
         answers[q.id] !== undefined && answers[q.id] !== '' ? Number(answers[q.id]) : 0;
 
       return (
-        <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-[#132342] border border-slate-200 dark:border-slate-700 flex flex-wrap items-center justify-between gap-3">
+        <div className="p-3.5 rounded-lg bg-slate-50 dark:bg-ink-inset border border-slate-200 dark:border-slate-700 flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-1.5">
             {stars.map((starVal) => {
               const filled = starVal <= currentRating;
@@ -795,7 +795,7 @@ export const ExpressionOfInterestSection: React.FC<ExpressionOfInterestSectionPr
             className={`w-full pl-9 pr-3.5 py-2.5 rounded-lg border text-xs sm:text-sm dark:text-slate-100 dark:[color-scheme:dark] focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-500 ${
               err
                 ? 'border-rose-400 dark:border-rose-500 bg-rose-50/30 dark:bg-rose-950/30'
-                : 'border-slate-300 dark:border-slate-600 bg-white dark:bg-[#091326]'
+                : 'border-slate-300 dark:border-slate-600 bg-white dark:bg-ink-sunken'
             }`}
           />
         </div>
@@ -814,7 +814,7 @@ export const ExpressionOfInterestSection: React.FC<ExpressionOfInterestSectionPr
             className={`w-full pl-9 pr-3.5 py-2.5 rounded-lg border text-xs sm:text-sm dark:text-slate-100 dark:[color-scheme:dark] focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-500 ${
               err
                 ? 'border-rose-400 dark:border-rose-500 bg-rose-50/30 dark:bg-rose-950/30'
-                : 'border-slate-300 dark:border-slate-600 bg-white dark:bg-[#091326]'
+                : 'border-slate-300 dark:border-slate-600 bg-white dark:bg-ink-sunken'
             }`}
           />
         </div>
@@ -830,8 +830,8 @@ export const ExpressionOfInterestSection: React.FC<ExpressionOfInterestSectionPr
               key={`${q.id}-${choice}`}
               className={`flex items-center justify-center gap-2 p-2.5 rounded-lg border text-xs font-semibold cursor-pointer transition-colors ${
                 value === choice
-                  ? 'bg-brand-primary dark:bg-blue-600 border-brand-primary dark:border-blue-500 text-white'
-                  : 'bg-white dark:bg-[#132342] border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-[#182C54]'
+                  ? 'bg-brand-primary dark:bg-blue-500 border-brand-primary dark:border-blue-500 text-white dark:text-slate-950'
+                  : 'bg-white dark:bg-ink-inset border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-ink-hover'
               }`}
             >
               <input
@@ -860,7 +860,7 @@ export const ExpressionOfInterestSection: React.FC<ExpressionOfInterestSectionPr
         className={`w-full px-3.5 py-2.5 rounded-lg border text-xs sm:text-sm dark:text-slate-100 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-500 ${
           err
             ? 'border-rose-400 dark:border-rose-500 bg-rose-50/30 dark:bg-rose-950/30'
-            : 'border-slate-300 dark:border-slate-600 bg-white dark:bg-[#091326]'
+            : 'border-slate-300 dark:border-slate-600 bg-white dark:bg-ink-sunken'
         }`}
       />
     );
@@ -869,15 +869,14 @@ export const ExpressionOfInterestSection: React.FC<ExpressionOfInterestSectionPr
   return (
     <div
       id="expression-of-interest"
-      className="bg-white dark:bg-[#0E1B36] rounded-2xl border border-slate-200 dark:border-slate-700/80 p-6 sm:p-8 shadow-xs space-y-5"
+      className="scroll-mt-24 space-y-5"
     >
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 dark:border-slate-700/80 pb-4">
+      <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
         <div className="space-y-1">
           <div className="flex items-center gap-2 flex-wrap">
-            <MessageSquarePlus className="w-5 h-5 text-brand-primary dark:text-blue-400" />
-            <h2 className="text-lg font-bold text-slate-900 dark:text-white">
-              Student Expression of Interest
+            <h2 className="text-xl font-bold text-slate-900 dark:text-slate-50">
+              Register your interest
             </h2>
             {isPreview && (
               <span className="px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-950/60 text-amber-900 dark:text-amber-300 border border-amber-300 dark:border-amber-700/70 text-[10px] font-bold uppercase tracking-wider">
@@ -885,8 +884,8 @@ export const ExpressionOfInterestSection: React.FC<ExpressionOfInterestSectionPr
               </span>
             )}
           </div>
-          <p className="text-xs text-slate-500 dark:text-slate-400">
-            Indicate your interest in participating for{' '}
+          <p className="text-sm text-slate-500 dark:text-slate-400">
+            Let the Board know you want to represent Uniuyo at{' '}
             <strong className="text-slate-700 dark:text-slate-200">
               {competitionAbbreviation || competitionName}
             </strong>
@@ -899,7 +898,7 @@ export const ExpressionOfInterestSection: React.FC<ExpressionOfInterestSectionPr
           <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto">
             {effectiveIsOpen && countdownText && (
               <span
-                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold border bg-amber-50 dark:bg-amber-950/40 text-amber-900 dark:text-amber-300 border-amber-200 dark:border-amber-800/70"
+                className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-xs font-medium bg-amber-50 dark:bg-amber-950/70 text-amber-700 dark:text-amber-400"
                 title={lagosDeadlineDisplay ? `Closes ${lagosDeadlineDisplay}` : undefined}
               >
                 <Clock className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
@@ -907,29 +906,24 @@ export const ExpressionOfInterestSection: React.FC<ExpressionOfInterestSectionPr
               </span>
             )}
             <span
-              className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold border ${
+              className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-xs font-medium ${
                 effectiveIsOpen
-                  ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800/70'
-                  : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700'
+                  ? 'bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-400'
+                  : 'bg-slate-100 dark:bg-ink-inset text-slate-500'
               }`}
             >
-              <span
-                className={`w-2 h-2 rounded-full ${
-                  effectiveIsOpen ? 'bg-emerald-600 dark:bg-emerald-400' : 'bg-slate-400 dark:bg-slate-500'
-                }`}
-              />
-              <span>{effectiveIsOpen ? 'Open for Interest' : 'Closed'}</span>
+              <span>{effectiveIsOpen ? 'Open' : 'Closed'}</span>
             </span>
           </div>
         )}
       </div>
 
       {/* Explicit non-registration disclaimer */}
-      <div className="p-3.5 rounded-xl bg-blue-50/70 dark:bg-blue-950/40 border border-blue-200/80 dark:border-blue-800/70 flex items-start gap-2.5 text-xs text-slate-700 dark:text-slate-300">
-        <Info className="w-4 h-4 text-brand-primary dark:text-blue-400 shrink-0 mt-0.5" />
+      <div className="flex items-start gap-2.5 text-[13px] text-slate-500 dark:text-slate-400 max-w-[70ch]">
+        <Info className="w-4 h-4 text-blue-700 dark:text-blue-400 shrink-0 mt-0.5" />
         <div className="space-y-1 leading-relaxed">
           <p>
-            <strong className="text-brand-primary dark:text-blue-300">Important Notice:</strong> Submitting an expression of interest simply lets the Competitions Board know you are interested in this competition. It does <strong>not</strong> constitute official competition registration.
+            This tells the Competitions Board you're interested. It is <strong className="font-semibold text-slate-700 dark:text-slate-200">not</strong> an official registration for the competition.
           </p>
           {!isLoading && effectiveIsOpen && lagosDeadlineDisplay && (
             <p className="text-[11px] font-semibold text-brand-primary dark:text-blue-300 flex items-center gap-1.5">
@@ -952,22 +946,21 @@ export const ExpressionOfInterestSection: React.FC<ExpressionOfInterestSectionPr
           </p>
         </div>
       ) : loadError ? (
-        <div className="p-4 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/70 text-xs text-amber-900 dark:text-amber-200 flex items-start gap-2">
+        <div className="text-[13px] text-amber-700 dark:text-amber-400 flex items-start gap-2">
           <AlertCircle className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
           <span>Unable to load the expression of interest form right now: {loadError}</span>
         </div>
       ) : !effectiveIsOpen ? (
         /* CLOSED STATE */
-        <div className="p-6 rounded-xl bg-slate-50 dark:bg-[#132342] border border-slate-200 dark:border-slate-700 text-center space-y-2">
-          <div className="w-10 h-10 rounded-full bg-slate-200/80 dark:bg-slate-800 text-slate-600 dark:text-slate-300 flex items-center justify-center mx-auto">
-            <Lock className="w-5 h-5" />
-          </div>
-          <h3 className="text-sm font-bold text-slate-800 dark:text-white">
+        <div className="flex items-start gap-3 rounded-lg border border-dashed border-slate-300 dark:border-white/[0.12] px-5 py-4">
+          <Lock className="w-4 h-4 mt-0.5 shrink-0 text-slate-400 dark:text-slate-500" />
+          <div className="space-y-1">
+          <h3 className="text-sm font-semibold text-slate-800 dark:text-slate-100">
             {isDeadlineExpired
               ? 'Expression of Interest Deadline Passed'
               : 'Expressions of Interest Closed'}
           </h3>
-          <p className="text-xs text-slate-600 dark:text-slate-400 max-w-md mx-auto leading-relaxed">
+          <p className="text-[13px] text-slate-500 dark:text-slate-400 max-w-[60ch] leading-relaxed">
             {schemaPending
               ? 'Expressions of interest are not open yet for this competition.'
               : isDeadlineExpired
@@ -976,12 +969,13 @@ export const ExpressionOfInterestSection: React.FC<ExpressionOfInterestSectionPr
                 : 'The Expression of Interest deadline for this competition has passed. Submissions are no longer being accepted.'
               : 'Expressions of interest are no longer being accepted for this competition.'}
           </p>
+          </div>
         </div>
       ) : submissionSuccess ? (
         /* POST-SUBMISSION SUCCESS STATE (WhatsApp link shown ONLY after successful submit) */
-        <div className="p-6 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/70 space-y-4 animate-fadeIn">
+        <div className="p-6 rounded-lg bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/70 space-y-4 animate-fadeIn">
           <div className="flex items-start gap-3">
-            <div className="w-10 h-10 rounded-xl bg-emerald-100 dark:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300 flex items-center justify-center shrink-0 border border-emerald-200 dark:border-emerald-800">
+            <div className="w-10 h-10 rounded-lg bg-emerald-100 dark:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300 flex items-center justify-center shrink-0 border border-emerald-200 dark:border-emerald-800">
               <CheckCircle2 className="w-5 h-5" />
             </div>
             <div className="space-y-1">
@@ -997,7 +991,7 @@ export const ExpressionOfInterestSection: React.FC<ExpressionOfInterestSectionPr
           </div>
 
           {submissionSuccess.whatsappGroupUrl ? (
-            <div className="p-4 rounded-xl bg-white dark:bg-[#0E1B36] border border-emerald-200 dark:border-emerald-800/70 space-y-3">
+            <div className="p-4 rounded-lg bg-white dark:bg-ink-raised border border-emerald-200 dark:border-emerald-800/70 space-y-3">
               <div className="space-y-1">
                 <h4 className="text-xs font-extrabold uppercase tracking-wider text-brand-primary dark:text-blue-300">
                   Next Step: Competition WhatsApp Group
@@ -1011,7 +1005,7 @@ export const ExpressionOfInterestSection: React.FC<ExpressionOfInterestSectionPr
                 href={submissionSuccess.whatsappGroupUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-colors shadow-xs"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-colors"
               >
                 <span>Join Competition WhatsApp Group</span>
                 <ExternalLink className="w-3.5 h-3.5" />
@@ -1022,7 +1016,7 @@ export const ExpressionOfInterestSection: React.FC<ExpressionOfInterestSectionPr
               </p>
             </div>
           ) : (
-            <div className="p-3.5 rounded-xl bg-white dark:bg-[#0E1B36] border border-emerald-200 dark:border-emerald-800/70 text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+            <div className="p-3.5 rounded-lg bg-white dark:bg-ink-raised border border-emerald-200 dark:border-emerald-800/70 text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
               The Competitions Board will contact interested students directly with further updates. Note that submitting interest does not constitute official competition registration.
             </div>
           )}
@@ -1031,7 +1025,7 @@ export const ExpressionOfInterestSection: React.FC<ExpressionOfInterestSectionPr
         /* OPEN STATE */
         <div className="space-y-5">
           {!isPreview && (
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-xl bg-slate-50 dark:bg-[#132342] border border-slate-200 dark:border-slate-700">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-lg bg-slate-50 dark:bg-ink-inset border border-slate-200 dark:border-slate-700">
               <div className="space-y-0.5">
                 <p className="text-xs font-bold text-slate-900 dark:text-white">
                   Interested in representing Team Uniuyo?
@@ -1043,7 +1037,7 @@ export const ExpressionOfInterestSection: React.FC<ExpressionOfInterestSectionPr
               <button
                 type="button"
                 onClick={() => setIsFormExpanded((prev) => !prev)}
-                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-brand-primary dark:bg-blue-700 hover:bg-brand-secondary dark:hover:bg-blue-600 text-white text-xs font-bold transition-colors shadow-xs cursor-pointer shrink-0"
+                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-brand-primary dark:bg-blue-500 hover:bg-brand-secondary dark:hover:bg-blue-400 text-white dark:text-slate-950 text-xs font-bold transition-colors cursor-pointer shrink-0"
               >
                 <UserCheck className="w-4 h-4 text-brand-gold" />
                 <span>
@@ -1061,7 +1055,7 @@ export const ExpressionOfInterestSection: React.FC<ExpressionOfInterestSectionPr
           {isFormExpanded && (
             <form onSubmit={handleSubmit} className="space-y-5 pt-1 animate-fadeIn">
               {submitError && (
-                <div className="p-3.5 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800/70 text-rose-900 dark:text-rose-200 text-xs flex items-start gap-2.5">
+                <div className="p-3.5 rounded-lg bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800/70 text-rose-900 dark:text-rose-200 text-xs flex items-start gap-2.5">
                   <AlertCircle className="w-4 h-4 text-rose-600 dark:text-rose-400 shrink-0 mt-0.5" />
                   <div className="space-y-1">
                     <p className="font-bold">Submission Notice</p>
@@ -1087,7 +1081,7 @@ export const ExpressionOfInterestSection: React.FC<ExpressionOfInterestSectionPr
                     className={`w-full px-3.5 py-2.5 rounded-lg border text-xs sm:text-sm dark:text-slate-100 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-500 ${
                       fieldErrors.fullName
                         ? 'border-rose-400 dark:border-rose-500 bg-rose-50/30 dark:bg-rose-950/30'
-                        : 'border-slate-300 dark:border-slate-600 bg-white dark:bg-[#091326]'
+                        : 'border-slate-300 dark:border-slate-600 bg-white dark:bg-ink-sunken'
                     }`}
                   />
                   {fieldErrors.fullName && (
@@ -1112,7 +1106,7 @@ export const ExpressionOfInterestSection: React.FC<ExpressionOfInterestSectionPr
                     className={`w-full px-3.5 py-2.5 rounded-lg border text-xs sm:text-sm dark:text-slate-100 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-500 ${
                       fieldErrors.email
                         ? 'border-rose-400 dark:border-rose-500 bg-rose-50/30 dark:bg-rose-950/30'
-                        : 'border-slate-300 dark:border-slate-600 bg-white dark:bg-[#091326]'
+                        : 'border-slate-300 dark:border-slate-600 bg-white dark:bg-ink-sunken'
                     }`}
                   />
                   {fieldErrors.email && (
@@ -1138,7 +1132,7 @@ export const ExpressionOfInterestSection: React.FC<ExpressionOfInterestSectionPr
                     className={`w-full px-3.5 py-2.5 rounded-lg border text-xs sm:text-sm dark:text-slate-100 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-500 ${
                       fieldErrors.phoneNumber
                         ? 'border-rose-400 dark:border-rose-500 bg-rose-50/30 dark:bg-rose-950/30'
-                        : 'border-slate-300 dark:border-slate-600 bg-white dark:bg-[#091326]'
+                        : 'border-slate-300 dark:border-slate-600 bg-white dark:bg-ink-sunken'
                     }`}
                   />
                   {fieldErrors.phoneNumber && (
@@ -1161,7 +1155,7 @@ export const ExpressionOfInterestSection: React.FC<ExpressionOfInterestSectionPr
                     className={`w-full px-3.5 py-2.5 rounded-lg border text-xs sm:text-sm dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-500 ${
                       fieldErrors.level
                         ? 'border-rose-400 dark:border-rose-500 bg-rose-50/30 dark:bg-rose-950/30'
-                        : 'border-slate-300 dark:border-slate-600 bg-white dark:bg-[#091326]'
+                        : 'border-slate-300 dark:border-slate-600 bg-white dark:bg-ink-sunken'
                     }`}
                   >
                     <option value="">Select your level...</option>
@@ -1222,7 +1216,7 @@ export const ExpressionOfInterestSection: React.FC<ExpressionOfInterestSectionPr
                 <button
                   type="submit"
                   disabled={isSubmitting || anyUploadInProgress}
-                  className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-brand-primary dark:bg-blue-700 hover:bg-brand-secondary dark:hover:bg-blue-600 text-white text-xs font-bold transition-colors shadow-xs cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-brand-primary dark:bg-blue-500 hover:bg-brand-secondary dark:hover:bg-blue-400 text-white dark:text-slate-950 text-xs font-bold transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
                 >
                   {isSubmitting ? (
                     <>

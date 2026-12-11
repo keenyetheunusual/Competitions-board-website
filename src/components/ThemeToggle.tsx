@@ -42,7 +42,7 @@ export const ThemeToggle: React.FC<ThemeToggleProps> = ({
           title="Switch to Dark Mode"
           className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs font-semibold transition-all cursor-pointer ${
             isDark
-              ? 'bg-blue-600 text-white shadow-xs'
+              ? 'bg-blue-500 text-slate-950 shadow-xs'
               : 'text-blue-100/90 hover:text-white'
           }`}
         >
@@ -57,35 +57,35 @@ export const ThemeToggle: React.FC<ThemeToggleProps> = ({
     <div
       role="group"
       aria-label="Colour theme"
-      className="inline-flex items-center p-0.5 rounded-lg bg-slate-100 border border-slate-200 dark:bg-[#132342] dark:border-slate-700/80"
+      className="inline-flex items-center p-0.5 rounded-md bg-slate-100 dark:bg-ink-sunken"
     >
       <button
         type="button"
         onClick={() => setTheme('light')}
         aria-pressed={!isDark}
         title="Switch to Light Mode"
-        className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs font-semibold transition-all cursor-pointer ${
+        className={`inline-flex items-center gap-1.5 px-2 py-1.5 rounded text-xs font-medium transition-colors duration-200 cursor-pointer ${
           !isDark
-            ? 'bg-white text-brand-primary shadow-xs border border-slate-200/80'
-            : 'text-slate-400 hover:text-slate-100'
+            ? 'bg-white text-slate-900 shadow-xs'
+            : 'text-slate-500 hover:text-slate-200'
         }`}
       >
-        <Sun className={`w-3.5 h-3.5 ${!isDark ? 'text-amber-500' : ''}`} />
-        <span className={showLabelsOnMobile ? 'inline' : 'hidden sm:inline'}>Light</span>
+        <Sun className={`w-3.5 h-3.5 ${!isDark ? 'text-blue-600' : ''}`} />
+        <span className={showLabelsOnMobile ? 'inline' : 'hidden lg:inline'}>Light</span>
       </button>
       <button
         type="button"
         onClick={() => setTheme('dark')}
         aria-pressed={isDark}
         title="Switch to Dark Mode"
-        className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs font-semibold transition-all cursor-pointer ${
+        className={`inline-flex items-center gap-1.5 px-2 py-1.5 rounded text-xs font-medium transition-colors duration-200 cursor-pointer ${
           isDark
-            ? 'bg-blue-600 text-white shadow-xs'
-            : 'text-slate-600 hover:text-slate-900'
+            ? 'bg-ink-inset text-slate-100'
+            : 'text-slate-500 hover:text-slate-900'
         }`}
       >
-        <Moon className={`w-3.5 h-3.5 ${isDark ? 'text-blue-100' : ''}`} />
-        <span className={showLabelsOnMobile ? 'inline' : 'hidden sm:inline'}>Dark</span>
+        <Moon className={`w-3.5 h-3.5 ${isDark ? 'text-blue-400' : ''}`} />
+        <span className={showLabelsOnMobile ? 'inline' : 'hidden lg:inline'}>Dark</span>
       </button>
     </div>
   );

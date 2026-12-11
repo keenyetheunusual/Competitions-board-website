@@ -107,7 +107,7 @@ export const CompetitionManagementTable: React.FC<CompetitionManagementTableProp
   return (
     <div className="space-y-5 animate-fadeIn">
       {/* Top Section Header & Actions */}
-      <div className="bg-white dark:bg-[#0E1B36] rounded-2xl border border-slate-200 dark:border-slate-700/80 p-5 sm:p-6 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="bg-white dark:bg-ink-raised rounded-2xl border border-slate-200 dark:border-slate-700/80 p-5 sm:p-6 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="space-y-1">
           <div className="flex flex-wrap items-center gap-2">
             <h2 className="text-lg font-extrabold text-brand-primary dark:text-white tracking-tight">
@@ -132,7 +132,7 @@ export const CompetitionManagementTable: React.FC<CompetitionManagementTableProp
           <button
             onClick={onRefresh}
             disabled={isLoading}
-            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-xl bg-slate-100 dark:bg-[#132342] hover:bg-slate-200 dark:hover:bg-[#182C54] text-slate-700 dark:text-slate-200 transition-colors cursor-pointer disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-xl bg-slate-100 dark:bg-ink-inset hover:bg-slate-200 dark:hover:bg-ink-hover text-slate-700 dark:text-slate-200 transition-colors cursor-pointer disabled:opacity-50"
             title="Refresh database records"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${isLoading ? 'animate-spin text-brand-primary dark:text-blue-400' : ''}`} />
@@ -141,7 +141,7 @@ export const CompetitionManagementTable: React.FC<CompetitionManagementTableProp
 
           <button
             onClick={onAddNew}
-            className="inline-flex items-center gap-2 px-4 py-2 bg-brand-primary dark:bg-blue-700 hover:bg-brand-secondary dark:hover:bg-blue-600 text-white text-xs font-bold rounded-xl transition-all shadow-xs cursor-pointer hover:shadow-md"
+            className="inline-flex items-center gap-2 px-4 py-2 bg-brand-primary dark:bg-blue-500 hover:bg-brand-secondary dark:hover:bg-blue-400 text-white dark:text-slate-950 text-xs font-bold rounded-xl transition-all shadow-xs cursor-pointer hover:shadow-md"
           >
             <Plus className="w-4 h-4 text-brand-gold" />
             <span>Add New Competition</span>
@@ -150,7 +150,7 @@ export const CompetitionManagementTable: React.FC<CompetitionManagementTableProp
       </div>
 
       {/* Filter and Search Bar */}
-      <div className="bg-white dark:bg-[#0E1B36] rounded-2xl border border-slate-200 dark:border-slate-700/80 p-4 shadow-xs space-y-3">
+      <div className="bg-white dark:bg-ink-raised rounded-2xl border border-slate-200 dark:border-slate-700/80 p-4 shadow-xs space-y-3">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-3">
           {/* Search Input */}
           <div className="md:col-span-4 relative">
@@ -160,7 +160,7 @@ export const CompetitionManagementTable: React.FC<CompetitionManagementTableProp
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search by name, acronym, or slug..."
-              className="w-full pl-9 pr-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-600 focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-500 bg-slate-50/50 dark:bg-[#091326] hover:bg-white dark:hover:bg-[#0B1730] dark:text-slate-100 dark:placeholder:text-slate-500 text-xs transition-colors"
+              className="w-full pl-9 pr-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-600 focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-500 bg-slate-50/50 dark:bg-ink-sunken hover:bg-white dark:hover:bg-ink-raised dark:text-slate-100 dark:placeholder:text-slate-500 text-xs transition-colors"
             />
             {searchQuery && (
               <button
@@ -177,7 +177,7 @@ export const CompetitionManagementTable: React.FC<CompetitionManagementTableProp
             <select
               value={visibilityFilter}
               onChange={(e) => setVisibilityFilter(e.target.value as any)}
-              className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-600 focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-500 bg-slate-50/50 dark:bg-[#091326] hover:bg-white dark:hover:bg-[#0B1730] text-xs text-slate-700 dark:text-slate-100 transition-colors"
+              className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-600 focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-500 bg-slate-50/50 dark:bg-ink-sunken hover:bg-white dark:hover:bg-ink-raised text-xs text-slate-700 dark:text-slate-100 transition-colors"
             >
               <option value="ALL">All Visibility</option>
               <option value="PUBLISHED">Published ({publishedCount})</option>
@@ -190,7 +190,7 @@ export const CompetitionManagementTable: React.FC<CompetitionManagementTableProp
             <select
               value={categoryFilter}
               onChange={(e) => setCategoryFilter(e.target.value)}
-              className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-600 focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-500 bg-slate-50/50 dark:bg-[#091326] hover:bg-white dark:hover:bg-[#0B1730] text-xs text-slate-700 dark:text-slate-100 transition-colors"
+              className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-600 focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-500 bg-slate-50/50 dark:bg-ink-sunken hover:bg-white dark:hover:bg-ink-raised text-xs text-slate-700 dark:text-slate-100 transition-colors"
             >
               <option value="ALL">All Categories</option>
               {availableCategories.map((cat) => (
@@ -206,7 +206,7 @@ export const CompetitionManagementTable: React.FC<CompetitionManagementTableProp
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value as any)}
-              className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-600 focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-500 bg-slate-50/50 dark:bg-[#091326] hover:bg-white dark:hover:bg-[#0B1730] text-xs text-slate-700 dark:text-slate-100 transition-colors"
+              className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-600 focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-500 bg-slate-50/50 dark:bg-ink-sunken hover:bg-white dark:hover:bg-ink-raised text-xs text-slate-700 dark:text-slate-100 transition-colors"
             >
               <option value="ALL">All Registration</option>
               <option value="REGISTERED">Registered</option>
@@ -219,7 +219,7 @@ export const CompetitionManagementTable: React.FC<CompetitionManagementTableProp
             <select
               value={priorityFilter}
               onChange={(e) => setPriorityFilter(e.target.value as any)}
-              className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-600 focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-500 bg-slate-50/50 dark:bg-[#091326] hover:bg-white dark:hover:bg-[#0B1730] text-xs text-slate-700 dark:text-slate-100 transition-colors"
+              className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-600 focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-500 bg-slate-50/50 dark:bg-ink-sunken hover:bg-white dark:hover:bg-ink-raised text-xs text-slate-700 dark:text-slate-100 transition-colors"
             >
               <option value="ALL">All Priorities</option>
               <option value="High">High Priority</option>
@@ -253,7 +253,7 @@ export const CompetitionManagementTable: React.FC<CompetitionManagementTableProp
       </div>
 
       {/* Main Table View */}
-      <div className="bg-white dark:bg-[#0E1B36] rounded-2xl border border-slate-200 dark:border-slate-700/80 overflow-hidden shadow-xs">
+      <div className="bg-white dark:bg-ink-raised rounded-2xl border border-slate-200 dark:border-slate-700/80 overflow-hidden shadow-xs">
         {isLoading ? (
           <div className="p-12 text-center space-y-3">
             <RefreshCw className="w-6 h-6 animate-spin text-brand-primary dark:text-blue-400 mx-auto" />
@@ -261,7 +261,7 @@ export const CompetitionManagementTable: React.FC<CompetitionManagementTableProp
           </div>
         ) : filteredCompetitions.length === 0 ? (
           <div className="p-12 text-center space-y-4">
-            <div className="w-12 h-12 rounded-2xl bg-slate-100 dark:bg-[#132342] flex items-center justify-center mx-auto text-slate-400">
+            <div className="w-12 h-12 rounded-2xl bg-slate-100 dark:bg-ink-inset flex items-center justify-center mx-auto text-slate-400">
               <Trophy className="w-6 h-6" />
             </div>
             <div className="space-y-1 max-w-sm mx-auto">
@@ -277,7 +277,7 @@ export const CompetitionManagementTable: React.FC<CompetitionManagementTableProp
             {competitions.length === 0 && (
               <button
                 onClick={onAddNew}
-                className="inline-flex items-center gap-2 px-4 py-2 bg-brand-primary dark:bg-blue-700 text-white text-xs font-bold rounded-xl hover:bg-brand-secondary dark:hover:bg-blue-600 transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-brand-primary dark:bg-blue-500 text-white dark:text-slate-950 text-xs font-bold rounded-xl hover:bg-brand-secondary dark:hover:bg-blue-400 transition-colors cursor-pointer"
               >
                 <Plus className="w-4 h-4 text-brand-gold" />
                 <span>Add Competition</span>
@@ -288,7 +288,7 @@ export const CompetitionManagementTable: React.FC<CompetitionManagementTableProp
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-xs">
               <thead>
-                <tr className="bg-slate-50/80 dark:bg-[#132342] border-b border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 font-bold uppercase tracking-wider text-[10px]">
+                <tr className="bg-slate-50/80 dark:bg-ink-inset border-b border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 font-bold uppercase tracking-wider text-[10px]">
                   <th className="py-3.5 px-4 sm:px-6">Competition</th>
                   <th className="py-3.5 px-4">Visibility</th>
                   <th className="py-3.5 px-4">Category &amp; Edition</th>
@@ -306,7 +306,7 @@ export const CompetitionManagementTable: React.FC<CompetitionManagementTableProp
                   return (
                     <tr
                       key={comp.id}
-                      className="hover:bg-slate-50/70 dark:hover:bg-[#152546] transition-colors group"
+                      className="hover:bg-slate-50/70 dark:hover:bg-ink-inset transition-colors group"
                     >
                       {/* Competition Name & Abbr */}
                       <td className="py-4 px-4 sm:px-6">
@@ -316,7 +316,7 @@ export const CompetitionManagementTable: React.FC<CompetitionManagementTableProp
                               {comp.name}
                             </span>
                             {comp.abbreviation && (
-                              <span className="font-bold font-mono text-[11px] bg-slate-100 dark:bg-[#132342] text-slate-700 dark:text-slate-200 px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-600">
+                              <span className="font-bold font-mono text-[11px] bg-slate-100 dark:bg-ink-inset text-slate-700 dark:text-slate-200 px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-600">
                                 {comp.abbreviation}
                               </span>
                             )}

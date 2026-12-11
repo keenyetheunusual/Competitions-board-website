@@ -70,7 +70,7 @@
         try {
           var saved = localStorage.getItem('uniuyo_theme');
           var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-          var isDark = saved === 'dark' || (saved !== 'light' && prefersDark);
+          var isDark = saved !== 'light';
           var root = document.documentElement;
           if (isDark) {
             root.classList.add('dark');
@@ -82,6 +82,7 @@
         } catch (_) {}
       })();
     </script>
+    <meta name="theme-color" content="#131315" />
     <title>Team Uniuyo Competitions Hub</title>
     <meta name="description" content="Official management and tracking platform for legal and academic competitions at the University of Uyo, Nigeria." />
     <meta property="og:title" content="Team Uniuyo Competitions Hub" />

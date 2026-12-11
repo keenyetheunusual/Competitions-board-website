@@ -91,7 +91,7 @@ export const AdminLoginView: React.FC<AdminLoginViewProps> = ({
         </div>
 
         {/* Card */}
-        <div className="bg-white dark:bg-[#0E1B36] rounded-2xl border border-slate-200 dark:border-slate-700/80 shadow-sm p-6 sm:p-8 space-y-6">
+        <div className="bg-white dark:bg-ink-raised rounded-2xl border border-slate-200 dark:border-slate-700/80 shadow-sm p-6 sm:p-8 space-y-6">
           {/* Header */}
           <div className="text-center space-y-2">
             <div className="w-12 h-12 rounded-xl bg-brand-primary text-white flex items-center justify-center mx-auto shadow-md border border-brand-gold/50">
@@ -136,7 +136,7 @@ export const AdminLoginView: React.FC<AdminLoginViewProps> = ({
                   placeholder="admin@uniuyo.edu.ng"
                   required
                   autoComplete="email"
-                  className="w-full pl-9 pr-3.5 py-2.5 text-sm rounded-lg border border-slate-200 dark:border-slate-600 focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-500 focus:border-transparent bg-slate-50/50 dark:bg-[#091326] hover:bg-white dark:hover:bg-[#0B1730] dark:text-slate-100 dark:placeholder:text-slate-500 transition-colors"
+                  className="w-full pl-9 pr-3.5 py-2.5 text-sm rounded-lg border border-slate-200 dark:border-slate-600 focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-500 focus:border-transparent bg-slate-50/50 dark:bg-ink-sunken hover:bg-white dark:hover:bg-ink-raised dark:text-slate-100 dark:placeholder:text-slate-500 transition-colors"
                 />
               </div>
             </div>
@@ -154,7 +154,7 @@ export const AdminLoginView: React.FC<AdminLoginViewProps> = ({
                   placeholder="••••••••••••"
                   required
                   autoComplete="current-password"
-                  className="w-full pl-9 pr-3.5 py-2.5 text-sm rounded-lg border border-slate-200 dark:border-slate-600 focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-500 focus:border-transparent bg-slate-50/50 dark:bg-[#091326] hover:bg-white dark:hover:bg-[#0B1730] dark:text-slate-100 dark:placeholder:text-slate-500 transition-colors"
+                  className="w-full pl-9 pr-3.5 py-2.5 text-sm rounded-lg border border-slate-200 dark:border-slate-600 focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-500 focus:border-transparent bg-slate-50/50 dark:bg-ink-sunken hover:bg-white dark:hover:bg-ink-raised dark:text-slate-100 dark:placeholder:text-slate-500 transition-colors"
                 />
               </div>
             </div>
@@ -162,7 +162,7 @@ export const AdminLoginView: React.FC<AdminLoginViewProps> = ({
             <button
               type="submit"
               disabled={isLoading}
-              className="w-full mt-2 py-2.5 px-4 rounded-xl bg-brand-primary dark:bg-blue-700 hover:bg-brand-secondary dark:hover:bg-blue-600 text-white font-bold text-sm shadow-sm transition-all duration-150 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-70 disabled:cursor-not-allowed"
+              className="w-full mt-2 py-2.5 px-4 rounded-xl bg-brand-primary dark:bg-blue-500 hover:bg-brand-secondary dark:hover:bg-blue-400 text-white dark:text-slate-950 font-bold text-sm shadow-sm transition-all duration-150 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-70 disabled:cursor-not-allowed"
             >
               {isLoading ? (
                 <>

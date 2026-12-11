@@ -29,7 +29,7 @@ export const DeleteCompetitionDialog: React.FC<DeleteCompetitionDialogProps> = (
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 dark:bg-slate-950/75 backdrop-blur-xs animate-fadeIn">
-      <div className="bg-white dark:bg-[#0E1B36] rounded-2xl border border-rose-200 dark:border-rose-900/70 shadow-2xl max-w-md w-full overflow-hidden animate-scaleIn">
+      <div className="bg-white dark:bg-ink-raised rounded-2xl border border-rose-200 dark:border-rose-900/70 shadow-2xl max-w-md w-full overflow-hidden animate-scaleIn">
         {/* Header */}
         <div className="p-5 bg-rose-50 dark:bg-rose-950/50 border-b border-rose-100 dark:border-rose-900/60 flex items-start justify-between gap-3">
           <div className="flex items-center gap-3">
@@ -89,13 +89,13 @@ export const DeleteCompetitionDialog: React.FC<DeleteCompetitionDialogProps> = (
               onChange={(e) => setConfirmInput(e.target.value)}
               placeholder="DELETE"
               disabled={isDeleting}
-              className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 dark:border-slate-600 focus:outline-none focus:ring-2 focus:ring-rose-500 focus:border-rose-500 bg-white dark:bg-[#091326] dark:text-slate-100 dark:placeholder:text-slate-500"
+              className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 dark:border-slate-600 focus:outline-none focus:ring-2 focus:ring-rose-500 focus:border-rose-500 bg-white dark:bg-ink-sunken dark:text-slate-100 dark:placeholder:text-slate-500"
             />
           </div>
         </div>
 
         {/* Footer */}
-        <div className="p-4 bg-slate-50 dark:bg-[#091326] border-t border-slate-200 dark:border-slate-700/80 flex items-center justify-end gap-3">
+        <div className="p-4 bg-slate-50 dark:bg-ink-sunken border-t border-slate-200 dark:border-slate-700/80 flex items-center justify-end gap-3">
           <button
             type="button"
             onClick={onClose}

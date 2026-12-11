@@ -300,7 +300,7 @@ export default function App() {
   const isPublicView = currentView !== 'admin-login' && currentView !== 'admin-dashboard';
 
   return (
-    <div className="min-h-screen flex flex-col bg-brand-bg dark:bg-[#071124] text-slate-900 dark:text-slate-100 font-sans antialiased selection:bg-brand-primary dark:selection:bg-blue-600 selection:text-white transition-colors duration-200">
+    <div className="min-h-screen flex flex-col bg-brand-bg dark:bg-ink-base text-slate-900 dark:text-slate-100 font-sans antialiased selection:bg-blue-600 selection:text-white transition-colors duration-200">
       {/* Institutional Top Navbar */}
       <Navbar
         currentView={currentView}
@@ -309,7 +309,7 @@ export default function App() {
       />
 
       {/* Main Content Area */}
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+      <main id="main-content" tabIndex={-1} className="flex-1 outline-none max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
         {/* ========================================================= */}
         {/* Protected Admin Routes                                    */}
         {/* ========================================================= */}
@@ -356,22 +356,36 @@ export default function App() {
           <>
             {/* Loading State */}
             {isLoading && (
-              <div className="py-16 text-center space-y-4 animate-fadeIn">
-                <div className="w-12 h-12 rounded-2xl bg-blue-50 dark:bg-blue-950/60 border border-blue-100 dark:border-blue-800/70 flex items-center justify-center mx-auto text-brand-primary dark:text-blue-300 shadow-xs">
-                  <RefreshCw className="w-6 h-6 animate-spin text-brand-primary dark:text-blue-400" />
+              <div role="status" aria-live="polite" className="space-y-10 animate-fadeIn">
+                <span className="sr-only">Loading competitions</span>
+                <div className="space-y-4 max-w-2xl">
+                  <div className="h-4 w-40 rounded bg-slate-200 dark:bg-ink-inset animate-pulse" />
+                  <div className="h-12 w-full rounded bg-slate-200 dark:bg-ink-inset animate-pulse" />
+                  <div className="h-12 w-3/4 rounded bg-slate-200 dark:bg-ink-inset animate-pulse" />
                 </div>
-                <div className="space-y-1">
-                  <h3 className="text-base font-bold text-slate-800 dark:text-slate-100">Connecting to Supabase</h3>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 max-w-sm mx-auto">
-                    Retrieving published legal and academic competitions from <code className="font-mono text-slate-700 dark:text-slate-200">public.public_competitions</code>...
-                  </p>
+                <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+                  {[0, 1, 2].map((i) => (
+                    <div
+                      key={i}
+                      className="rounded-lg border border-slate-200 dark:border-white/[0.09] p-5 space-y-4"
+                    >
+                      <div className="h-3 w-1/2 rounded bg-slate-200 dark:bg-ink-inset animate-pulse" />
+                      <div className="h-5 w-20 rounded bg-slate-200 dark:bg-ink-inset animate-pulse" />
+                      <div className="h-5 w-4/5 rounded bg-slate-200 dark:bg-ink-inset animate-pulse" />
+                      <div className="h-3 w-2/3 rounded bg-slate-200 dark:bg-ink-inset animate-pulse" />
+                      <div className="pt-4 border-t border-dashed border-slate-200 dark:border-white/[0.09] flex justify-between">
+                        <div className="h-4 w-24 rounded bg-slate-200 dark:bg-ink-inset animate-pulse" />
+                        <div className="h-4 w-24 rounded bg-slate-200 dark:bg-ink-inset animate-pulse" />
+                      </div>
+                    </div>
+                  ))}
                 </div>
               </div>
             )}
 
             {/* Error State */}
             {!isLoading && error && !isSupabaseConnected && (
-              <div className="bg-white dark:bg-[#0E1B36] rounded-2xl border border-rose-200 dark:border-rose-800/70 p-6 sm:p-8 shadow-xs text-center space-y-4 animate-fadeIn">
+              <div className="bg-white dark:bg-ink-raised rounded-lg border border-rose-200 dark:border-rose-800/70 p-6 sm:p-8 text-center space-y-4 animate-fadeIn">
                 <div className="w-12 h-12 rounded-full bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-800/70 text-rose-600 dark:text-rose-400 flex items-center justify-center mx-auto">
                   <AlertTriangle className="w-6 h-6" />
                 </div>
@@ -380,14 +394,14 @@ export default function App() {
                   <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
                     The application could not reach the Supabase view. Please verify that your Supabase credentials are set and the schema has been executed.
                   </p>
-                  <p className="text-xs font-mono bg-slate-100 dark:bg-[#081226] text-slate-700 dark:text-slate-300 p-2.5 rounded-lg text-left mt-2 break-words border border-slate-200/70 dark:border-slate-700/70">
+                  <p className="text-xs font-mono bg-slate-100 dark:bg-ink-sunken text-slate-700 dark:text-slate-300 p-2.5 rounded-lg text-left mt-2 break-words border border-slate-200/70 dark:border-slate-700/70">
                     {error}
                   </p>
                 </div>
                 <div className="flex items-center justify-center gap-3 pt-2">
                   <button
                     onClick={loadData}
-                    className="inline-flex items-center gap-2 px-4 py-2 bg-brand-primary dark:bg-blue-700 text-white text-xs font-bold rounded-lg hover:bg-brand-secondary dark:hover:bg-blue-600 transition-colors shadow-2xs cursor-pointer"
+                    className="inline-flex items-center gap-2 px-4 py-2 bg-brand-primary dark:bg-blue-500 text-white dark:text-slate-950 text-xs font-bold rounded-lg hover:bg-brand-secondary dark:hover:bg-blue-400 transition-colors cursor-pointer"
                   >
                     <RefreshCw className="w-3.5 h-3.5" />
                     <span>Retry Connection</span>
@@ -410,8 +424,8 @@ export default function App() {
               currentView === 'details' &&
               (unavailableCompetitionId || requestedCompetitionId) &&
               !selectedCompetition && (
-                <div className="bg-white dark:bg-[#0E1B36] rounded-2xl border border-slate-200 dark:border-slate-700/80 p-8 sm:p-12 shadow-xs text-center space-y-5 animate-fadeIn max-w-2xl mx-auto">
-                  <div className="w-14 h-14 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 flex items-center justify-center mx-auto">
+                <div className="bg-white dark:bg-ink-raised rounded-lg border border-slate-200 dark:border-slate-700/80 p-8 sm:p-12 text-center space-y-5 animate-fadeIn max-w-2xl mx-auto">
+                  <div className="w-14 h-14 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 flex items-center justify-center mx-auto">
                     <Lock className="w-7 h-7" />
                   </div>
                   <div className="space-y-2 max-w-md mx-auto">
@@ -425,14 +439,14 @@ export default function App() {
                   <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
                     <button
                       onClick={() => handleNavigate('competitions')}
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-primary dark:bg-blue-700 hover:bg-brand-secondary dark:hover:bg-blue-600 text-white font-bold text-xs shadow-xs transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-brand-primary dark:bg-blue-500 hover:bg-brand-secondary dark:hover:bg-blue-400 text-white dark:text-slate-950 font-bold text-xs transition-colors cursor-pointer"
                     >
                       <ArrowLeft className="w-4 h-4 text-brand-gold" />
                       <span>Browse Published Competitions</span>
                     </button>
                     <button
                       onClick={() => handleNavigate('dashboard')}
-                      className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-xs transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-xs transition-colors cursor-pointer"
                     >
                       <span>Return to Dashboard</span>
                     </button>
@@ -446,8 +460,8 @@ export default function App() {
               liveCompetitions.length === 0 &&
               !showSamplePreview &&
               !(currentView === 'details' && (unavailableCompetitionId || requestedCompetitionId) && !selectedCompetition) && (
-              <div className="bg-white dark:bg-[#0E1B36] rounded-2xl border border-slate-200 dark:border-slate-700/80 p-8 sm:p-12 shadow-xs text-center space-y-5 animate-fadeIn">
-                <div className="w-14 h-14 rounded-2xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800/70 text-emerald-700 dark:text-emerald-400 flex items-center justify-center mx-auto shadow-2xs">
+              <div className="bg-white dark:bg-ink-raised rounded-lg border border-slate-200 dark:border-slate-700/80 p-8 sm:p-12 text-center space-y-5 animate-fadeIn">
+                <div className="w-14 h-14 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800/70 text-emerald-700 dark:text-emerald-400 flex items-center justify-center mx-auto">
                   <CheckCircle2 className="w-7 h-7" />
                 </div>
                 <div className="space-y-2 max-w-md mx-auto">
@@ -466,14 +480,14 @@ export default function App() {
                 <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
                   <button
                     onClick={() => setShowSamplePreview(true)}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-primary dark:bg-blue-700 hover:bg-brand-secondary dark:hover:bg-blue-600 text-white font-bold text-xs shadow-xs transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-brand-primary dark:bg-blue-500 hover:bg-brand-secondary dark:hover:bg-blue-400 text-white dark:text-slate-950 font-bold text-xs transition-colors cursor-pointer"
                   >
                     <Sparkles className="w-4 h-4 text-brand-gold" />
                     <span>Preview with Sample Competitions</span>
                   </button>
                   <button
                     onClick={loadData}
-                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-xs transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-xs transition-colors cursor-pointer"
                   >
                     <RefreshCw className="w-3.5 h-3.5" />
                     <span>Check for New Records</span>
@@ -488,7 +502,7 @@ export default function App() {
               !(currentView === 'details' && (unavailableCompetitionId || requestedCompetitionId) && !selectedCompetition) && (
               <>
                 {showSamplePreview && liveCompetitions.length === 0 && (
-                  <div className="mb-6 p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200/80 dark:border-amber-800/60 text-amber-900 dark:text-amber-200 text-xs flex flex-wrap items-center justify-between gap-3 animate-fadeIn">
+                  <div className="mb-6 p-3 rounded-lg bg-amber-50 dark:bg-amber-950/40 border border-amber-200/80 dark:border-amber-800/60 text-amber-900 dark:text-amber-200 text-xs flex flex-wrap items-center justify-between gap-3 animate-fadeIn">
                     <div className="flex items-center gap-2">
                       <Sparkles className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0" />
                       <span>

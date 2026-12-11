@@ -1,32 +1,121 @@
 @import "tailwindcss";
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  /* ==========================================================================
-   * CENTRAL BRAND THEME TOKENS (Original Navy Blue Palette)
-   * ========================================================================== */
-  --color-brand-primary: #0B2545;
-  --color-brand-secondary: #133E7C;
-  --color-brand-accent: #1E3A8A;
-  --color-brand-gold: #FBBF24;
-  --color-brand-gold-hover: #FCD34D;
-  --color-brand-light: #93C5FD;
-  --color-brand-bg: #F8FAFC;
-  --color-brand-surface: #EFF6FF;
-  --color-brand-strip: #0A192F;
-  --color-brand-deep: #07172C;
-  --color-brand-hero-mid: #103565;
-  --color-brand-hero-end: #164785;
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, SFMono-Regular, monospace;
+
+  /* Neutral ink scale (cool, faintly violet-tinted). Replaces Tailwind slate. */
+  --color-slate-50: #f7f7f8;
+  --color-slate-100: #efeff1;
+  --color-slate-200: #e2e2e6;
+  --color-slate-300: #c9c9cf;
+  --color-slate-400: #9a9aa5;
+  --color-slate-500: #797986;
+  --color-slate-600: #61616b;
+  --color-slate-700: #45454d;
+  --color-slate-800: #2a2a2f;
+  --color-slate-900: #1d1d20;
+  --color-slate-950: #131315;
+
+  /* Single accent: Uniuyo gold. Replaces the old blue accent everywhere.
+     Fills use 500 with ink text; text on light surfaces uses 700 (AA on white). */
+  --color-blue-50: #fbf7ea;
+  --color-blue-100: #f6eccb;
+  --color-blue-200: #eeda97;
+  --color-blue-300: #e6c766;
+  --color-blue-400: #ddb648;
+  --color-blue-500: #d4a72c;
+  --color-blue-600: #b8901f;
+  --color-blue-700: #8f6f14;
+  --color-blue-800: #6b530f;
+  --color-blue-900: #4a3a0c;
+  --color-blue-950: #2a210a;
+
+  /* Brand tokens */
+  --color-brand-primary: #1d1d20;
+  --color-brand-secondary: #2a2a2f;
+  --color-brand-accent: #d4a72c;
+  --color-brand-gold: #d4a72c;
+  --color-brand-gold-hover: #ddb648;
+  --color-brand-light: #c9c9cf;
+  --color-brand-bg: #f7f7f8;
+  --color-brand-surface: #efeff1;
+  --color-brand-strip: #131315;
+  --color-brand-deep: #0e0e11;
+  --color-brand-hero-mid: #1d1d20;
+  --color-brand-hero-end: #2a2a2f;
+
+  /* Dark surfaces */
+  --color-ink-base: #131315;
+  --color-ink-sunken: #0e0e11;
+  --color-ink-raised: #1a1a1d;
+  --color-ink-inset: #212125;
+  --color-ink-hover: #2a2a2f;
+
+  --animate-fadeIn: fadeIn 280ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 @layer base {
   html {
-    background-color: #F8FAFC;
-    color: #0F172A;
+    background-color: var(--color-slate-50);
+    color: var(--color-slate-900);
+    scroll-behavior: smooth;
+    font-feature-settings: "ss01", "cv11";
   }
 
   html.dark {
-    background-color: #071124;
-    color: #F1F5F9;
+    background-color: var(--color-ink-base);
+    color: var(--color-slate-300);
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+    letter-spacing: -0.015em;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-blue-500);
+    outline-offset: 2px;
+  }
+
+  button:not(:disabled):active,
+  a:active {
+    transform: translateY(1px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer utilities {
+  .tabular {
+    font-variant-numeric: tabular-nums;
   }
 }
