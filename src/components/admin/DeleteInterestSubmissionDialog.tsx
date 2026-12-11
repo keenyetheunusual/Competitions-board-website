@@ -46,7 +46,7 @@ export const DeleteInterestSubmissionDialog: React.FC<
       aria-modal="true"
       aria-labelledby="delete-eoi-submission-title"
     >
-      <div className="bg-white dark:bg-[#0E1B36] rounded-2xl border border-rose-200 dark:border-rose-900/70 shadow-2xl max-w-md w-full overflow-hidden animate-scaleIn">
+      <div className="bg-white dark:bg-ink-raised rounded-2xl border border-rose-200 dark:border-rose-900/70 shadow-2xl max-w-md w-full overflow-hidden animate-scaleIn">
         {/* Header */}
         <div className="p-5 bg-rose-50 dark:bg-rose-950/50 border-b border-rose-100 dark:border-rose-900/60 flex items-start justify-between gap-3">
           <div className="flex items-center gap-3">
@@ -80,7 +80,7 @@ export const DeleteInterestSubmissionDialog: React.FC<
             Are you sure you want to permanently delete this Expression of Interest submission?
           </p>
 
-          <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-[#132342] border border-slate-200 dark:border-slate-700 space-y-2">
+          <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-ink-inset border border-slate-200 dark:border-slate-700 space-y-2">
             <div>
               <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 block">
                 Student
@@ -132,7 +132,7 @@ export const DeleteInterestSubmissionDialog: React.FC<
         </div>
 
         {/* Footer */}
-        <div className="p-4 bg-slate-50 dark:bg-[#091326] border-t border-slate-200 dark:border-slate-700/80 flex items-center justify-end gap-3">
+        <div className="p-4 bg-slate-50 dark:bg-ink-sunken border-t border-slate-200 dark:border-slate-700/80 flex items-center justify-end gap-3">
           <button
             type="button"
             onClick={onClose}

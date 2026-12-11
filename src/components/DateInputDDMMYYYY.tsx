@@ -218,7 +218,7 @@ export const DateInputDDMMYYYY: React.FC<DateInputDDMMYYYYProps> = ({
           className={`w-full pl-3 pr-14 py-2 rounded-lg border text-xs font-mono focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-500 ${
             error
               ? 'border-rose-400 bg-rose-50/40 dark:bg-rose-950/30 text-rose-900 dark:text-rose-200'
-              : 'border-slate-300 dark:border-slate-600 bg-white dark:bg-[#0B152A] text-slate-800 dark:text-slate-100 dark:placeholder:text-slate-400'
+              : 'border-slate-300 dark:border-slate-600 bg-white dark:bg-ink-inset text-slate-800 dark:text-slate-100 dark:placeholder:text-slate-400'
           } ${className}`}
         />
         <div className="absolute right-1.5 flex items-center gap-0.5">
@@ -253,7 +253,7 @@ export const DateInputDDMMYYYY: React.FC<DateInputDDMMYYYYProps> = ({
       )}
 
       {isPickerOpen && !disabled && (
-        <div className="absolute left-0 top-full mt-1 z-50 w-64 bg-white dark:bg-[#0E1B36] rounded-xl border border-slate-200 dark:border-slate-700 shadow-xl p-3 space-y-2.5">
+        <div className="absolute left-0 top-full mt-1 z-50 w-64 bg-white dark:bg-ink-raised rounded-xl border border-slate-200 dark:border-slate-700 shadow-xl p-3 space-y-2.5">
           <div className="flex items-center justify-between">
             <button
               type="button"
@@ -299,7 +299,7 @@ export const DateInputDDMMYYYY: React.FC<DateInputDDMMYYYYProps> = ({
                   onClick={() => handleSelectDay(day)}
                   className={`h-7 rounded-lg text-[11px] font-semibold transition-colors cursor-pointer ${
                     isSelected
-                      ? 'bg-brand-primary dark:bg-blue-600 text-white font-bold'
+                      ? 'bg-brand-primary dark:bg-blue-500 text-white dark:text-slate-950 font-bold'
                       : 'hover:bg-blue-50 dark:hover:bg-blue-900/40 hover:text-brand-primary dark:hover:text-blue-200 text-slate-700 dark:text-slate-200'
                   }`}
                 >

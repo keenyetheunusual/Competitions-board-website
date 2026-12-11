@@ -532,7 +532,7 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
       )}
 
       {/* Top Admin Header Bar */}
-      <div className="bg-brand-primary dark:bg-[#0B1730] text-white rounded-2xl p-6 sm:p-7 shadow-md border border-brand-secondary dark:border-slate-700/80">
+      <div className="bg-brand-primary dark:bg-ink-raised text-white rounded-2xl p-6 sm:p-7 shadow-md border border-brand-secondary dark:border-slate-700/80">
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <div className="space-y-1.5">
             <div className="flex items-center gap-2">
@@ -581,8 +581,8 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
           onClick={() => setActiveTab('overview')}
           className={`px-3.5 py-2 text-xs font-bold rounded-lg transition-all cursor-pointer whitespace-nowrap flex items-center gap-1.5 ${
             activeTab === 'overview'
-              ? 'bg-brand-primary dark:bg-blue-700 text-white shadow-xs'
-              : 'text-slate-600 dark:text-slate-300 hover:text-brand-primary dark:hover:text-white hover:bg-slate-100 dark:hover:bg-[#132342]'
+              ? 'bg-brand-primary dark:bg-blue-500 text-white dark:text-slate-950 shadow-xs'
+              : 'text-slate-600 dark:text-slate-300 hover:text-brand-primary dark:hover:text-white hover:bg-slate-100 dark:hover:bg-ink-inset'
           }`}
         >
           <LayoutDashboard className="w-3.5 h-3.5" />
@@ -592,8 +592,8 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
           onClick={() => setActiveTab('competitions')}
           className={`px-3.5 py-2 text-xs font-bold rounded-lg transition-all cursor-pointer whitespace-nowrap flex items-center gap-1.5 ${
             activeTab === 'competitions'
-              ? 'bg-brand-primary dark:bg-blue-700 text-white shadow-xs'
-              : 'text-slate-600 dark:text-slate-300 hover:text-brand-primary dark:hover:text-white hover:bg-slate-100 dark:hover:bg-[#132342]'
+              ? 'bg-brand-primary dark:bg-blue-500 text-white dark:text-slate-950 shadow-xs'
+              : 'text-slate-600 dark:text-slate-300 hover:text-brand-primary dark:hover:text-white hover:bg-slate-100 dark:hover:bg-ink-inset'
           }`}
         >
           <Trophy className="w-3.5 h-3.5" />
@@ -612,8 +612,8 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
           onClick={() => setActiveTab('documents')}
           className={`px-3.5 py-2 text-xs font-bold rounded-lg transition-all cursor-pointer whitespace-nowrap flex items-center gap-1.5 ${
             activeTab === 'documents'
-              ? 'bg-brand-primary dark:bg-blue-700 text-white shadow-xs'
-              : 'text-slate-600 dark:text-slate-300 hover:text-brand-primary dark:hover:text-white hover:bg-slate-100 dark:hover:bg-[#132342]'
+              ? 'bg-brand-primary dark:bg-blue-500 text-white dark:text-slate-950 shadow-xs'
+              : 'text-slate-600 dark:text-slate-300 hover:text-brand-primary dark:hover:text-white hover:bg-slate-100 dark:hover:bg-ink-inset'
           }`}
         >
           <FileText className="w-3.5 h-3.5" />
@@ -632,8 +632,8 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
           onClick={() => setActiveTab('timelines')}
           className={`px-3.5 py-2 text-xs font-bold rounded-lg transition-all cursor-pointer whitespace-nowrap flex items-center gap-1.5 ${
             activeTab === 'timelines'
-              ? 'bg-brand-primary dark:bg-blue-700 text-white shadow-xs'
-              : 'text-slate-600 dark:text-slate-300 hover:text-brand-primary dark:hover:text-white hover:bg-slate-100 dark:hover:bg-[#132342]'
+              ? 'bg-brand-primary dark:bg-blue-500 text-white dark:text-slate-950 shadow-xs'
+              : 'text-slate-600 dark:text-slate-300 hover:text-brand-primary dark:hover:text-white hover:bg-slate-100 dark:hover:bg-ink-inset'
           }`}
         >
           <Calendar className="w-3.5 h-3.5" />
@@ -652,8 +652,8 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
           onClick={() => setActiveTab('interest')}
           className={`px-3.5 py-2 text-xs font-bold rounded-lg transition-all cursor-pointer whitespace-nowrap flex items-center gap-1.5 ${
             activeTab === 'interest'
-              ? 'bg-brand-primary dark:bg-blue-700 text-white shadow-xs'
-              : 'text-slate-600 dark:text-slate-300 hover:text-brand-primary dark:hover:text-white hover:bg-slate-100 dark:hover:bg-[#132342]'
+              ? 'bg-brand-primary dark:bg-blue-500 text-white dark:text-slate-950 shadow-xs'
+              : 'text-slate-600 dark:text-slate-300 hover:text-brand-primary dark:hover:text-white hover:bg-slate-100 dark:hover:bg-ink-inset'
           }`}
         >
           <MessageSquarePlus className="w-3.5 h-3.5" />
@@ -675,7 +675,7 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
         <div className="space-y-6 animate-fadeIn">
           {/* Compact Live Metrics Strip */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div className="bg-white dark:bg-[#0E1B36] rounded-xl border border-slate-200 dark:border-slate-700/80 px-4 py-3.5 shadow-xs flex items-center justify-between">
+            <div className="bg-white dark:bg-ink-raised rounded-xl border border-slate-200 dark:border-slate-700/80 px-4 py-3.5 shadow-xs flex items-center justify-between">
               <div>
                 <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 block">
                   Total Competitions
@@ -692,7 +692,7 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
               </div>
             </div>
 
-            <div className="bg-white dark:bg-[#0E1B36] rounded-xl border border-slate-200 dark:border-slate-700/80 px-4 py-3.5 shadow-xs flex items-center justify-between">
+            <div className="bg-white dark:bg-ink-raised rounded-xl border border-slate-200 dark:border-slate-700/80 px-4 py-3.5 shadow-xs flex items-center justify-between">
               <div>
                 <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 block">
                   Attached Documents
@@ -706,7 +706,7 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
               </div>
             </div>
 
-            <div className="bg-white dark:bg-[#0E1B36] rounded-xl border border-slate-200 dark:border-slate-700/80 px-4 py-3.5 shadow-xs flex items-center justify-between">
+            <div className="bg-white dark:bg-ink-raised rounded-xl border border-slate-200 dark:border-slate-700/80 px-4 py-3.5 shadow-xs flex items-center justify-between">
               <div>
                 <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 block">
                   Timeline Milestones
@@ -722,7 +722,7 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
 
             <div
               onClick={() => setActiveTab('interest')}
-              className="bg-white dark:bg-[#0E1B36] rounded-xl border border-slate-200 dark:border-slate-700/80 px-4 py-3.5 shadow-xs flex items-center justify-between cursor-pointer hover:border-emerald-400 dark:hover:border-emerald-500/70 transition-colors"
+              className="bg-white dark:bg-ink-raised rounded-xl border border-slate-200 dark:border-slate-700/80 px-4 py-3.5 shadow-xs flex items-center justify-between cursor-pointer hover:border-emerald-400 dark:hover:border-emerald-500/70 transition-colors"
             >
               <div>
                 <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 block">
@@ -786,7 +786,7 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
             <div className="flex items-center gap-2">
               <button
                 onClick={handleAddNew}
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-bold rounded-lg bg-brand-primary dark:bg-blue-700 hover:bg-brand-secondary dark:hover:bg-blue-600 text-white transition-colors shadow-2xs cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-bold rounded-lg bg-brand-primary dark:bg-blue-500 hover:bg-brand-secondary dark:hover:bg-blue-400 text-white dark:text-slate-950 transition-colors shadow-2xs cursor-pointer"
               >
                 <Plus className="w-3.5 h-3.5 text-brand-gold" />
                 <span>Add New Competition</span>
@@ -797,7 +797,7 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
                   loadAdminCompetitions();
                 }}
                 disabled={metrics.isLoading}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-white dark:bg-[#0E1B36] border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-[#152546] text-slate-700 dark:text-slate-200 transition-colors shadow-2xs disabled:opacity-60 cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-white dark:bg-ink-raised border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-ink-inset text-slate-700 dark:text-slate-200 transition-colors shadow-2xs disabled:opacity-60 cursor-pointer"
               >
                 <RefreshCw className={`w-3.5 h-3.5 ${metrics.isLoading ? 'animate-spin text-brand-primary dark:text-blue-400' : ''}`} />
                 <span>{metrics.isLoading ? 'Refreshing...' : 'Refresh Counts'}</span>
@@ -810,7 +810,7 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
             {/* Metric 1: Total Competitions */}
             <div
               onClick={() => setActiveTab('competitions')}
-              className="bg-white dark:bg-[#0E1B36] rounded-xl border border-slate-200 dark:border-slate-700/80 p-5 shadow-xs hover:border-brand-primary dark:hover:border-blue-500 transition-all cursor-pointer group"
+              className="bg-white dark:bg-ink-raised rounded-xl border border-slate-200 dark:border-slate-700/80 p-5 shadow-xs hover:border-brand-primary dark:hover:border-blue-500 transition-all cursor-pointer group"
             >
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 group-hover:text-brand-primary dark:group-hover:text-blue-400">
@@ -840,7 +840,7 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
             {/* Metric 2: Competition Documents */}
             <div
               onClick={() => setActiveTab('documents')}
-              className="bg-white dark:bg-[#0E1B36] rounded-xl border border-slate-200 dark:border-slate-700/80 p-5 shadow-xs hover:border-amber-500 transition-all cursor-pointer group"
+              className="bg-white dark:bg-ink-raised rounded-xl border border-slate-200 dark:border-slate-700/80 p-5 shadow-xs hover:border-amber-500 transition-all cursor-pointer group"
             >
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 group-hover:text-amber-800 dark:group-hover:text-amber-300">
@@ -868,7 +868,7 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
             {/* Metric 3: Timeline Milestones */}
             <div
               onClick={() => setActiveTab('timelines')}
-              className="bg-white dark:bg-[#0E1B36] rounded-xl border border-slate-200 dark:border-slate-700/80 p-5 shadow-xs hover:border-indigo-500 transition-all cursor-pointer group"
+              className="bg-white dark:bg-ink-raised rounded-xl border border-slate-200 dark:border-slate-700/80 p-5 shadow-xs hover:border-indigo-500 transition-all cursor-pointer group"
             >
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 group-hover:text-indigo-800 dark:group-hover:text-indigo-300">
@@ -896,7 +896,7 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
             {/* Metric 4: Expressions of Interest */}
             <div
               onClick={() => setActiveTab('interest')}
-              className="bg-white dark:bg-[#0E1B36] rounded-xl border border-slate-200 dark:border-slate-700/80 p-5 shadow-xs hover:border-emerald-500 transition-all cursor-pointer group"
+              className="bg-white dark:bg-ink-raised rounded-xl border border-slate-200 dark:border-slate-700/80 p-5 shadow-xs hover:border-emerald-500 transition-all cursor-pointer group"
             >
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 group-hover:text-emerald-800 dark:group-hover:text-emerald-300">
@@ -930,7 +930,7 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
           )}
 
           {/* Administrator Profile Card */}
-          <div className="bg-white dark:bg-[#0E1B36] rounded-2xl border border-slate-200 dark:border-slate-700/80 p-6 shadow-xs space-y-4">
+          <div className="bg-white dark:bg-ink-raised rounded-2xl border border-slate-200 dark:border-slate-700/80 p-6 shadow-xs space-y-4">
             <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-700/80 pb-3">
               <div className="flex items-center gap-2">
                 <UserCheck className="w-5 h-5 text-brand-primary dark:text-blue-400" />
@@ -944,19 +944,19 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
-              <div className="p-3 rounded-lg bg-slate-50 dark:bg-[#132342] border border-slate-200/80 dark:border-slate-700">
+              <div className="p-3 rounded-lg bg-slate-50 dark:bg-ink-inset border border-slate-200/80 dark:border-slate-700">
                 <span className="text-slate-500 dark:text-slate-400 block mb-0.5">User UUID:</span>
                 <span className="font-mono font-semibold text-slate-800 dark:text-slate-200 break-all">
                   {adminProfile.userId}
                 </span>
               </div>
-              <div className="p-3 rounded-lg bg-slate-50 dark:bg-[#132342] border border-slate-200/80 dark:border-slate-700">
+              <div className="p-3 rounded-lg bg-slate-50 dark:bg-ink-inset border border-slate-200/80 dark:border-slate-700">
                 <span className="text-slate-500 dark:text-slate-400 block mb-0.5">Assigned Role:</span>
                 <span className="font-semibold text-emerald-800 dark:text-emerald-300 bg-emerald-100 dark:bg-emerald-950/60 px-2 py-0.5 rounded text-[11px] inline-block">
                   {adminProfile.role}
                 </span>
               </div>
-              <div className="p-3 rounded-lg bg-slate-50 dark:bg-[#132342] border border-slate-200/80 dark:border-slate-700">
+              <div className="p-3 rounded-lg bg-slate-50 dark:bg-ink-inset border border-slate-200/80 dark:border-slate-700">
                 <span className="text-slate-500 dark:text-slate-400 block mb-0.5">Administrative Scope:</span>
                 <span className="font-semibold text-slate-800 dark:text-slate-200">
                   Full CRUD Authority & Competition Management

@@ -17,6 +17,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { isEffectiveEoiOpen } from '../utils/eoiDeadline';
+import { CompetitionCard } from '../components/CompetitionCard';
 
 interface CompetitionsListViewProps {
   competitions: Competition[];
@@ -145,179 +146,159 @@ export const CompetitionsListView: React.FC<CompetitionsListViewProps> = ({
   const totalRegistered = publishedCompetitions.filter((c) => c.registeredStatus).length;
   const totalNotRegistered = publishedCompetitions.length - totalRegistered;
 
+  const chip = (active: boolean) =>
+    `inline-flex items-center gap-1.5 h-8 px-3 rounded-md text-[13px] font-medium whitespace-nowrap transition-colors duration-200 cursor-pointer ${
+      active
+        ? 'bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900'
+        : 'bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900 dark:bg-ink-inset dark:text-slate-400 dark:hover:bg-ink-hover dark:hover:text-slate-100'
+    }`;
+
+  const sortOptions: { field: SortField; label: string }[] = [
+    { field: 'regDeadline', label: 'Registration deadline' },
+    { field: 'memDeadline', label: 'Memorial deadline' },
+    { field: 'name', label: 'Name' },
+  ];
+
   return (
-    <div className="space-y-6 animate-fadeIn">
-      {/* Header section */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-2 border-b border-slate-200 dark:border-slate-800">
+    <div className="space-y-8 animate-fadeIn">
+      {/* Header */}
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pt-2">
         <div>
-          <div className="flex items-center gap-2 text-xs font-bold text-brand-primary dark:text-blue-400 uppercase tracking-wider mb-1">
-            <Trophy className="w-4 h-4 text-brand-secondary dark:text-blue-400" />
-            <span>Official University Roster</span>
-          </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-brand-primary dark:text-white tracking-tight">
-            All Competitions
+          <h1 className="text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-slate-900 dark:text-slate-50">
+            Explore competitions
+            <span className="ml-2 font-mono tabular text-lg font-medium text-slate-400 dark:text-slate-500">
+              ({publishedCompetitions.length})
+            </span>
           </h1>
-          <p className="text-sm text-slate-500 dark:text-slate-400 mt-1 max-w-2xl">
-            Browse, filter, and review details for all legal moot courts and academic advocacy competitions available to University of Uyo law students and delegations.
+          <p className="mt-2 text-[15px] text-slate-500 dark:text-slate-400 max-w-[60ch]">
+            Moot court, arbitration and academic advocacy competitions open to University of Uyo law students.
           </p>
         </div>
 
-        <div className="flex items-center gap-2 self-start md:self-auto">
-          {/* Format toggle: Table vs Card */}
-          <div className="inline-flex rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#0E1B36] p-0.5 text-xs font-semibold shadow-2xs">
+        <div
+          role="group"
+          aria-label="Layout"
+          className="inline-flex self-start md:self-auto rounded-md bg-slate-100 dark:bg-ink-sunken p-0.5 text-[13px] font-semibold"
+        >
+          {(['cards', 'table'] as const).map((fmt) => (
             <button
-              onClick={() => setViewFormat('table')}
-              className={`px-3 py-1.5 rounded-md transition-all cursor-pointer ${
-                viewFormat === 'table'
-                  ? 'bg-brand-primary dark:bg-blue-700 text-white'
-                  : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+              key={fmt}
+              type="button"
+              onClick={() => setViewFormat(fmt)}
+              aria-pressed={viewFormat === fmt}
+              className={`h-8 px-3.5 rounded transition-colors duration-200 cursor-pointer ${
+                viewFormat === fmt
+                  ? 'bg-white text-slate-900 shadow-xs dark:bg-ink-inset dark:text-slate-100'
+                  : 'text-slate-500 hover:text-slate-900 dark:text-slate-500 dark:hover:text-slate-200'
               }`}
             >
-              Table View
+              {fmt === 'cards' ? 'Grid' : 'Table'}
             </button>
-            <button
-              onClick={() => setViewFormat('cards')}
-              className={`px-3 py-1.5 rounded-md transition-all cursor-pointer ${
-                viewFormat === 'cards'
-                  ? 'bg-brand-primary dark:bg-blue-700 text-white'
-                  : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
-              }`}
-            >
-              Card View
-            </button>
-          </div>
+          ))}
         </div>
       </div>
 
-      {/* Search Bar & Filters Controls Bar */}
-      <div className="bg-white dark:bg-[#0E1B36] p-4 sm:p-5 rounded-xl border border-slate-200 dark:border-slate-700/80 shadow-xs space-y-4">
-        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-          {/* Search Input */}
+      {/* Toolbar */}
+      <div className="space-y-4 pb-6 border-b border-slate-200 dark:border-white/[0.07]">
+        <div className="flex flex-col sm:flex-row gap-3">
           <div className="relative flex-1">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Search className="w-4 h-4 text-slate-400 dark:text-slate-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
-              type="text"
+              type="search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search by competition name, abbreviation, edition..."
-              className="w-full pl-10 pr-4 py-2.5 text-sm rounded-lg border border-slate-200 dark:border-slate-600 focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-500 focus:border-transparent bg-slate-50/50 dark:bg-[#091326] hover:bg-white dark:hover:bg-[#0B1730] text-slate-900 dark:text-slate-100 placeholder:text-slate-400 transition-colors"
+              placeholder="Search by name, abbreviation, edition or city"
+              aria-label="Search competitions"
+              className="w-full h-10 pl-9 pr-16 text-sm rounded-md border border-slate-200 dark:border-white/[0.09] bg-white dark:bg-ink-sunken text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-600 focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 transition-colors"
             />
             {searchQuery && (
               <button
+                type="button"
                 onClick={() => setSearchQuery('')}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-medium text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded cursor-pointer"
+                className="absolute right-2 top-1/2 -translate-y-1/2 text-xs font-medium text-slate-500 hover:text-slate-900 dark:hover:text-slate-100 bg-slate-100 dark:bg-ink-inset px-2 py-1 rounded cursor-pointer"
               >
                 Clear
               </button>
             )}
           </div>
 
-          {/* Category Filter */}
-          <div className="relative shrink-0">
-            <Filter className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-            <select
-              aria-label="Filter by category"
-              value={categoryFilter}
-              onChange={(e) => setCategoryFilter(e.target.value)}
-              className="w-full sm:w-48 pl-8 pr-3 py-2 text-xs font-semibold rounded-lg border border-slate-200 dark:border-slate-600 bg-slate-50/50 dark:bg-[#091326] hover:bg-white dark:hover:bg-[#0B1730] text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-500"
-            >
-              <option value="all">All Categories</option>
-              {categoryOptions.map((cat) => (
-                <option key={cat} value={cat}>
-                  {cat}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          {/* Registration Status Filter Tabs */}
-          <div className="flex items-center gap-1.5 bg-slate-100/90 dark:bg-[#091326] p-1 rounded-lg shrink-0 overflow-x-auto border border-transparent dark:border-slate-800">
+          <div className="flex gap-3">
+            <label className="relative">
+              <span className="sr-only">Sort by</span>
+              <ArrowUpDown className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <select
+                value={sortField}
+                onChange={(e) => {
+                  setSortField(e.target.value as SortField);
+                  setSortOrder('asc');
+                }}
+                className="h-10 pl-8 pr-8 text-[13px] font-medium rounded-md border border-slate-200 dark:border-white/[0.09] bg-white dark:bg-ink-sunken text-slate-700 dark:text-slate-300 focus:outline-none focus:border-blue-600 cursor-pointer"
+              >
+                {sortOptions.map((o) => (
+                  <option key={o.field} value={o.field}>
+                    {o.label}
+                  </option>
+                ))}
+              </select>
+            </label>
             <button
-              onClick={() => setStatusFilter('all')}
-              className={`px-3 py-1.5 rounded-md text-xs font-bold transition-all whitespace-nowrap cursor-pointer ${
-                statusFilter === 'all'
-                  ? 'bg-white dark:bg-[#16294D] text-brand-primary dark:text-white shadow-xs'
-                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
-              }`}
+              type="button"
+              onClick={() => setSortOrder((prev) => (prev === 'asc' ? 'desc' : 'asc'))}
+              aria-label={sortOrder === 'asc' ? 'Sorted ascending, switch to descending' : 'Sorted descending, switch to ascending'}
+              className="h-10 w-10 shrink-0 rounded-md border border-slate-200 dark:border-white/[0.09] bg-white dark:bg-ink-sunken text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 font-mono text-sm transition-colors cursor-pointer"
             >
-              All ({publishedCompetitions.length})
-            </button>
-            <button
-              onClick={() => setStatusFilter('registered')}
-              className={`px-3 py-1.5 rounded-md text-xs font-bold inline-flex items-center gap-1 transition-all whitespace-nowrap cursor-pointer ${
-                statusFilter === 'registered'
-                  ? 'bg-white dark:bg-[#16294D] text-emerald-800 dark:text-emerald-300 shadow-xs'
-                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
-              }`}
-            >
-              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-              <span>Registered ({totalRegistered})</span>
-            </button>
-            <button
-              onClick={() => setStatusFilter('not-registered')}
-              className={`px-3 py-1.5 rounded-md text-xs font-bold inline-flex items-center gap-1 transition-all whitespace-nowrap cursor-pointer ${
-                statusFilter === 'not-registered'
-                  ? 'bg-white dark:bg-[#16294D] text-slate-800 dark:text-slate-100 shadow-xs'
-                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
-              }`}
-            >
-              <XCircle className="w-3.5 h-3.5 text-slate-400 dark:text-slate-500" />
-              <span>Not Registered ({totalNotRegistered})</span>
+              {sortOrder === 'asc' ? '↑' : '↓'}
             </button>
           </div>
         </div>
 
-        {/* Status bar info */}
-        <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 pt-2 border-t border-slate-100 dark:border-slate-800 flex-wrap gap-2">
-          <div className="flex items-center gap-2 flex-wrap">
-            <span>Showing <strong className="text-slate-800 dark:text-slate-100">{filteredCompetitions.length}</strong> of {publishedCompetitions.length} competitions</span>
-            {searchQuery && (
-              <span className="text-amber-700 dark:text-amber-400 font-medium">
-                (filtered by &ldquo;{searchQuery}&rdquo;)
-              </span>
-            )}
-            {categoryFilter !== 'all' && (
-              <span className="text-brand-primary dark:text-blue-400 font-semibold">
-                • Category: {categoryFilter}
-              </span>
-            )}
-          </div>
-          <div className="flex items-center gap-2 text-xs">
-            <span className="text-slate-400 dark:text-slate-500">Sort:</span>
+        <div className="flex items-center gap-2 overflow-x-auto -mx-1 px-1 pb-1">
+          <button type="button" onClick={() => setStatusFilter('all')} className={chip(statusFilter === 'all')}>
+            All
+          </button>
+          <button type="button" onClick={() => setStatusFilter('registered')} className={chip(statusFilter === 'registered')}>
+            Registered <span className="font-mono tabular opacity-60">{totalRegistered}</span>
+          </button>
+          <button type="button" onClick={() => setStatusFilter('not-registered')} className={chip(statusFilter === 'not-registered')}>
+            Not registered <span className="font-mono tabular opacity-60">{totalNotRegistered}</span>
+          </button>
+          <span aria-hidden="true" className="w-px h-5 bg-slate-200 dark:bg-white/[0.09] mx-1 shrink-0" />
+          <button type="button" onClick={() => setCategoryFilter('all')} className={chip(categoryFilter === 'all')}>
+            Every category
+          </button>
+          {categoryOptions.map((cat) => (
             <button
-              onClick={() => handleSortToggle('name')}
-              className={`hover:text-brand-primary dark:hover:text-blue-300 font-semibold cursor-pointer ${sortField === 'name' ? 'text-brand-primary dark:text-blue-400 underline' : 'text-slate-600 dark:text-slate-400'}`}
+              key={cat}
+              type="button"
+              onClick={() => setCategoryFilter(categoryFilter === cat ? 'all' : cat)}
+              className={chip(categoryFilter === cat)}
             >
-              Name {sortField === 'name' && (sortOrder === 'asc' ? '↑' : '↓')}
+              {cat}
             </button>
-            <span>•</span>
-            <button
-              onClick={() => handleSortToggle('regDeadline')}
-              className={`hover:text-brand-primary dark:hover:text-blue-300 font-semibold cursor-pointer ${sortField === 'regDeadline' ? 'text-brand-primary dark:text-blue-400 underline' : 'text-slate-600 dark:text-slate-400'}`}
-            >
-              Reg Deadline {sortField === 'regDeadline' && (sortOrder === 'asc' ? '↑' : '↓')}
-            </button>
-            <span>•</span>
-            <button
-              onClick={() => handleSortToggle('memDeadline')}
-              className={`hover:text-brand-primary dark:hover:text-blue-300 font-semibold cursor-pointer ${sortField === 'memDeadline' ? 'text-brand-primary dark:text-blue-400 underline' : 'text-slate-600 dark:text-slate-400'}`}
-            >
-              Memorial Deadline {sortField === 'memDeadline' && (sortOrder === 'asc' ? '↑' : '↓')}
-            </button>
-          </div>
+          ))}
         </div>
+
+        {(searchQuery || categoryFilter !== 'all' || statusFilter !== 'all') && (
+          <p className="text-[13px] text-slate-500 dark:text-slate-400">
+            Showing <strong className="font-semibold text-slate-900 dark:text-slate-100">{filteredCompetitions.length}</strong> of{' '}
+            {publishedCompetitions.length}.{' '}
+            <button type="button" onClick={resetFilters} className="font-medium text-blue-700 dark:text-blue-400 hover:underline cursor-pointer">
+              Clear filters
+            </button>
+          </p>
+        )}
       </div>
 
       {/* Main Table View */}
       {viewFormat === 'table' ? (
-        <div className="bg-white dark:bg-[#0E1B36] rounded-xl border border-slate-200 dark:border-slate-700/80 shadow-xs overflow-hidden">
+        <div className="rounded-lg border border-slate-200 dark:border-white/[0.09] bg-white dark:bg-ink-raised/60 overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="bg-slate-50/90 dark:bg-[#132342] text-slate-700 dark:text-slate-300 text-xs uppercase tracking-wider font-bold border-b border-slate-200 dark:border-slate-700">
+                <tr className="bg-slate-50/90 dark:bg-ink-inset text-slate-700 dark:text-slate-300 text-xs uppercase tracking-wider font-bold border-b border-slate-200 dark:border-slate-700">
                   <th
                     scope="col"
-                    className="py-3.5 px-4 sm:px-6 cursor-pointer hover:bg-slate-100 dark:hover:bg-[#192D55] transition-colors"
+                    className="py-3.5 px-4 sm:px-6 cursor-pointer hover:bg-slate-100 dark:hover:bg-ink-hover transition-colors"
                     onClick={() => handleSortToggle('name')}
                   >
                     <div className="flex items-center gap-1.5">
@@ -330,7 +311,7 @@ export const CompetitionsListView: React.FC<CompetitionsListViewProps> = ({
                   </th>
                   <th
                     scope="col"
-                    className="py-3.5 px-3 cursor-pointer hover:bg-slate-100 dark:hover:bg-[#192D55] transition-colors"
+                    className="py-3.5 px-3 cursor-pointer hover:bg-slate-100 dark:hover:bg-ink-hover transition-colors"
                     onClick={() => handleSortToggle('edition')}
                   >
                     <div className="flex items-center gap-1.5">
@@ -340,7 +321,7 @@ export const CompetitionsListView: React.FC<CompetitionsListViewProps> = ({
                   </th>
                   <th
                     scope="col"
-                    className="py-3.5 px-3 cursor-pointer hover:bg-slate-100 dark:hover:bg-[#192D55] transition-colors"
+                    className="py-3.5 px-3 cursor-pointer hover:bg-slate-100 dark:hover:bg-ink-hover transition-colors"
                     onClick={() => handleSortToggle('regDeadline')}
                   >
                     <div className="flex items-center gap-1.5">
@@ -350,7 +331,7 @@ export const CompetitionsListView: React.FC<CompetitionsListViewProps> = ({
                   </th>
                   <th
                     scope="col"
-                    className="py-3.5 px-3 cursor-pointer hover:bg-slate-100 dark:hover:bg-[#192D55] transition-colors"
+                    className="py-3.5 px-3 cursor-pointer hover:bg-slate-100 dark:hover:bg-ink-hover transition-colors"
                     onClick={() => handleSortToggle('memDeadline')}
                   >
                     <div className="flex items-center gap-1.5">
@@ -393,7 +374,7 @@ export const CompetitionsListView: React.FC<CompetitionsListViewProps> = ({
                     <tr
                       key={comp.id}
                       onClick={() => onSelectCompetition(comp)}
-                      className="hover:bg-blue-50/40 dark:hover:bg-[#152546] transition-colors cursor-pointer group"
+                      className="hover:bg-blue-50/40 dark:hover:bg-ink-inset transition-colors cursor-pointer group"
                     >
                       {/* Column 1: Competition Name */}
                       <td className="py-4 px-4 sm:px-6">
@@ -414,7 +395,7 @@ export const CompetitionsListView: React.FC<CompetitionsListViewProps> = ({
 
                       {/* Column 2: Abbreviation */}
                       <td className="py-4 px-3 font-semibold text-slate-800 dark:text-slate-200 whitespace-nowrap">
-                        <span className="px-2 py-0.5 rounded bg-slate-100 dark:bg-[#152546] text-slate-700 dark:text-blue-300 text-xs font-mono font-bold border border-slate-200 dark:border-slate-700">
+                        <span className="px-2 py-0.5 rounded bg-slate-100 dark:bg-ink-inset text-slate-700 dark:text-blue-300 text-xs font-mono font-bold border border-slate-200 dark:border-slate-700">
                           {comp.abbreviation}
                         </span>
                       </td>
@@ -472,7 +453,7 @@ export const CompetitionsListView: React.FC<CompetitionsListViewProps> = ({
                             e.stopPropagation();
                             onSelectCompetition(comp);
                           }}
-                          className="inline-flex items-center gap-1.5 text-xs font-bold text-brand-primary dark:text-blue-300 hover:text-white hover:bg-brand-primary dark:hover:bg-blue-700 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:border-brand-primary dark:hover:border-blue-600 transition-all duration-150 cursor-pointer shadow-2xs"
+                          className="inline-flex items-center gap-1.5 text-xs font-bold text-brand-primary dark:text-blue-300 hover:text-white hover:bg-brand-primary dark:hover:bg-blue-400 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:border-brand-primary dark:hover:border-blue-600 transition-all duration-150 cursor-pointer shadow-2xs"
                         >
                           <span>View Details</span>
                           <ChevronRight className="w-3.5 h-3.5" />
@@ -486,133 +467,23 @@ export const CompetitionsListView: React.FC<CompetitionsListViewProps> = ({
           </div>
         </div>
       ) : filteredCompetitions.length === 0 ? (
-        <div className="bg-white dark:bg-[#0E1B36] rounded-xl border border-slate-200 dark:border-slate-700/80 p-12 text-center text-slate-500 dark:text-slate-400 shadow-xs">
-          <div className="max-w-sm mx-auto space-y-2">
-            <Trophy className="w-8 h-8 text-slate-300 dark:text-slate-600 mx-auto" />
-            <p className="font-semibold text-slate-800 dark:text-slate-100">No competitions found</p>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
-              Try adjusting your search criteria, category filter, or registration status filter.
-            </p>
-            <button
-              onClick={resetFilters}
-              className="mt-2 text-xs font-bold text-brand-primary dark:text-blue-400 hover:underline cursor-pointer"
-            >
-              Reset Filters
-            </button>
-          </div>
+        <div className="rounded-lg border border-dashed border-slate-300 dark:border-white/[0.12] px-6 py-14 text-center">
+          <p className="text-base font-semibold text-slate-800 dark:text-slate-200">No competitions match</p>
+          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+            Try a different search, or clear the category and registration filters.
+          </p>
+          <button
+            type="button"
+            onClick={resetFilters}
+            className="mt-5 inline-flex items-center h-9 px-4 rounded-md bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-sm font-semibold hover:bg-slate-800 dark:hover:bg-white transition-colors cursor-pointer"
+          >
+            Clear filters
+          </button>
         </div>
       ) : (
-        /* Default Card View */
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          {filteredCompetitions.map((comp) => (
-            <div
-              key={comp.id}
-              onClick={() => onSelectCompetition(comp)}
-              className="bg-white dark:bg-[#0E1B36] rounded-xl border border-slate-200 dark:border-slate-700/80 p-5 shadow-xs hover:shadow-md hover:border-slate-300 dark:hover:border-blue-500/60 transition-all cursor-pointer flex flex-col justify-between group"
-            >
-              <div>
-                <div className="flex items-start justify-between gap-3 mb-3">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-mono text-xs font-bold px-2 py-0.5 rounded bg-slate-100 dark:bg-[#152546] text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">
-                      {comp.abbreviation}
-                    </span>
-                    <span className="text-[11px] font-semibold px-2 py-0.5 rounded bg-blue-50 dark:bg-blue-950/60 text-brand-primary dark:text-blue-300 border border-blue-100 dark:border-blue-800/70">
-                      {comp.category}
-                    </span>
-                    <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">
-                      {comp.edition}
-                    </span>
-                  </div>
-                  <div className="flex flex-wrap items-center justify-end gap-1.5 shrink-0">
-                    {(() => {
-                      const eoiCurrentlyOpen =
-                        comp.isPublished !== false &&
-                        isEffectiveEoiOpen(comp.eoiOpen === true, comp.eoiClosesAt, nowMs);
-                      return (
-                        <span
-                          className={`inline-flex items-center gap-1.5 text-xs px-2.5 py-0.5 rounded-full font-semibold border shadow-xs ${
-                            eoiCurrentlyOpen
-                              ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800/70'
-                              : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-700'
-                          }`}
-                        >
-                          {eoiCurrentlyOpen ? (
-                            <>
-                              <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 dark:bg-emerald-400" />
-                              <span>EOI Open</span>
-                            </>
-                          ) : (
-                            <span>EOI Closed</span>
-                          )}
-                        </span>
-                      );
-                    })()}
-                    <StatusBadge registered={comp.registeredStatus} size="sm" />
-                  </div>
-                </div>
-
-                <h3 className="font-bold text-base text-slate-900 dark:text-white group-hover:text-brand-primary dark:group-hover:text-blue-300 transition-colors line-clamp-2 leading-snug">
-                  {comp.name}
-                </h3>
-                <p className="text-xs text-slate-500 dark:text-slate-400 line-clamp-2 mt-2 leading-relaxed">
-                  {comp.description}
-                </p>
-
-                {(comp.benefits || []).length > 0 && (
-                  <div className="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800 space-y-1.5">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300 flex items-center gap-1">
-                      <Sparkles className="w-3 h-3 text-amber-500" />
-                      <span>What You Stand to Gain</span>
-                    </span>
-                    <div className="flex flex-wrap gap-1.5">
-                      {(comp.benefits || []).slice(0, 3).map((benefit, idx) => (
-                        <span
-                          key={idx}
-                          className="text-[11px] font-medium px-2 py-0.5 rounded-md bg-amber-50 dark:bg-amber-950/40 text-amber-900 dark:text-amber-200 border border-amber-200/80 dark:border-amber-800/60 line-clamp-1 max-w-[220px]"
-                        >
-                          {benefit}
-                        </span>
-                      ))}
-                      {(comp.benefits || []).length > 3 && (
-                        <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 px-1.5 py-0.5">
-                          +{(comp.benefits || []).length - 3} more
-                        </span>
-                      )}
-                    </div>
-                  </div>
-                )}
-              </div>
-
-              <div className="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 space-y-2">
-                <div className="grid grid-cols-2 gap-2 text-xs">
-                  <div className="bg-amber-50/60 dark:bg-amber-950/35 p-2 rounded-lg border border-amber-100 dark:border-amber-800/50">
-                    <span className="text-[10px] uppercase font-bold text-amber-900 dark:text-amber-300 block">
-                      Reg Deadline
-                    </span>
-                    <span className="font-semibold text-slate-800 dark:text-slate-200 text-xs">
-                      {comp.registrationDeadline}
-                    </span>
-                  </div>
-                  <div className="bg-indigo-50/60 dark:bg-indigo-950/35 p-2 rounded-lg border border-indigo-100 dark:border-indigo-800/50">
-                    <span className="text-[10px] uppercase font-bold text-indigo-900 dark:text-indigo-300 block">
-                      Memorial Deadline
-                    </span>
-                    <span className="font-semibold text-slate-800 dark:text-slate-200 text-xs">
-                      {comp.memorialDeadline}
-                    </span>
-                  </div>
-                </div>
-
-                <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 pt-1">
-                  <span className="truncate max-w-[200px]">
-                    Finals: {comp.finalRoundsLocation}
-                  </span>
-                  <span className="font-bold text-brand-primary dark:text-blue-400 group-hover:underline flex items-center gap-1">
-                    Details <ChevronRight className="w-3.5 h-3.5" />
-                  </span>
-                </div>
-              </div>
-            </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+          {filteredCompetitions.map((comp, i) => (
+            <CompetitionCard key={comp.id} index={i} competition={comp} nowMs={nowMs} onSelect={onSelectCompetition} />
           ))}
         </div>
       )}

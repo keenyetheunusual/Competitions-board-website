@@ -39,9 +39,9 @@ export const CompetitionDetailsModal: React.FC<CompetitionDetailsModalProps> = (
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 dark:bg-slate-950/75 backdrop-blur-xs animate-fadeIn overflow-y-auto">
-      <div className="bg-white dark:bg-[#0E1B36] rounded-2xl border border-slate-200 dark:border-slate-700/80 shadow-2xl max-w-2xl w-full my-8 overflow-hidden flex flex-col max-h-[90vh]">
+      <div className="bg-white dark:bg-ink-raised rounded-2xl border border-slate-200 dark:border-slate-700/80 shadow-2xl max-w-2xl w-full my-8 overflow-hidden flex flex-col max-h-[90vh]">
         {/* Header */}
-        <div className="bg-brand-primary dark:bg-[#071226] text-white p-5 sm:p-6 flex items-start justify-between gap-4 shrink-0 border-b border-transparent dark:border-slate-700/80">
+        <div className="bg-brand-primary dark:bg-ink-base text-white p-5 sm:p-6 flex items-start justify-between gap-4 shrink-0 border-b border-transparent dark:border-slate-700/80">
           <div className="space-y-1">
             <div className="flex flex-wrap items-center gap-2">
               <span className="text-[11px] font-bold uppercase tracking-wider text-brand-gold bg-brand-gold/15 px-2.5 py-0.5 rounded-full border border-brand-gold/40">
@@ -87,11 +87,11 @@ export const CompetitionDetailsModal: React.FC<CompetitionDetailsModalProps> = (
         <div className="p-5 sm:p-6 space-y-6 overflow-y-auto text-xs text-slate-700 dark:text-slate-300">
           {/* Key Meta Badges */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            <div className="p-3 rounded-xl bg-slate-50 dark:bg-[#132342] border border-slate-200/80 dark:border-slate-700">
+            <div className="p-3 rounded-xl bg-slate-50 dark:bg-ink-inset border border-slate-200/80 dark:border-slate-700">
               <span className="text-slate-400 dark:text-slate-400 block mb-0.5 font-medium">Abbreviation</span>
               <span className="font-bold text-brand-primary dark:text-blue-300 text-sm">{competition.abbreviation || 'N/A'}</span>
             </div>
-            <div className="p-3 rounded-xl bg-slate-50 dark:bg-[#132342] border border-slate-200/80 dark:border-slate-700">
+            <div className="p-3 rounded-xl bg-slate-50 dark:bg-ink-inset border border-slate-200/80 dark:border-slate-700">
               <span className="text-slate-400 dark:text-slate-400 block mb-0.5 font-medium">Registration Status</span>
               <span
                 className={`inline-flex items-center px-2 py-0.5 rounded-md font-bold text-[11px] ${
@@ -103,11 +103,11 @@ export const CompetitionDetailsModal: React.FC<CompetitionDetailsModalProps> = (
                 {competition.registered_status ? 'Registered' : 'Not Registered'}
               </span>
             </div>
-            <div className="p-3 rounded-xl bg-slate-50 dark:bg-[#132342] border border-slate-200/80 dark:border-slate-700">
+            <div className="p-3 rounded-xl bg-slate-50 dark:bg-ink-inset border border-slate-200/80 dark:border-slate-700">
               <span className="text-slate-400 dark:text-slate-400 block mb-0.5 font-medium">Registration Fee</span>
               <span className="font-semibold text-slate-800 dark:text-slate-100">{competition.registration_fee || 'Not specified'}</span>
             </div>
-            <div className="p-3 rounded-xl bg-slate-50 dark:bg-[#132342] border border-slate-200/80 dark:border-slate-700">
+            <div className="p-3 rounded-xl bg-slate-50 dark:bg-ink-inset border border-slate-200/80 dark:border-slate-700">
               <span className="text-slate-400 dark:text-slate-400 block mb-0.5 font-medium">Internal Priority</span>
               <span
                 className={`inline-flex items-center px-2 py-0.5 rounded-md font-bold text-[11px] ${
@@ -129,7 +129,7 @@ export const CompetitionDetailsModal: React.FC<CompetitionDetailsModalProps> = (
               <h3 className="font-bold text-slate-900 dark:text-white uppercase tracking-wide text-[11px]">
                 Overview & Description
               </h3>
-              <p className="text-slate-600 dark:text-slate-300 leading-relaxed bg-slate-50/70 dark:bg-[#132342] p-3.5 rounded-xl border border-slate-200/80 dark:border-slate-700">
+              <p className="text-slate-600 dark:text-slate-300 leading-relaxed bg-slate-50/70 dark:bg-ink-inset p-3.5 rounded-xl border border-slate-200/80 dark:border-slate-700">
                 {competition.description}
               </p>
             </div>
@@ -169,7 +169,7 @@ export const CompetitionDetailsModal: React.FC<CompetitionDetailsModalProps> = (
               Key Deadlines & Competition Stages
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div className="p-3 rounded-xl bg-slate-50 dark:bg-[#132342] border border-slate-200/80 dark:border-slate-700 space-y-1">
+              <div className="p-3 rounded-xl bg-slate-50 dark:bg-ink-inset border border-slate-200/80 dark:border-slate-700 space-y-1">
                 <div className="flex items-center gap-1.5 font-bold text-brand-primary dark:text-blue-300">
                   <Clock className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />
                   <span>Registration Deadline</span>
@@ -186,7 +186,7 @@ export const CompetitionDetailsModal: React.FC<CompetitionDetailsModalProps> = (
                 )}
               </div>
 
-              <div className="p-3 rounded-xl bg-slate-50 dark:bg-[#132342] border border-slate-200/80 dark:border-slate-700 space-y-1">
+              <div className="p-3 rounded-xl bg-slate-50 dark:bg-ink-inset border border-slate-200/80 dark:border-slate-700 space-y-1">
                 <div className="flex items-center gap-1.5 font-bold text-amber-800 dark:text-amber-300">
                   <Calendar className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
                   <span>Memorial Deadline</span>
@@ -203,7 +203,7 @@ export const CompetitionDetailsModal: React.FC<CompetitionDetailsModalProps> = (
                 )}
               </div>
 
-              <div className="p-3 rounded-xl bg-slate-50 dark:bg-[#132342] border border-slate-200/80 dark:border-slate-700 space-y-1">
+              <div className="p-3 rounded-xl bg-slate-50 dark:bg-ink-inset border border-slate-200/80 dark:border-slate-700 space-y-1">
                 <div className="flex items-center gap-1.5 font-bold text-slate-800 dark:text-slate-100">
                   <MapPin className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
                   <span>National Rounds</span>
@@ -212,7 +212,7 @@ export const CompetitionDetailsModal: React.FC<CompetitionDetailsModalProps> = (
                   {competition.national_rounds_start_date
                     ? competition.national_rounds_end_date &&
                       competition.national_rounds_end_date !== competition.national_rounds_start_date
-                      ? `${formatDateDdmmyyyy(competition.national_rounds_start_date)} – ${formatDateDdmmyyyy(competition.national_rounds_end_date)}`
+                      ? `${formatDateDdmmyyyy(competition.national_rounds_start_date)} - ${formatDateDdmmyyyy(competition.national_rounds_end_date)}`
                       : formatDateDdmmyyyy(competition.national_rounds_start_date)
                     : competition.national_rounds_display || 'TBD'}
                 </p>
@@ -221,7 +221,7 @@ export const CompetitionDetailsModal: React.FC<CompetitionDetailsModalProps> = (
                 </p>
               </div>
 
-              <div className="p-3 rounded-xl bg-slate-50 dark:bg-[#132342] border border-slate-200/80 dark:border-slate-700 space-y-1">
+              <div className="p-3 rounded-xl bg-slate-50 dark:bg-ink-inset border border-slate-200/80 dark:border-slate-700 space-y-1">
                 <div className="flex items-center gap-1.5 font-bold text-slate-800 dark:text-slate-100">
                   <Trophy className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
                   <span>Final / International Rounds</span>
@@ -230,7 +230,7 @@ export const CompetitionDetailsModal: React.FC<CompetitionDetailsModalProps> = (
                   {competition.final_rounds_start_date
                     ? competition.final_rounds_end_date &&
                       competition.final_rounds_end_date !== competition.final_rounds_start_date
-                      ? `${formatDateDdmmyyyy(competition.final_rounds_start_date)} – ${formatDateDdmmyyyy(competition.final_rounds_end_date)}`
+                      ? `${formatDateDdmmyyyy(competition.final_rounds_start_date)} - ${formatDateDdmmyyyy(competition.final_rounds_end_date)}`
                       : formatDateDdmmyyyy(competition.final_rounds_start_date)
                     : competition.final_rounds_display || 'TBD'}
                 </p>
@@ -267,7 +267,7 @@ export const CompetitionDetailsModal: React.FC<CompetitionDetailsModalProps> = (
               Registration Requirements
             </h3>
             {competition.registration_requirements && competition.registration_requirements.length > 0 ? (
-              <ul className="space-y-1.5 bg-slate-50 dark:bg-[#132342] p-3 rounded-xl border border-slate-200/80 dark:border-slate-700">
+              <ul className="space-y-1.5 bg-slate-50 dark:bg-ink-inset p-3 rounded-xl border border-slate-200/80 dark:border-slate-700">
                 {competition.registration_requirements.map((req, idx) => (
                   <li key={idx} className="flex items-start gap-2 text-slate-700 dark:text-slate-200">
                     <FileCheck className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
@@ -300,7 +300,7 @@ export const CompetitionDetailsModal: React.FC<CompetitionDetailsModalProps> = (
         </div>
 
         {/* Footer Actions */}
-        <div className="p-4 bg-slate-50 dark:bg-[#091326] border-t border-slate-200 dark:border-slate-700/80 flex flex-wrap items-center justify-end gap-3 shrink-0">
+        <div className="p-4 bg-slate-50 dark:bg-ink-sunken border-t border-slate-200 dark:border-slate-700/80 flex flex-wrap items-center justify-end gap-3 shrink-0">
           <button
             onClick={onClose}
             className="px-4 py-2 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg transition-colors cursor-pointer"
@@ -313,7 +313,7 @@ export const CompetitionDetailsModal: React.FC<CompetitionDetailsModalProps> = (
                 onClose();
                 onPreview(competition);
               }}
-              className="inline-flex items-center gap-1.5 px-4 py-2 bg-white dark:bg-[#132342] border border-slate-300 dark:border-slate-600 hover:bg-slate-100 dark:hover:bg-[#182C54] text-brand-primary dark:text-blue-300 text-xs font-bold rounded-lg transition-colors shadow-2xs cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 bg-white dark:bg-ink-inset border border-slate-300 dark:border-slate-600 hover:bg-slate-100 dark:hover:bg-ink-hover text-brand-primary dark:text-blue-300 text-xs font-bold rounded-lg transition-colors shadow-2xs cursor-pointer"
             >
               <ExternalLink className="w-3.5 h-3.5" />
               <span>Preview Student Page</span>
@@ -324,7 +324,7 @@ export const CompetitionDetailsModal: React.FC<CompetitionDetailsModalProps> = (
               onClose();
               onEdit(competition);
             }}
-            className="inline-flex items-center gap-1.5 px-4 py-2 bg-brand-primary dark:bg-blue-700 hover:bg-brand-secondary dark:hover:bg-blue-600 text-white text-xs font-bold rounded-lg transition-colors shadow-2xs cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-4 py-2 bg-brand-primary dark:bg-blue-500 hover:bg-brand-secondary dark:hover:bg-blue-400 text-white dark:text-slate-950 text-xs font-bold rounded-lg transition-colors shadow-2xs cursor-pointer"
           >
             <Edit className="w-3.5 h-3.5" />
             <span>Edit Competition</span>

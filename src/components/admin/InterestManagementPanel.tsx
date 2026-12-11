@@ -979,7 +979,7 @@ export const InterestManagementPanel: React.FC<InterestManagementPanelProps> = (
             return (
               <div
                 key={fileRef.uploadId || `${qId}-f-${idx}`}
-                className="flex items-center justify-between gap-2 p-2 rounded-lg bg-slate-50 dark:bg-[#132342] border border-slate-200 dark:border-slate-700"
+                className="flex items-center justify-between gap-2 p-2 rounded-lg bg-slate-50 dark:bg-ink-inset border border-slate-200 dark:border-slate-700"
               >
                 <div className="flex items-center gap-2 min-w-0">
                   <FileText className="w-3.5 h-3.5 text-brand-primary dark:text-blue-400 shrink-0" />
@@ -996,7 +996,7 @@ export const InterestManagementPanel: React.FC<InterestManagementPanelProps> = (
                   type="button"
                   disabled={isDownloading}
                   onClick={() => handleSecureFileDownload(submissionId, fileRef)}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-brand-primary dark:bg-blue-700 hover:bg-brand-secondary dark:hover:bg-blue-600 text-white text-[11px] font-bold cursor-pointer disabled:opacity-50 shrink-0"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-brand-primary dark:bg-blue-500 hover:bg-brand-secondary dark:hover:bg-blue-400 text-white dark:text-slate-950 text-[11px] font-bold cursor-pointer disabled:opacity-50 shrink-0"
                 >
                   {isDownloading ? (
                     <Loader2 className="w-3 h-3 animate-spin" />
@@ -1060,7 +1060,7 @@ export const InterestManagementPanel: React.FC<InterestManagementPanelProps> = (
   return (
     <div className="space-y-5 animate-fadeIn">
       {/* Header Card */}
-      <div className="bg-white dark:bg-[#0E1B36] rounded-2xl border border-slate-200 dark:border-slate-700/80 p-5 sm:p-6 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div className="bg-white dark:bg-ink-raised rounded-2xl border border-slate-200 dark:border-slate-700/80 p-5 sm:p-6 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div className="space-y-1">
           <div className="flex flex-wrap items-center gap-2">
             <h2 className="text-lg font-extrabold text-brand-primary dark:text-white tracking-tight">
@@ -1082,19 +1082,19 @@ export const InterestManagementPanel: React.FC<InterestManagementPanelProps> = (
           <button
             onClick={loadData}
             disabled={isLoading}
-            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-xl bg-slate-100 dark:bg-[#132342] hover:bg-slate-200 dark:hover:bg-[#182C54] text-slate-700 dark:text-slate-200 transition-colors cursor-pointer disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-xl bg-slate-100 dark:bg-ink-inset hover:bg-slate-200 dark:hover:bg-ink-hover text-slate-700 dark:text-slate-200 transition-colors cursor-pointer disabled:opacity-50"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${isLoading ? 'animate-spin text-brand-primary dark:text-blue-400' : ''}`} />
             <span>Refresh</span>
           </button>
 
-          <div className="inline-flex rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#132342] p-1 text-xs font-bold">
+          <div className="inline-flex rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-ink-inset p-1 text-xs font-bold">
             <button
               type="button"
               onClick={() => setSubTab('submissions')}
               className={`px-3 py-1.5 rounded-lg inline-flex items-center gap-1.5 cursor-pointer transition-all ${
                 subTab === 'submissions'
-                  ? 'bg-brand-primary dark:bg-blue-700 text-white shadow-2xs'
+                  ? 'bg-brand-primary dark:bg-blue-500 text-white dark:text-slate-950 shadow-2xs'
                   : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
@@ -1106,7 +1106,7 @@ export const InterestManagementPanel: React.FC<InterestManagementPanelProps> = (
               onClick={() => setSubTab('configure')}
               className={`px-3 py-1.5 rounded-lg inline-flex items-center gap-1.5 cursor-pointer transition-all ${
                 subTab === 'configure'
-                  ? 'bg-brand-primary dark:bg-blue-700 text-white shadow-2xs'
+                  ? 'bg-brand-primary dark:bg-blue-500 text-white dark:text-slate-950 shadow-2xs'
                   : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
@@ -1118,7 +1118,7 @@ export const InterestManagementPanel: React.FC<InterestManagementPanelProps> = (
               onClick={() => setSubTab('preview')}
               className={`px-3 py-1.5 rounded-lg inline-flex items-center gap-1.5 cursor-pointer transition-all ${
                 subTab === 'preview'
-                  ? 'bg-brand-primary dark:bg-blue-700 text-white shadow-2xs'
+                  ? 'bg-brand-primary dark:bg-blue-500 text-white dark:text-slate-950 shadow-2xs'
                   : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
@@ -1187,7 +1187,7 @@ export const InterestManagementPanel: React.FC<InterestManagementPanelProps> = (
                 return (
                   <div
                     key={comp.id}
-                    className={`bg-white dark:bg-[#0E1B36] rounded-xl border p-4 shadow-xs transition-all flex flex-col justify-between gap-3 ${
+                    className={`bg-white dark:bg-ink-raised rounded-xl border p-4 shadow-xs transition-all flex flex-col justify-between gap-3 ${
                       isSelectedFilter
                         ? 'border-brand-primary dark:border-blue-500 ring-2 ring-brand-primary/10 dark:ring-blue-500/20'
                         : 'border-slate-200 dark:border-slate-700/80'
@@ -1291,7 +1291,7 @@ export const InterestManagementPanel: React.FC<InterestManagementPanelProps> = (
           )}
 
           {/* Filter, Search, and CSV Export Bar */}
-          <div className="bg-white dark:bg-[#0E1B36] rounded-2xl border border-slate-200 dark:border-slate-700/80 p-4 shadow-xs space-y-3">
+          <div className="bg-white dark:bg-ink-raised rounded-2xl border border-slate-200 dark:border-slate-700/80 p-4 shadow-xs space-y-3">
             <div className="grid grid-cols-1 md:grid-cols-12 gap-3">
               <div className="md:col-span-5 relative">
                 <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -1300,7 +1300,7 @@ export const InterestManagementPanel: React.FC<InterestManagementPanelProps> = (
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search by student name, email, phone, filename, or answer..."
-                  className="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-200 dark:border-slate-600 bg-slate-50/50 dark:bg-[#091326] hover:bg-white dark:hover:bg-[#091326] dark:text-slate-100 dark:placeholder:text-slate-500 text-xs focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-400"
+                  className="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-200 dark:border-slate-600 bg-slate-50/50 dark:bg-ink-sunken hover:bg-white dark:hover:bg-ink-sunken dark:text-slate-100 dark:placeholder:text-slate-500 text-xs focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-400"
                 />
               </div>
 
@@ -1308,7 +1308,7 @@ export const InterestManagementPanel: React.FC<InterestManagementPanelProps> = (
                 <select
                   value={submissionsCompFilter}
                   onChange={(e) => setSubmissionsCompFilter(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-600 bg-slate-50/50 dark:bg-[#091326] hover:bg-white dark:hover:bg-[#091326] text-xs font-semibold text-slate-700 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-400"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-600 bg-slate-50/50 dark:bg-ink-sunken hover:bg-white dark:hover:bg-ink-sunken text-xs font-semibold text-slate-700 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-400"
                 >
                   <option value="ALL">All Competitions ({submissions.length})</option>
                   {competitions.map((c) => (
@@ -1324,7 +1324,7 @@ export const InterestManagementPanel: React.FC<InterestManagementPanelProps> = (
                 <select
                   value={levelFilter}
                   onChange={(e) => setLevelFilter(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-600 bg-slate-50/50 dark:bg-[#091326] hover:bg-white dark:hover:bg-[#091326] text-xs font-semibold text-slate-700 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-400"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-600 bg-slate-50/50 dark:bg-ink-sunken hover:bg-white dark:hover:bg-ink-sunken text-xs font-semibold text-slate-700 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-400"
                 >
                   <option value="ALL">All Levels</option>
                   {ACADEMIC_LEVEL_OPTIONS.map((lvl) => (
@@ -1382,13 +1382,13 @@ export const InterestManagementPanel: React.FC<InterestManagementPanelProps> = (
 
           {/* Submissions Grouped by Competition */}
           {isLoading ? (
-            <div className="bg-white dark:bg-[#0E1B36] rounded-2xl border border-slate-200 dark:border-slate-700/80 p-12 text-center space-y-3">
+            <div className="bg-white dark:bg-ink-raised rounded-2xl border border-slate-200 dark:border-slate-700/80 p-12 text-center space-y-3">
               <Loader2 className="w-6 h-6 animate-spin text-brand-primary dark:text-blue-400 mx-auto" />
               <p className="text-xs text-slate-500 dark:text-slate-400">Loading student submissions...</p>
             </div>
           ) : groupedSubmissions.length === 0 ? (
-            <div className="bg-white dark:bg-[#0E1B36] rounded-2xl border border-slate-200 dark:border-slate-700/80 p-12 text-center space-y-3">
-              <div className="w-12 h-12 rounded-2xl bg-slate-100 dark:bg-[#132342] flex items-center justify-center mx-auto text-slate-400">
+            <div className="bg-white dark:bg-ink-raised rounded-2xl border border-slate-200 dark:border-slate-700/80 p-12 text-center space-y-3">
+              <div className="w-12 h-12 rounded-2xl bg-slate-100 dark:bg-ink-inset flex items-center justify-center mx-auto text-slate-400">
                 <MessageSquarePlus className="w-6 h-6" />
               </div>
               <div className="space-y-1 max-w-md mx-auto">
@@ -1417,13 +1417,13 @@ export const InterestManagementPanel: React.FC<InterestManagementPanelProps> = (
                 return (
                   <div
                     key={group.competitionId}
-                    className="bg-white dark:bg-[#0E1B36] rounded-2xl border border-slate-200 dark:border-slate-700/80 overflow-hidden shadow-xs"
+                    className="bg-white dark:bg-ink-raised rounded-2xl border border-slate-200 dark:border-slate-700/80 overflow-hidden shadow-xs"
                   >
                     {/* Competition Group Header */}
-                    <div className="p-4 sm:p-5 bg-slate-50 dark:bg-[#132342] border-b border-slate-200 dark:border-slate-700 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div className="p-4 sm:p-5 bg-slate-50 dark:bg-ink-inset border-b border-slate-200 dark:border-slate-700 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                       <div className="space-y-0.5">
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="font-mono text-xs font-bold px-2 py-0.5 rounded bg-brand-primary dark:bg-blue-700 text-white">
+                          <span className="font-mono text-xs font-bold px-2 py-0.5 rounded bg-brand-primary dark:bg-blue-500 text-white dark:text-slate-950">
                             {group.competition?.abbreviation || 'COMP'}
                           </span>
                           <h3 className="text-sm font-extrabold text-brand-primary dark:text-white">
@@ -1456,7 +1456,7 @@ export const InterestManagementPanel: React.FC<InterestManagementPanelProps> = (
                         <button
                           type="button"
                           onClick={() => handleExportCsv(group.competitionId)}
-                          className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white dark:bg-[#0E1B36] border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-[#182C54] text-xs font-semibold text-slate-700 dark:text-slate-200 cursor-pointer"
+                          className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white dark:bg-ink-raised border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-ink-hover text-xs font-semibold text-slate-700 dark:text-slate-200 cursor-pointer"
                         >
                           <Download className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
                           <span>CSV</span>
@@ -1512,7 +1512,7 @@ export const InterestManagementPanel: React.FC<InterestManagementPanelProps> = (
                         );
 
                         return (
-                          <div key={sub.id} className="p-4 sm:p-5 space-y-3 hover:bg-slate-50/50 dark:hover:bg-[#152546] transition-colors">
+                          <div key={sub.id} className="p-4 sm:p-5 space-y-3 hover:bg-slate-50/50 dark:hover:bg-ink-inset transition-colors">
                             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                               <div className="flex flex-wrap items-center gap-2">
                                 <span className="text-sm font-extrabold text-slate-900 dark:text-white">
@@ -1552,7 +1552,7 @@ export const InterestManagementPanel: React.FC<InterestManagementPanelProps> = (
 
                             {/* Competition-Specific Answers */}
                             {answerEntries.length > 0 && (
-                              <div className="bg-slate-50 dark:bg-[#132342] rounded-xl border border-slate-200/80 dark:border-slate-700 p-3 space-y-2">
+                              <div className="bg-slate-50 dark:bg-ink-inset rounded-xl border border-slate-200/80 dark:border-slate-700 p-3 space-y-2">
                                 <span className="block text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                                   Question Responses
                                 </span>
@@ -1562,7 +1562,7 @@ export const InterestManagementPanel: React.FC<InterestManagementPanelProps> = (
                                     return (
                                       <div
                                         key={qId}
-                                        className="bg-white dark:bg-[#091326] rounded-lg border border-slate-200/80 dark:border-slate-700 p-2.5 text-xs space-y-1"
+                                        className="bg-white dark:bg-ink-sunken rounded-lg border border-slate-200/80 dark:border-slate-700 p-2.5 text-xs space-y-1"
                                       >
                                         <span className="block text-[11px] font-bold text-brand-primary dark:text-blue-300">
                                           {qMeta?.label || `Question (${qId})`}
@@ -1592,7 +1592,7 @@ export const InterestManagementPanel: React.FC<InterestManagementPanelProps> = (
       {(subTab === 'configure' || subTab === 'preview') && (
         <div className="space-y-5 animate-fadeIn">
           {/* Competition Selector */}
-          <div className="bg-white dark:bg-[#0E1B36] rounded-2xl border border-slate-200 dark:border-slate-700/80 p-4 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="bg-white dark:bg-ink-raised rounded-2xl border border-slate-200 dark:border-slate-700/80 p-4 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="flex-1 space-y-1">
               <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                 Select Competition to Configure
@@ -1600,7 +1600,7 @@ export const InterestManagementPanel: React.FC<InterestManagementPanelProps> = (
               <select
                 value={selectedCompetitionId}
                 onChange={(e) => setSelectedCompetitionId(e.target.value)}
-                className="w-full px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-600 bg-slate-50/50 dark:bg-[#091326] hover:bg-white dark:hover:bg-[#091326] text-xs font-semibold text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-400"
+                className="w-full px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-600 bg-slate-50/50 dark:bg-ink-sunken hover:bg-white dark:hover:bg-ink-sunken text-xs font-semibold text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-400"
               >
                 {competitions.length === 0 ? (
                   <option value="">No competitions available</option>
@@ -1663,7 +1663,7 @@ export const InterestManagementPanel: React.FC<InterestManagementPanelProps> = (
 
                 return (
                   <div className="space-y-3">
-                    <div className="p-3 rounded-xl bg-slate-100 dark:bg-[#132342] border border-slate-200 dark:border-slate-700 text-xs text-slate-700 dark:text-slate-200 flex flex-wrap items-center justify-between gap-2">
+                    <div className="p-3 rounded-xl bg-slate-100 dark:bg-ink-inset border border-slate-200 dark:border-slate-700 text-xs text-slate-700 dark:text-slate-200 flex flex-wrap items-center justify-between gap-2">
                       <span>
                         Previewing live draft configuration for{' '}
                         <strong className="text-slate-900 dark:text-white">{selectedCompetition.name}</strong> (
@@ -1704,7 +1704,7 @@ export const InterestManagementPanel: React.FC<InterestManagementPanelProps> = (
             /* GOOGLE FORMS-STYLE BUILDER */
             <form onSubmit={handleSaveConfiguration} className="space-y-5">
               {/* Availability & WhatsApp Settings */}
-              <div className="bg-white dark:bg-[#0E1B36] rounded-2xl border border-slate-200 dark:border-slate-700/80 p-5 sm:p-6 shadow-xs space-y-5">
+              <div className="bg-white dark:bg-ink-raised rounded-2xl border border-slate-200 dark:border-slate-700/80 p-5 sm:p-6 shadow-xs space-y-5">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-100 dark:border-slate-700/80">
                   <div className="space-y-1">
                     <div className="flex flex-wrap items-center gap-2">
@@ -1738,7 +1738,7 @@ export const InterestManagementPanel: React.FC<InterestManagementPanelProps> = (
                   </div>
 
                   {/* Open / Closed Switch */}
-                  <label className="inline-flex items-center gap-3 cursor-pointer bg-slate-50 dark:bg-[#132342] px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 shrink-0">
+                  <label className="inline-flex items-center gap-3 cursor-pointer bg-slate-50 dark:bg-ink-inset px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 shrink-0">
                     <span className="text-xs font-bold text-slate-800 dark:text-slate-100">
                       {draftSettings.isOpen ? 'Accepting Submissions' : 'Form Closed'}
                     </span>
@@ -1805,7 +1805,7 @@ export const InterestManagementPanel: React.FC<InterestManagementPanelProps> = (
                     Boolean(activePreviewIso) && isEoiDeadlineExpired(activePreviewIso, nowMs);
 
                   return (
-                    <div className="p-4 rounded-xl bg-slate-50/80 dark:bg-[#132342] border border-slate-200 dark:border-slate-700 space-y-3">
+                    <div className="p-4 rounded-xl bg-slate-50/80 dark:bg-ink-inset border border-slate-200 dark:border-slate-700 space-y-3">
                       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                         <div className="flex flex-wrap items-center gap-2">
                           <CalendarClock className="w-4 h-4 text-brand-primary dark:text-blue-400 shrink-0" />
@@ -1824,7 +1824,7 @@ export const InterestManagementPanel: React.FC<InterestManagementPanelProps> = (
                           <button
                             type="button"
                             onClick={handleClearDraftDeadline}
-                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white dark:bg-[#091326] hover:bg-rose-50 dark:hover:bg-rose-950/50 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800/70 text-[11px] font-bold transition-colors cursor-pointer self-start sm:self-auto"
+                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white dark:bg-ink-sunken hover:bg-rose-50 dark:hover:bg-rose-950/50 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800/70 text-[11px] font-bold transition-colors cursor-pointer self-start sm:self-auto"
                           >
                             <Trash2 className="w-3 h-3" />
                             <span>Clear Deadline</span>
@@ -1866,7 +1866,7 @@ export const InterestManagementPanel: React.FC<InterestManagementPanelProps> = (
                               }));
                               setIsDirty(true);
                             }}
-                            className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-[#091326] dark:text-slate-100 dark:[color-scheme:dark] focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-400 text-xs"
+                            className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-ink-sunken dark:text-slate-100 dark:[color-scheme:dark] focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-400 text-xs"
                           />
                         </div>
 
@@ -1895,7 +1895,7 @@ export const InterestManagementPanel: React.FC<InterestManagementPanelProps> = (
                               }));
                               setIsDirty(true);
                             }}
-                            className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-[#091326] dark:text-slate-100 dark:[color-scheme:dark] focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-400 text-xs"
+                            className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-ink-sunken dark:text-slate-100 dark:[color-scheme:dark] focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-400 text-xs"
                           />
                         </div>
                       </div>
@@ -1911,7 +1911,7 @@ export const InterestManagementPanel: React.FC<InterestManagementPanelProps> = (
                             </span>
                           ) : (
                             <span>
-                              No closing deadline scheduled — form follows the manual Open/Closed switch only.
+                              No closing deadline is scheduled. The form follows the manual Open/Closed switch only.
                             </span>
                           )}
                         </div>
@@ -1970,7 +1970,7 @@ export const InterestManagementPanel: React.FC<InterestManagementPanelProps> = (
                         setIsDirty(true);
                       }}
                       placeholder="https://chat.whatsapp.com/..."
-                      className="w-full pl-9 pr-3.5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-[#091326] dark:text-slate-100 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-400 text-xs"
+                      className="w-full pl-9 pr-3.5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-ink-sunken dark:text-slate-100 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-400 text-xs"
                     />
                   </div>
                   <p className="text-[11px] text-slate-500 dark:text-slate-400">
@@ -1980,7 +1980,7 @@ export const InterestManagementPanel: React.FC<InterestManagementPanelProps> = (
               </div>
 
               {/* Custom Questions Builder */}
-              <div className="bg-white dark:bg-[#0E1B36] rounded-2xl border border-slate-200 dark:border-slate-700/80 p-5 sm:p-6 shadow-xs space-y-5">
+              <div className="bg-white dark:bg-ink-raised rounded-2xl border border-slate-200 dark:border-slate-700/80 p-5 sm:p-6 shadow-xs space-y-5">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-slate-700/80">
                   <div>
                     <h3 className="text-sm font-extrabold text-brand-primary dark:text-white">
@@ -2001,12 +2001,12 @@ export const InterestManagementPanel: React.FC<InterestManagementPanelProps> = (
                         className={`p-3.5 rounded-xl border flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${
                           editingQuestionId === q.id
                             ? 'bg-amber-50/70 dark:bg-amber-950/40 border-amber-300 dark:border-amber-700'
-                            : 'bg-slate-50/80 dark:bg-[#132342] border-slate-200 dark:border-slate-700'
+                            : 'bg-slate-50/80 dark:bg-ink-inset border-slate-200 dark:border-slate-700'
                         }`}
                       >
                         <div className="space-y-1">
                           <div className="flex flex-wrap items-center gap-2">
-                            <span className="w-5 h-5 rounded-full bg-brand-primary dark:bg-blue-700 text-white text-[10px] font-bold inline-flex items-center justify-center">
+                            <span className="w-5 h-5 rounded-full bg-brand-primary dark:bg-blue-500 text-white dark:text-slate-950 text-[10px] font-bold inline-flex items-center justify-center">
                               {idx + 1}
                             </span>
                             <span className="text-xs font-extrabold text-slate-900 dark:text-white">
@@ -2060,7 +2060,7 @@ export const InterestManagementPanel: React.FC<InterestManagementPanelProps> = (
                             disabled={idx === 0}
                             onClick={() => handleMoveQuestion(idx, 'up')}
                             title="Move Up"
-                            className="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#0E1B36] text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#182C54] disabled:opacity-30 cursor-pointer"
+                            className="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-ink-raised text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-ink-hover disabled:opacity-30 cursor-pointer"
                           >
                             <ArrowUp className="w-3.5 h-3.5" />
                           </button>
@@ -2069,14 +2069,14 @@ export const InterestManagementPanel: React.FC<InterestManagementPanelProps> = (
                             disabled={idx === draftSettings.customQuestions.length - 1}
                             onClick={() => handleMoveQuestion(idx, 'down')}
                             title="Move Down"
-                            className="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#0E1B36] text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#182C54] disabled:opacity-30 cursor-pointer"
+                            className="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-ink-raised text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-ink-hover disabled:opacity-30 cursor-pointer"
                           >
                             <ArrowDown className="w-3.5 h-3.5" />
                           </button>
                           <button
                             type="button"
                             onClick={() => handleEditQuestion(q)}
-                            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#0E1B36] text-slate-700 dark:text-slate-200 hover:bg-amber-50 dark:hover:bg-amber-950/50 hover:text-amber-800 dark:hover:text-amber-300 text-[11px] font-semibold cursor-pointer"
+                            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-ink-raised text-slate-700 dark:text-slate-200 hover:bg-amber-50 dark:hover:bg-amber-950/50 hover:text-amber-800 dark:hover:text-amber-300 text-[11px] font-semibold cursor-pointer"
                           >
                             <Edit2 className="w-3 h-3" />
                             <span>Edit</span>
@@ -2084,7 +2084,7 @@ export const InterestManagementPanel: React.FC<InterestManagementPanelProps> = (
                           <button
                             type="button"
                             onClick={() => handleRemoveQuestion(q.id)}
-                            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#0E1B36] text-slate-600 dark:text-slate-300 hover:bg-rose-50 dark:hover:bg-rose-950/50 hover:text-rose-700 dark:hover:text-rose-300 text-[11px] font-semibold cursor-pointer"
+                            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-ink-raised text-slate-600 dark:text-slate-300 hover:bg-rose-50 dark:hover:bg-rose-950/50 hover:text-rose-700 dark:hover:text-rose-300 text-[11px] font-semibold cursor-pointer"
                           >
                             <Trash2 className="w-3 h-3" />
                             <span>Remove</span>
@@ -2100,7 +2100,7 @@ export const InterestManagementPanel: React.FC<InterestManagementPanelProps> = (
                 )}
 
                 {/* Question Composer Box */}
-                <div className="p-4 sm:p-5 rounded-xl bg-slate-50 dark:bg-[#132342] border border-slate-200 dark:border-slate-700 space-y-4">
+                <div className="p-4 sm:p-5 rounded-xl bg-slate-50 dark:bg-ink-inset border border-slate-200 dark:border-slate-700 space-y-4">
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-extrabold text-brand-primary dark:text-blue-300 uppercase tracking-wide">
                       {editingQuestionId ? 'Edit Question' : 'Add Custom Question'}
@@ -2134,7 +2134,7 @@ export const InterestManagementPanel: React.FC<InterestManagementPanelProps> = (
                         value={qLabel}
                         onChange={(e) => setQLabel(e.target.value)}
                         placeholder="e.g. Upload your academic CV or writing sample"
-                        className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-[#091326] dark:text-slate-100 dark:placeholder:text-slate-500 text-xs focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-400"
+                        className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-ink-sunken dark:text-slate-100 dark:placeholder:text-slate-500 text-xs focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-400"
                       />
                     </div>
 
@@ -2145,7 +2145,7 @@ export const InterestManagementPanel: React.FC<InterestManagementPanelProps> = (
                       <select
                         value={qType}
                         onChange={(e) => setQType(e.target.value as InterestQuestionType)}
-                        className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-[#091326] dark:text-slate-100 text-xs focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-400"
+                        className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-ink-sunken dark:text-slate-100 text-xs focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-400"
                       >
                         {QUESTION_TYPE_ORDER.map((t) => (
                           <option key={t} value={t}>
@@ -2156,7 +2156,7 @@ export const InterestManagementPanel: React.FC<InterestManagementPanelProps> = (
                     </div>
 
                     <div className="sm:col-span-2 flex items-end">
-                      <label className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-[#091326] text-xs font-semibold text-slate-700 dark:text-slate-200 cursor-pointer">
+                      <label className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-ink-sunken text-xs font-semibold text-slate-700 dark:text-slate-200 cursor-pointer">
                         <input
                           type="checkbox"
                           checked={qRequired}
@@ -2178,13 +2178,13 @@ export const InterestManagementPanel: React.FC<InterestManagementPanelProps> = (
                       value={qDescription}
                       onChange={(e) => setQDescription(e.target.value)}
                       placeholder="Helpful guidance or formatting note shown under the question..."
-                      className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-[#091326] dark:text-slate-100 dark:placeholder:text-slate-500 text-xs focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-400"
+                      className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-ink-sunken dark:text-slate-100 dark:placeholder:text-slate-500 text-xs focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-400"
                     />
                   </div>
 
                   {/* Type-specific Config: Multiple choice, Checkboxes, Dropdown */}
                   {(qType === 'multiple_choice' || qType === 'checkboxes' || qType === 'dropdown') && (
-                    <div className="space-y-2.5 p-3.5 rounded-xl bg-white dark:bg-[#0E1B36] border border-slate-200 dark:border-slate-700">
+                    <div className="space-y-2.5 p-3.5 rounded-xl bg-white dark:bg-ink-raised border border-slate-200 dark:border-slate-700">
                       <div className="flex items-center justify-between">
                         <span className="text-[11px] font-bold text-slate-700 dark:text-slate-200 uppercase">
                           Options ({qOptions.length}/25)
@@ -2211,14 +2211,14 @@ export const InterestManagementPanel: React.FC<InterestManagementPanelProps> = (
                               value={opt}
                               onChange={(e) => handleUpdateOptionRow(oIdx, e.target.value)}
                               placeholder={`Option ${oIdx + 1}`}
-                              className="flex-1 px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-[#091326] dark:text-slate-100 dark:placeholder:text-slate-500 text-xs focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-400"
+                              className="flex-1 px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-ink-sunken dark:text-slate-100 dark:placeholder:text-slate-500 text-xs focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-400"
                             />
                             <button
                               type="button"
                               disabled={oIdx === 0}
                               onClick={() => handleMoveOptionRow(oIdx, 'up')}
                               title="Move Option Up"
-                              className="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#182C54] disabled:opacity-30 cursor-pointer"
+                              className="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-ink-hover disabled:opacity-30 cursor-pointer"
                             >
                               <ArrowUp className="w-3 h-3" />
                             </button>
@@ -2227,7 +2227,7 @@ export const InterestManagementPanel: React.FC<InterestManagementPanelProps> = (
                               disabled={oIdx === qOptions.length - 1}
                               onClick={() => handleMoveOptionRow(oIdx, 'down')}
                               title="Move Option Down"
-                              className="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#182C54] disabled:opacity-30 cursor-pointer"
+                              className="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-ink-hover disabled:opacity-30 cursor-pointer"
                             >
                               <ArrowDown className="w-3 h-3" />
                             </button>
@@ -2248,7 +2248,7 @@ export const InterestManagementPanel: React.FC<InterestManagementPanelProps> = (
                         type="button"
                         disabled={qOptions.length >= 25}
                         onClick={handleAddOptionRow}
-                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-[#132342] hover:bg-slate-200 dark:hover:bg-[#182C54] text-slate-700 dark:text-slate-200 text-xs font-semibold cursor-pointer disabled:opacity-40"
+                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-ink-inset hover:bg-slate-200 dark:hover:bg-ink-hover text-slate-700 dark:text-slate-200 text-xs font-semibold cursor-pointer disabled:opacity-40"
                       >
                         <Plus className="w-3.5 h-3.5" />
                         <span>Add Option</span>
@@ -2258,7 +2258,7 @@ export const InterestManagementPanel: React.FC<InterestManagementPanelProps> = (
 
                   {/* Type-specific Config: File Upload */}
                   {qType === 'file_upload' && (
-                    <div className="space-y-3 p-3.5 rounded-xl bg-white dark:bg-[#0E1B36] border border-slate-200 dark:border-slate-700">
+                    <div className="space-y-3 p-3.5 rounded-xl bg-white dark:bg-ink-raised border border-slate-200 dark:border-slate-700">
                       <div className="space-y-1.5">
                         <span className="block text-[11px] font-bold text-slate-700 dark:text-slate-200 uppercase">
                           Permitted File Types
@@ -2272,7 +2272,7 @@ export const InterestManagementPanel: React.FC<InterestManagementPanelProps> = (
                                 className={`flex items-center gap-2 p-2 rounded-lg border text-[11px] font-semibold cursor-pointer ${
                                   checked
                                     ? 'bg-blue-50 dark:bg-blue-950/50 border-brand-primary dark:border-blue-500 text-brand-primary dark:text-blue-300'
-                                    : 'bg-slate-50 dark:bg-[#132342] border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300'
+                                    : 'bg-slate-50 dark:bg-ink-inset border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300'
                                 }`}
                               >
                                 <input
@@ -2296,7 +2296,7 @@ export const InterestManagementPanel: React.FC<InterestManagementPanelProps> = (
                           <select
                             value={qMaxFileSizeMb}
                             onChange={(e) => setQMaxFileSizeMb(Number(e.target.value))}
-                            className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-[#091326] dark:text-slate-100 text-xs"
+                            className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-ink-sunken dark:text-slate-100 text-xs"
                           >
                             {[1, 2, 5, 10, 15, 20].map((mb) => (
                               <option key={mb} value={mb}>
@@ -2313,7 +2313,7 @@ export const InterestManagementPanel: React.FC<InterestManagementPanelProps> = (
                           <select
                             value={qMaxFiles}
                             onChange={(e) => setQMaxFiles(Number(e.target.value))}
-                            className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-[#091326] dark:text-slate-100 text-xs"
+                            className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-ink-sunken dark:text-slate-100 text-xs"
                           >
                             {[1, 2, 3, 4, 5].map((cnt) => (
                               <option key={cnt} value={cnt}>
@@ -2328,7 +2328,7 @@ export const InterestManagementPanel: React.FC<InterestManagementPanelProps> = (
 
                   {/* Type-specific Config: Linear Scale */}
                   {qType === 'linear_scale' && (
-                    <div className="space-y-3 p-3.5 rounded-xl bg-white dark:bg-[#0E1B36] border border-slate-200 dark:border-slate-700">
+                    <div className="space-y-3 p-3.5 rounded-xl bg-white dark:bg-ink-raised border border-slate-200 dark:border-slate-700">
                       <div className="grid grid-cols-2 gap-3">
                         <div className="space-y-1">
                           <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 uppercase">
@@ -2337,7 +2337,7 @@ export const InterestManagementPanel: React.FC<InterestManagementPanelProps> = (
                           <select
                             value={qScaleMin}
                             onChange={(e) => setQScaleMin(Number(e.target.value))}
-                            className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-[#091326] dark:text-slate-100 text-xs"
+                            className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-ink-sunken dark:text-slate-100 text-xs"
                           >
                             <option value={0}>0</option>
                             <option value={1}>1</option>
@@ -2350,7 +2350,7 @@ export const InterestManagementPanel: React.FC<InterestManagementPanelProps> = (
                           <select
                             value={qScaleMax}
                             onChange={(e) => setQScaleMax(Number(e.target.value))}
-                            className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-[#091326] dark:text-slate-100 text-xs"
+                            className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-ink-sunken dark:text-slate-100 text-xs"
                           >
                             {[2, 3, 4, 5, 6, 7, 8, 9, 10].map((v) => (
                               <option key={v} value={v}>
@@ -2371,7 +2371,7 @@ export const InterestManagementPanel: React.FC<InterestManagementPanelProps> = (
                             value={qScaleMinLabel}
                             onChange={(e) => setQScaleMinLabel(e.target.value)}
                             placeholder="e.g. Beginner / Strongly Disagree"
-                            className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-[#091326] dark:text-slate-100 dark:placeholder:text-slate-500 text-xs"
+                            className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-ink-sunken dark:text-slate-100 dark:placeholder:text-slate-500 text-xs"
                           />
                         </div>
                         <div className="space-y-1">
@@ -2383,7 +2383,7 @@ export const InterestManagementPanel: React.FC<InterestManagementPanelProps> = (
                             value={qScaleMaxLabel}
                             onChange={(e) => setQScaleMaxLabel(e.target.value)}
                             placeholder="e.g. Advanced / Strongly Agree"
-                            className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-[#091326] dark:text-slate-100 dark:placeholder:text-slate-500 text-xs"
+                            className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-ink-sunken dark:text-slate-100 dark:placeholder:text-slate-500 text-xs"
                           />
                         </div>
                       </div>
@@ -2392,18 +2392,18 @@ export const InterestManagementPanel: React.FC<InterestManagementPanelProps> = (
 
                   {/* Type-specific Config: Rating (stars) */}
                   {qType === 'rating' && (
-                    <div className="p-3.5 rounded-xl bg-white dark:bg-[#0E1B36] border border-slate-200 dark:border-slate-700 space-y-2">
+                    <div className="p-3.5 rounded-xl bg-white dark:bg-ink-raised border border-slate-200 dark:border-slate-700 space-y-2">
                       <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 uppercase">
                         Maximum Star Rating
                       </label>
                       <select
                         value={qRatingMax}
                         onChange={(e) => setQRatingMax(Number(e.target.value))}
-                        className="w-full sm:w-56 px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-[#091326] dark:text-slate-100 text-xs"
+                        className="w-full sm:w-56 px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-ink-sunken dark:text-slate-100 text-xs"
                       >
                         {[3, 4, 5, 6, 7, 8, 9, 10].map((stars) => (
                           <option key={stars} value={stars}>
-                            1 – {stars} Stars
+                            1-{stars} Stars
                           </option>
                         ))}
                       </select>
@@ -2421,7 +2421,7 @@ export const InterestManagementPanel: React.FC<InterestManagementPanelProps> = (
                         value={qPlaceholder}
                         onChange={(e) => setQPlaceholder(e.target.value)}
                         placeholder="e.g. Briefly describe your moot or research background..."
-                        className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-[#091326] dark:text-slate-100 dark:placeholder:text-slate-500 text-xs focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-400"
+                        className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-ink-sunken dark:text-slate-100 dark:placeholder:text-slate-500 text-xs focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-400"
                       />
                     </div>
                   )}
@@ -2430,7 +2430,7 @@ export const InterestManagementPanel: React.FC<InterestManagementPanelProps> = (
                     <button
                       type="button"
                       onClick={handleSaveQuestionItem}
-                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-brand-primary dark:bg-blue-700 hover:bg-brand-secondary dark:hover:bg-blue-600 text-white text-xs font-bold cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-brand-primary dark:bg-blue-500 hover:bg-brand-secondary dark:hover:bg-blue-400 text-white dark:text-slate-950 text-xs font-bold cursor-pointer"
                     >
                       <Plus className="w-3.5 h-3.5 text-brand-gold" />
                       <span>{editingQuestionId ? 'Update Question' : 'Add Question to Form'}</span>
@@ -2443,7 +2443,7 @@ export const InterestManagementPanel: React.FC<InterestManagementPanelProps> = (
                   <button
                     type="button"
                     onClick={() => setSubTab('preview')}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-100 dark:bg-[#132342] hover:bg-slate-200 dark:hover:bg-[#182C54] text-slate-700 dark:text-slate-200 text-xs font-bold cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-100 dark:bg-ink-inset hover:bg-slate-200 dark:hover:bg-ink-hover text-slate-700 dark:text-slate-200 text-xs font-bold cursor-pointer"
                   >
                     <Eye className="w-3.5 h-3.5" />
                     <span>Preview Student Form</span>
@@ -2452,7 +2452,7 @@ export const InterestManagementPanel: React.FC<InterestManagementPanelProps> = (
                   <button
                     type="submit"
                     disabled={isSavingConfig || schemaPending || !draftSettings.competitionId}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-primary dark:bg-blue-700 hover:bg-brand-secondary dark:hover:bg-blue-600 text-white text-xs font-bold shadow-xs cursor-pointer disabled:opacity-50"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-primary dark:bg-blue-500 hover:bg-brand-secondary dark:hover:bg-blue-400 text-white dark:text-slate-950 text-xs font-bold shadow-xs cursor-pointer disabled:opacity-50"
                   >
                     {isSavingConfig ? (
                       <>

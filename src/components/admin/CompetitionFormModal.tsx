@@ -260,9 +260,9 @@ export const CompetitionFormModal: React.FC<CompetitionFormModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/60 dark:bg-slate-950/75 backdrop-blur-xs animate-fadeIn overflow-y-auto">
-      <div className="bg-white dark:bg-[#0E1B36] rounded-2xl border border-slate-200 dark:border-slate-700/80 shadow-2xl max-w-3xl w-full my-6 overflow-hidden flex flex-col max-h-[92vh]">
+      <div className="bg-white dark:bg-ink-raised rounded-2xl border border-slate-200 dark:border-slate-700/80 shadow-2xl max-w-3xl w-full my-6 overflow-hidden flex flex-col max-h-[92vh]">
         {/* Header */}
-        <div className="bg-brand-primary dark:bg-[#071226] text-white p-5 sm:p-6 flex items-start justify-between gap-4 shrink-0 border-b border-transparent dark:border-slate-700/80">
+        <div className="bg-brand-primary dark:bg-ink-base text-white p-5 sm:p-6 flex items-start justify-between gap-4 shrink-0 border-b border-transparent dark:border-slate-700/80">
           <div className="space-y-1">
             <div className="flex items-center gap-2">
               <span className="text-[11px] font-bold uppercase tracking-wider text-brand-gold bg-brand-gold/15 px-2.5 py-0.5 rounded-full border border-brand-gold/40">
@@ -291,7 +291,7 @@ export const CompetitionFormModal: React.FC<CompetitionFormModalProps> = ({
         </div>
 
         {/* Section Navigation Tabs */}
-        <div className="flex border-b border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#132342] px-4 sm:px-6 overflow-x-auto shrink-0 gap-1 sm:gap-2">
+        <div className="flex border-b border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-ink-inset px-4 sm:px-6 overflow-x-auto shrink-0 gap-1 sm:gap-2">
           <button
             type="button"
             onClick={() => setActiveSection('basic')}
@@ -374,7 +374,7 @@ export const CompetitionFormModal: React.FC<CompetitionFormModalProps> = ({
                   className={`w-full px-3.5 py-2.5 rounded-lg border text-xs sm:text-sm dark:text-slate-100 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-400 ${
                     validationErrors.name
                       ? 'border-rose-400 dark:border-rose-700 bg-rose-50/30 dark:bg-rose-950/30'
-                      : 'border-slate-300 dark:border-slate-600 bg-white dark:bg-[#091326]'
+                      : 'border-slate-300 dark:border-slate-600 bg-white dark:bg-ink-sunken'
                   }`}
                 />
                 {validationErrors.name && (
@@ -392,7 +392,7 @@ export const CompetitionFormModal: React.FC<CompetitionFormModalProps> = ({
                     value={formData.abbreviation}
                     onChange={(e) => handleChange('abbreviation', e.target.value)}
                     placeholder="e.g. NLSM"
-                    className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-400 bg-white dark:bg-[#091326] dark:text-slate-100 dark:placeholder:text-slate-500 text-xs"
+                    className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-400 bg-white dark:bg-ink-sunken dark:text-slate-100 dark:placeholder:text-slate-500 text-xs"
                   />
                   <p className="text-[10px] text-slate-400 dark:text-slate-400">Short label used on tags and timeline cards.</p>
                 </div>
@@ -404,7 +404,7 @@ export const CompetitionFormModal: React.FC<CompetitionFormModalProps> = ({
                   <select
                     value={formData.category}
                     onChange={(e) => handleChange('category', e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-400 bg-white dark:bg-[#091326] dark:text-slate-100 text-xs"
+                    className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-400 bg-white dark:bg-ink-sunken dark:text-slate-100 text-xs"
                   >
                     {CATEGORY_OPTIONS.map((cat) => (
                       <option key={cat} value={cat}>
@@ -425,7 +425,7 @@ export const CompetitionFormModal: React.FC<CompetitionFormModalProps> = ({
                     value={formData.fullName}
                     onChange={(e) => handleChange('fullName', e.target.value)}
                     placeholder="e.g. 15th Annual Nigerian Law School National Advocacy Tournament"
-                    className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-400 bg-white dark:bg-[#091326] dark:text-slate-100 dark:placeholder:text-slate-500 text-xs"
+                    className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-400 bg-white dark:bg-ink-sunken dark:text-slate-100 dark:placeholder:text-slate-500 text-xs"
                   />
                 </div>
 
@@ -438,7 +438,7 @@ export const CompetitionFormModal: React.FC<CompetitionFormModalProps> = ({
                     value={formData.edition}
                     onChange={(e) => handleChange('edition', e.target.value)}
                     placeholder="e.g. 14th Edition (2026/2027)"
-                    className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-400 bg-white dark:bg-[#091326] dark:text-slate-100 dark:placeholder:text-slate-500 text-xs"
+                    className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-400 bg-white dark:bg-ink-sunken dark:text-slate-100 dark:placeholder:text-slate-500 text-xs"
                   />
                 </div>
               </div>
@@ -452,7 +452,7 @@ export const CompetitionFormModal: React.FC<CompetitionFormModalProps> = ({
                   value={formData.description}
                   onChange={(e) => handleChange('description', e.target.value)}
                   placeholder="Provide an overview of the competition, theme, advocacy focus, and university background..."
-                  className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-400 bg-white dark:bg-[#091326] dark:text-slate-100 dark:placeholder:text-slate-500 text-xs leading-relaxed"
+                  className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-400 bg-white dark:bg-ink-sunken dark:text-slate-100 dark:placeholder:text-slate-500 text-xs leading-relaxed"
                 />
               </div>
 
@@ -483,12 +483,12 @@ export const CompetitionFormModal: React.FC<CompetitionFormModalProps> = ({
                       }
                     }}
                     placeholder="e.g. Winner trophy & certificates of participation..."
-                    className="flex-1 px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-400 bg-white dark:bg-[#091326] dark:text-slate-100 dark:placeholder:text-slate-500 text-xs"
+                    className="flex-1 px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-400 bg-white dark:bg-ink-sunken dark:text-slate-100 dark:placeholder:text-slate-500 text-xs"
                   />
                   <button
                     type="button"
                     onClick={handleAddBenefit}
-                    className="inline-flex items-center gap-1 px-3 py-2 bg-brand-primary dark:bg-blue-700 hover:bg-brand-secondary dark:hover:bg-blue-600 text-white text-xs font-semibold rounded-lg transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1 px-3 py-2 bg-brand-primary dark:bg-blue-500 hover:bg-brand-secondary dark:hover:bg-blue-400 text-white dark:text-slate-950 text-xs font-semibold rounded-lg transition-colors cursor-pointer"
                   >
                     <Plus className="w-3.5 h-3.5" />
                     <span>Add</span>
@@ -500,7 +500,7 @@ export const CompetitionFormModal: React.FC<CompetitionFormModalProps> = ({
                     {formData.benefits.map((benefit, idx) => (
                       <li
                         key={idx}
-                        className="flex items-center justify-between p-2 rounded-lg bg-white dark:bg-[#091326] border border-amber-200/80 dark:border-amber-800/60 text-xs"
+                        className="flex items-center justify-between p-2 rounded-lg bg-white dark:bg-ink-sunken border border-amber-200/80 dark:border-amber-800/60 text-xs"
                       >
                         <span className="text-slate-800 dark:text-slate-200 flex-1 pr-2 font-medium">• {benefit}</span>
                         <button
@@ -559,7 +559,7 @@ export const CompetitionFormModal: React.FC<CompetitionFormModalProps> = ({
               </div>
 
               {/* Unique ID slug preview */}
-              <div className="p-3 rounded-xl bg-slate-50 dark:bg-[#132342] border border-slate-200/80 dark:border-slate-700 space-y-1">
+              <div className="p-3 rounded-xl bg-slate-50 dark:bg-ink-inset border border-slate-200/80 dark:border-slate-700 space-y-1">
                 <div className="flex items-center justify-between">
                   <span className="font-bold text-slate-700 dark:text-slate-200 text-[11px] uppercase tracking-wide">
                     Database Primary Key (ID)
@@ -575,7 +575,7 @@ export const CompetitionFormModal: React.FC<CompetitionFormModalProps> = ({
                       value={formData.id || generateSlug(formData.name)}
                       onChange={(e) => handleChange('id', e.target.value)}
                       placeholder="e.g. all-nigeria-moot-2027"
-                      className="flex-1 font-mono text-xs px-2.5 py-1.5 rounded border border-slate-300 dark:border-slate-600 bg-white dark:bg-[#091326] dark:text-slate-100"
+                      className="flex-1 font-mono text-xs px-2.5 py-1.5 rounded border border-slate-300 dark:border-slate-600 bg-white dark:bg-ink-sunken dark:text-slate-100"
                     />
                     <button
                       type="button"
@@ -586,7 +586,7 @@ export const CompetitionFormModal: React.FC<CompetitionFormModalProps> = ({
                     </button>
                   </div>
                 ) : (
-                  <code className="font-mono text-xs text-brand-primary dark:text-blue-300 font-bold block bg-white dark:bg-[#091326] px-2.5 py-1.5 rounded border border-slate-200 dark:border-slate-700">
+                  <code className="font-mono text-xs text-brand-primary dark:text-blue-300 font-bold block bg-white dark:bg-ink-sunken px-2.5 py-1.5 rounded border border-slate-200 dark:border-slate-700">
                     {initialRecord?.id}
                   </code>
                 )}
@@ -633,7 +633,7 @@ export const CompetitionFormModal: React.FC<CompetitionFormModalProps> = ({
                     value={formData.registrationDeadlineDisplay}
                     onChange={(e) => handleChange('registrationDeadlineDisplay', e.target.value)}
                     placeholder="e.g. 28/11/2026 at 23:59 WAT"
-                    className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-400 bg-white dark:bg-[#091326] dark:text-slate-100 dark:placeholder:text-slate-500 text-xs"
+                    className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-400 bg-white dark:bg-ink-sunken dark:text-slate-100 dark:placeholder:text-slate-500 text-xs"
                   />
                 </div>
               </div>
@@ -648,7 +648,7 @@ export const CompetitionFormModal: React.FC<CompetitionFormModalProps> = ({
                     value={formData.registrationFee}
                     onChange={(e) => handleChange('registrationFee', e.target.value)}
                     placeholder="e.g. ₦35,000 / $50 or Free Entry"
-                    className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-400 bg-white dark:bg-[#091326] dark:text-slate-100 dark:placeholder:text-slate-500 text-xs"
+                    className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-400 bg-white dark:bg-ink-sunken dark:text-slate-100 dark:placeholder:text-slate-500 text-xs"
                   />
                 </div>
 
@@ -661,7 +661,7 @@ export const CompetitionFormModal: React.FC<CompetitionFormModalProps> = ({
                     value={formData.numberOfParticipants}
                     onChange={(e) => handleChange('numberOfParticipants', e.target.value)}
                     placeholder="e.g. 4 Students (2 Oralists, 2 Researchers)"
-                    className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-400 bg-white dark:bg-[#091326] dark:text-slate-100 dark:placeholder:text-slate-500 text-xs"
+                    className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-400 bg-white dark:bg-ink-sunken dark:text-slate-100 dark:placeholder:text-slate-500 text-xs"
                   />
                 </div>
               </div>
@@ -680,7 +680,7 @@ export const CompetitionFormModal: React.FC<CompetitionFormModalProps> = ({
                     className={`w-full pl-8 pr-3 py-2 rounded-lg border text-xs dark:text-slate-100 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-400 ${
                       validationErrors.officialWebsite
                         ? 'border-rose-400 dark:border-rose-700 bg-rose-50/30 dark:bg-rose-950/30'
-                        : 'border-slate-300 dark:border-slate-600 bg-white dark:bg-[#091326]'
+                        : 'border-slate-300 dark:border-slate-600 bg-white dark:bg-ink-sunken'
                     }`}
                   />
                 </div>
@@ -692,7 +692,7 @@ export const CompetitionFormModal: React.FC<CompetitionFormModalProps> = ({
               </div>
 
               {/* Registered Status Toggle */}
-              <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-[#132342] border border-slate-200/80 dark:border-slate-700 flex items-center justify-between gap-3">
+              <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-ink-inset border border-slate-200/80 dark:border-slate-700 flex items-center justify-between gap-3">
                 <div>
                   <span className="block font-bold text-slate-900 dark:text-white text-xs">
                     Team Uniuyo Registration Status
@@ -735,12 +735,12 @@ export const CompetitionFormModal: React.FC<CompetitionFormModalProps> = ({
                       }
                     }}
                     placeholder="Add an eligibility requirement (e.g. Faculty Dean recommendation)..."
-                    className="flex-1 px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-400 bg-white dark:bg-[#091326] dark:text-slate-100 dark:placeholder:text-slate-500 text-xs"
+                    className="flex-1 px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-400 bg-white dark:bg-ink-sunken dark:text-slate-100 dark:placeholder:text-slate-500 text-xs"
                   />
                   <button
                     type="button"
                     onClick={handleAddRequirement}
-                    className="inline-flex items-center gap-1 px-3 py-2 bg-brand-primary dark:bg-blue-700 hover:bg-brand-secondary dark:hover:bg-blue-600 text-white text-xs font-semibold rounded-lg transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1 px-3 py-2 bg-brand-primary dark:bg-blue-500 hover:bg-brand-secondary dark:hover:bg-blue-400 text-white dark:text-slate-950 text-xs font-semibold rounded-lg transition-colors cursor-pointer"
                   >
                     <Plus className="w-3.5 h-3.5" />
                     <span>Add</span>
@@ -752,7 +752,7 @@ export const CompetitionFormModal: React.FC<CompetitionFormModalProps> = ({
                     {formData.registrationRequirements.map((req, idx) => (
                       <li
                         key={idx}
-                        className="flex items-center justify-between p-2 rounded-lg bg-slate-50 dark:bg-[#132342] border border-slate-200/80 dark:border-slate-700 text-xs"
+                        className="flex items-center justify-between p-2 rounded-lg bg-slate-50 dark:bg-ink-inset border border-slate-200/80 dark:border-slate-700 text-xs"
                       >
                         <span className="text-slate-700 dark:text-slate-200 flex-1 pr-2">• {req}</span>
                         <button
@@ -779,7 +779,7 @@ export const CompetitionFormModal: React.FC<CompetitionFormModalProps> = ({
           {activeSection === 'rounds' && (
             <div className="space-y-5 animate-fadeIn">
               {/* Memorial Submission */}
-              <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-[#132342] border border-slate-200/80 dark:border-slate-700 space-y-3">
+              <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-ink-inset border border-slate-200/80 dark:border-slate-700 space-y-3">
                 <span className="font-bold text-brand-primary dark:text-blue-300 text-xs uppercase tracking-wide block">
                   Memorial / Brief Submission Phase
                 </span>
@@ -818,14 +818,14 @@ export const CompetitionFormModal: React.FC<CompetitionFormModalProps> = ({
                       value={formData.memorialDeadlineDisplay}
                       onChange={(e) => handleChange('memorialDeadlineDisplay', e.target.value)}
                       placeholder="e.g. 15/01/2027 at 23:59 WAT"
-                      className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-400 bg-white dark:bg-[#091326] dark:text-slate-100 dark:placeholder:text-slate-500 text-xs"
+                      className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-400 bg-white dark:bg-ink-sunken dark:text-slate-100 dark:placeholder:text-slate-500 text-xs"
                     />
                   </div>
                 </div>
               </div>
 
               {/* National Qualifying Rounds */}
-              <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-[#132342] border border-slate-200/80 dark:border-slate-700 space-y-3">
+              <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-ink-inset border border-slate-200/80 dark:border-slate-700 space-y-3">
                 <span className="font-bold text-slate-800 dark:text-slate-100 text-xs uppercase tracking-wide block">
                   National / Qualifying Rounds
                 </span>
@@ -859,7 +859,7 @@ export const CompetitionFormModal: React.FC<CompetitionFormModalProps> = ({
                       value={formData.nationalRoundsDisplay}
                       onChange={(e) => handleChange('nationalRoundsDisplay', e.target.value)}
                       placeholder="e.g. 10/03/2027 - 14/03/2027"
-                      className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-[#091326] dark:text-slate-100 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-400 text-xs"
+                      className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-ink-sunken dark:text-slate-100 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-400 text-xs"
                     />
                   </div>
                   <div className="space-y-1">
@@ -871,14 +871,14 @@ export const CompetitionFormModal: React.FC<CompetitionFormModalProps> = ({
                       value={formData.nationalRoundsLocation}
                       onChange={(e) => handleChange('nationalRoundsLocation', e.target.value)}
                       placeholder="e.g. Nigerian Law School, Bwari, Abuja"
-                      className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-[#091326] dark:text-slate-100 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-400 text-xs"
+                      className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-ink-sunken dark:text-slate-100 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-400 text-xs"
                     />
                   </div>
                 </div>
               </div>
 
               {/* Final / International Rounds */}
-              <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-[#132342] border border-slate-200/80 dark:border-slate-700 space-y-3">
+              <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-ink-inset border border-slate-200/80 dark:border-slate-700 space-y-3">
                 <span className="font-bold text-slate-800 dark:text-slate-100 text-xs uppercase tracking-wide block">
                   Final / International Championship Rounds
                 </span>
@@ -912,7 +912,7 @@ export const CompetitionFormModal: React.FC<CompetitionFormModalProps> = ({
                       value={formData.finalRoundsDisplay}
                       onChange={(e) => handleChange('finalRoundsDisplay', e.target.value)}
                       placeholder="e.g. April 20 - 25, 2027"
-                      className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-[#091326] dark:text-slate-100 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-400 text-xs"
+                      className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-ink-sunken dark:text-slate-100 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-400 text-xs"
                     />
                   </div>
                   <div className="space-y-1">
@@ -924,7 +924,7 @@ export const CompetitionFormModal: React.FC<CompetitionFormModalProps> = ({
                       value={formData.finalRoundsLocation}
                       onChange={(e) => handleChange('finalRoundsLocation', e.target.value)}
                       placeholder="e.g. Peace Palace, The Hague, Netherlands"
-                      className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-[#091326] dark:text-slate-100 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-400 text-xs"
+                      className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-ink-sunken dark:text-slate-100 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-400 text-xs"
                     />
                   </div>
                 </div>
@@ -958,7 +958,7 @@ export const CompetitionFormModal: React.FC<CompetitionFormModalProps> = ({
                   value={formData.boardContactPerson}
                   onChange={(e) => handleChange('boardContactPerson', e.target.value)}
                   placeholder="e.g. Dr. E. Udofia (Moot Board Director) or Staff Advisor"
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-600 focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-400 bg-white dark:bg-[#091326] dark:text-slate-100 dark:placeholder:text-slate-500 text-xs"
+                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-600 focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-400 bg-white dark:bg-ink-sunken dark:text-slate-100 dark:placeholder:text-slate-500 text-xs"
                 />
               </div>
 
@@ -971,7 +971,7 @@ export const CompetitionFormModal: React.FC<CompetitionFormModalProps> = ({
                   value={formData.teamCoach}
                   onChange={(e) => handleChange('teamCoach', e.target.value)}
                   placeholder="e.g. Barrister A. Akpan (Faculty Advocate)"
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-600 focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-400 bg-white dark:bg-[#091326] dark:text-slate-100 dark:placeholder:text-slate-500 text-xs"
+                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-600 focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-400 bg-white dark:bg-ink-sunken dark:text-slate-100 dark:placeholder:text-slate-500 text-xs"
                 />
               </div>
 
@@ -990,7 +990,7 @@ export const CompetitionFormModal: React.FC<CompetitionFormModalProps> = ({
                             : level === 'Medium'
                             ? 'bg-amber-50 dark:bg-amber-950/50 border-amber-300 dark:border-amber-700 text-amber-800 dark:text-amber-200 ring-2 ring-amber-400 dark:ring-amber-500/70'
                             : 'bg-blue-50 dark:bg-blue-950/50 border-blue-300 dark:border-blue-700 text-blue-800 dark:text-blue-200 ring-2 ring-blue-400 dark:ring-blue-500/70'
-                          : 'bg-white dark:bg-[#091326] border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-[#152546]'
+                          : 'bg-white dark:bg-ink-sunken border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-ink-inset'
                       }`}
                     >
                       <input
@@ -1032,7 +1032,7 @@ export const CompetitionFormModal: React.FC<CompetitionFormModalProps> = ({
               <button
                 type="submit"
                 disabled={isSaving}
-                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-brand-primary dark:bg-blue-700 hover:bg-brand-secondary dark:hover:bg-blue-600 text-white text-xs font-bold rounded-lg transition-colors shadow-2xs cursor-pointer disabled:opacity-70 disabled:cursor-not-allowed"
+                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-brand-primary dark:bg-blue-500 hover:bg-brand-secondary dark:hover:bg-blue-400 text-white dark:text-slate-950 text-xs font-bold rounded-lg transition-colors shadow-2xs cursor-pointer disabled:opacity-70 disabled:cursor-not-allowed"
               >
                 {isSaving ? (
                   <>
@@ -1053,7 +1053,7 @@ export const CompetitionFormModal: React.FC<CompetitionFormModalProps> = ({
         {/* Discard Unsaved Changes Alert Modal */}
         {showDiscardConfirm && (
           <div className="fixed inset-0 z-60 flex items-center justify-center p-4 bg-slate-900/60 dark:bg-slate-950/75 backdrop-blur-xs">
-            <div className="bg-white dark:bg-[#0E1B36] rounded-xl border border-slate-200 dark:border-slate-700 shadow-xl max-w-sm w-full p-5 space-y-3">
+            <div className="bg-white dark:bg-ink-raised rounded-xl border border-slate-200 dark:border-slate-700 shadow-xl max-w-sm w-full p-5 space-y-3">
               <div className="flex items-center gap-2 text-amber-700 dark:text-amber-300 font-bold text-sm">
                 <AlertCircle className="w-5 h-5 text-amber-600 dark:text-amber-400 shrink-0" />
                 <span>Discard Unsaved Changes?</span>

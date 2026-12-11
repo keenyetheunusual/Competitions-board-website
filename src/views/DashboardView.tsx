@@ -1,27 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { Competition, ViewMode } from '../types/competition';
-import { StatusBadge } from '../components/StatusBadge';
-import {
-  Trophy,
-  CheckCircle,
-  Clock,
-  FileText,
-  Calendar,
-  ArrowRight,
-  MapPin,
-  Users,
-  ChevronRight,
-  AlertTriangle,
-  Sparkles,
-  Search,
-  MessageSquarePlus,
-} from 'lucide-react';
+import { ArrowRight, ChevronRight } from 'lucide-react';
 import { parseIsoLocalDate } from '../utils/dateFormat';
-import {
-  formatEoiCountdown,
-  formatLagosDeadlineDisplay,
-  isEffectiveEoiOpen,
-} from '../utils/eoiDeadline';
+import { isEffectiveEoiOpen } from '../utils/eoiDeadline';
+import { CompetitionCard } from '../components/CompetitionCard';
 
 interface DashboardViewProps {
   competitions: Competition[];
@@ -41,6 +23,8 @@ interface DeadlineItem {
   daysRemaining: number;
 }
 
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
 export const DashboardView: React.FC<DashboardViewProps> = ({
   competitions,
   onNavigate,
@@ -49,9 +33,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
   const [nowMs, setNowMs] = useState<number>(() => Date.now());
 
   useEffect(() => {
-    const timer = window.setInterval(() => {
-      setNowMs(Date.now());
-    }, 15000);
+    const timer = window.setInterval(() => setNowMs(Date.now()), 15000);
     return () => window.clearInterval(timer);
   }, []);
 
@@ -60,21 +42,16 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
     isEffectiveEoiOpen(c.eoiOpen === true, c.eoiClosesAt, nowMs)
   );
 
-  // Compute stats
   const totalCompetitions = visibleCompetitions.length;
   const registeredCompetitions = visibleCompetitions.filter((c) => c.registeredStatus).length;
-  const registeredPercentage = Math.round((registeredCompetitions / totalCompetitions) * 100) || 0;
 
-  // Compute upcoming deadlines relative to current date
   const now = new Date();
   const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-
   const allDeadlines: DeadlineItem[] = [];
 
   visibleCompetitions.forEach((c) => {
     const regDate = parseIsoLocalDate(c.registrationDeadlineIso);
     if (regDate) {
-      const regDiffDays = Math.ceil((regDate.getTime() - today.getTime()) / (1000 * 60 * 60 * 24));
       allDeadlines.push({
         id: `${c.id}-reg`,
         competitionId: c.id,
@@ -84,13 +61,11 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
         deadlineText: c.registrationDeadline,
         deadlineIso: c.registrationDeadlineIso,
         registeredStatus: c.registeredStatus,
-        daysRemaining: regDiffDays,
+        daysRemaining: Math.ceil((regDate.getTime() - today.getTime()) / 86400000),
       });
     }
-
     const memDate = parseIsoLocalDate(c.memorialDeadlineIso);
     if (memDate) {
-      const memDiffDays = Math.ceil((memDate.getTime() - today.getTime()) / (1000 * 60 * 60 * 24));
       allDeadlines.push({
         id: `${c.id}-mem`,
         competitionId: c.id,
@@ -100,431 +75,295 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
         deadlineText: c.memorialDeadline,
         deadlineIso: c.memorialDeadlineIso,
         registeredStatus: c.registeredStatus,
-        daysRemaining: memDiffDays,
+        daysRemaining: Math.ceil((memDate.getTime() - today.getTime()) / 86400000),
       });
     }
   });
 
-  // Filter only upcoming or future deadlines, sorted by closest date
   const upcomingDeadlines = allDeadlines
     .filter((d) => d.daysRemaining >= 0)
     .sort((a, b) => a.daysRemaining - b.daysRemaining);
+  const upcomingRegistrationCount = upcomingDeadlines.filter((d) => d.type === 'Registration').length;
+  const upcomingMemorialCount = upcomingDeadlines.filter((d) => d.type === 'Memorial/Brief').length;
+  const nextDeadline = upcomingDeadlines[0];
 
-  const upcomingRegistrations = upcomingDeadlines.filter((d) => d.type === 'Registration');
-  const upcomingMemorials = upcomingDeadlines.filter((d) => d.type === 'Memorial/Brief');
-  const upcomingRegistrationCount = upcomingRegistrations.length;
-  const upcomingMemorialCount = upcomingMemorials.length;
-  const nearestReg = upcomingRegistrations[0];
-  const nearestMem = upcomingMemorials[0];
+  const stats = [
+    { label: 'Competitions listed', value: totalCompetitions, hint: 'International and national' },
+    { label: 'Registered for', value: registeredCompetitions, hint: `${totalCompetitions - registeredCompetitions} not yet registered` },
+    { label: 'Registrations closing', value: upcomingRegistrationCount, hint: 'Upcoming deadlines' },
+    { label: 'Memorials due', value: upcomingMemorialCount, hint: 'Brief submissions ahead' },
+  ];
 
   return (
-    <div className="space-y-8 animate-fadeIn">
-      {/* Welcome & University Banner */}
-      <div className="bg-gradient-to-r from-brand-primary via-brand-hero-mid to-brand-hero-end rounded-2xl p-6 sm:p-8 text-white shadow-md relative overflow-hidden border border-brand-deep/40">
-        <div className="absolute top-0 right-0 -mt-10 -mr-10 w-72 h-72 bg-white/5 rounded-full blur-2xl pointer-events-none"></div>
-        <div className="relative z-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
-          <div className="space-y-2 max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-xs text-brand-gold text-xs font-semibold tracking-wide border border-brand-gold/30">
-              <Sparkles className="w-3.5 h-3.5 text-brand-gold" />
-              <span>Competitions Information Portal</span>
-            </div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
-              Team Uniuyo Competitions Hub
-            </h1>
-            <p className="text-sm sm:text-base text-slate-200 leading-relaxed">
-              Welcome to the official Competitions Hub for the Faculty of Law, University of Uyo. Explore upcoming national and international moot, arbitration and academic competitions. Access case problems and rules, track deadlines, and follow our student advocacy programmes.
-            </p>
-          </div>
+    <div className="space-y-16 sm:space-y-20 animate-fadeIn">
+      {/* Hero */}
+      <section className="relative -mx-4 sm:-mx-6 lg:-mx-8 -mt-8 sm:-mt-10 px-4 sm:px-6 lg:px-8 pt-12 sm:pt-16 pb-12 sm:pb-14 overflow-hidden border-b border-slate-200 dark:border-white/[0.07]">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 opacity-[0.5] dark:opacity-100 [background-image:linear-gradient(to_right,rgba(121,121,134,0.12)_1px,transparent_1px),linear-gradient(to_bottom,rgba(121,121,134,0.12)_1px,transparent_1px)] [background-size:56px_56px] [mask-image:radial-gradient(ellipse_70%_80%_at_20%_0%,black,transparent)]"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_55%_75%_at_12%_0%,rgba(212,167,44,0.13),transparent_70%)] dark:bg-[radial-gradient(ellipse_55%_75%_at_12%_0%,rgba(212,167,44,0.16),transparent_70%)]"
+        />
 
-          <div className="flex flex-wrap items-center gap-3">
-            <button
-              onClick={() => onNavigate('competitions')}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-gold hover:bg-brand-gold-hover text-brand-primary font-bold text-sm shadow-sm transition-all duration-150 cursor-pointer"
-            >
-              <span>Explore Competitions</span>
-              <ArrowRight className="w-4 h-4" />
-            </button>
-            <button
-              onClick={() => onNavigate('calendar')}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/20 text-white font-semibold text-sm border border-white/20 transition-all duration-150 cursor-pointer"
-            >
-              <Calendar className="w-4 h-4 text-brand-gold" />
-              <span>Competitions Calendar</span>
-            </button>
-          </div>
-        </div>
-      </div>
-
-      {/* 4 Required Metric Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        {/* Metric 1: Total Competitions */}
-        <div className="bg-white dark:bg-[#0E1B36] rounded-xl border border-slate-200/90 dark:border-slate-700/80 p-5 shadow-xs hover:shadow-md transition-shadow">
-          <div className="flex items-center justify-between">
-            <p className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-              Total Competitions
-            </p>
-            <div className="w-10 h-10 rounded-lg bg-blue-50 dark:bg-blue-950/60 text-brand-primary dark:text-blue-400 flex items-center justify-center border border-blue-100 dark:border-blue-800/70">
-              <Trophy className="w-5 h-5 text-brand-primary dark:text-blue-400" />
-            </div>
-          </div>
-          <div className="mt-3 flex items-baseline gap-2">
-            <span className="text-3xl font-extrabold text-brand-primary dark:text-white">{totalCompetitions}</span>
-            <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">on official roster</span>
-          </div>
-          <div className="mt-3 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs text-slate-600 dark:text-slate-400">
-            <span className="text-slate-500 dark:text-slate-400">International & National</span>
-            <button
-              onClick={() => onNavigate('competitions')}
-              className="font-semibold text-brand-primary dark:text-blue-400 hover:underline cursor-pointer"
-            >
-              Explore &rarr;
-            </button>
-          </div>
-        </div>
-
-        {/* Metric 2: Competitions Registered For */}
-        <div className="bg-white dark:bg-[#0E1B36] rounded-xl border border-slate-200/90 dark:border-slate-700/80 p-5 shadow-xs hover:shadow-md transition-shadow">
-          <div className="flex items-center justify-between">
-            <p className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-              Competitions Registered For
-            </p>
-            <div className="w-10 h-10 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 flex items-center justify-center border border-emerald-100 dark:border-emerald-800/70">
-              <CheckCircle className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
-            </div>
-          </div>
-          <div className="mt-3 flex items-baseline gap-2">
-            <span className="text-3xl font-extrabold text-emerald-700 dark:text-emerald-400">{registeredCompetitions}</span>
-            <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-800/60">
-              {registeredPercentage}% Confirmed
-            </span>
-          </div>
-          <div className="mt-3 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs text-slate-600 dark:text-slate-400">
-            <span className="text-slate-500 dark:text-slate-400">{totalCompetitions - registeredCompetitions} pending registration</span>
-            <span className="font-semibold text-emerald-700 dark:text-emerald-400">Team Uniuyo Active</span>
-          </div>
-        </div>
-
-        {/* Metric 3: Upcoming Registration Deadlines */}
-        <div className="bg-white dark:bg-[#0E1B36] rounded-xl border border-slate-200/90 dark:border-slate-700/80 p-5 shadow-xs hover:shadow-md transition-shadow">
-          <div className="flex items-center justify-between">
-            <p className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-              Upcoming Reg. Deadlines
-            </p>
-            <div className="w-10 h-10 rounded-lg bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-400 flex items-center justify-center border border-amber-100 dark:border-amber-800/70">
-              <Clock className="w-5 h-5 text-amber-600 dark:text-amber-400" />
-            </div>
-          </div>
-          <div className="mt-3 flex items-baseline gap-2">
-            <span className="text-3xl font-extrabold text-amber-700 dark:text-amber-400">{upcomingRegistrationCount}</span>
-            <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">pending closures</span>
-          </div>
-          <div className="mt-3 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs text-slate-600 dark:text-slate-400 gap-2">
-            <span className="text-slate-500 dark:text-slate-400">Nearest:</span>
-            <span className="font-semibold text-amber-700 dark:text-amber-300 truncate">
-              {nearestReg ? `${nearestReg.deadlineText} (${nearestReg.abbreviation})` : 'None scheduled'}
-            </span>
-          </div>
-        </div>
-
-        {/* Metric 4: Upcoming Memorial/Brief Deadlines */}
-        <div className="bg-white dark:bg-[#0E1B36] rounded-xl border border-slate-200/90 dark:border-slate-700/80 p-5 shadow-xs hover:shadow-md transition-shadow">
-          <div className="flex items-center justify-between">
-            <p className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-              Upcoming Memorial Deadlines
-            </p>
-            <div className="w-10 h-10 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-400 flex items-center justify-center border border-indigo-100 dark:border-indigo-800/70">
-              <FileText className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
-            </div>
-          </div>
-          <div className="mt-3 flex items-baseline gap-2">
-            <span className="text-3xl font-extrabold text-indigo-700 dark:text-indigo-400">{upcomingMemorialCount}</span>
-            <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">brief submissions</span>
-          </div>
-          <div className="mt-3 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs text-slate-600 dark:text-slate-400 gap-2">
-            <span className="text-slate-500 dark:text-slate-400">Nearest:</span>
-            <span className="font-semibold text-indigo-700 dark:text-indigo-300 truncate">
-              {nearestMem ? `${nearestMem.deadlineText} (${nearestMem.abbreviation})` : 'None scheduled'}
-            </span>
-          </div>
-        </div>
-      </div>
-
-      {/* Open Opportunities Section */}
-      <section
-        aria-labelledby="open-opportunities-heading"
-        className="bg-white dark:bg-[#0E1B36] rounded-2xl border border-slate-200 dark:border-slate-700/80 p-6 shadow-xs"
-      >
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100 dark:border-slate-800">
+        <div className="relative grid lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] gap-12 lg:gap-16 items-end">
           <div>
-            <div className="flex items-center gap-2">
-              <MessageSquarePlus className="w-5 h-5 text-emerald-700 dark:text-emerald-400" />
-              <h2
-                id="open-opportunities-heading"
-                className="text-lg font-bold text-brand-primary dark:text-white"
-              >
-                Open Opportunities
-              </h2>
-              <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/70">
-                {openOpportunities.length} Open
-              </span>
-            </div>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-              Published competitions currently accepting student Expressions of Interest
+            <p className="text-sm font-medium text-blue-700 dark:text-blue-400">
+              Faculty of Law · University of Uyo
             </p>
+            <h1 className="mt-4 text-4xl sm:text-5xl lg:text-[3.6rem] font-bold leading-[1.02] tracking-[-0.035em] text-slate-900 dark:text-slate-50">
+              Every moot, deadline and brief, in one place.
+            </h1>
+            <p className="mt-5 max-w-[58ch] text-base sm:text-lg leading-relaxed text-slate-600 dark:text-slate-400">
+              Rules, case problems and deadlines for every moot and advocacy competition open to Uniuyo law students.
+            </p>
+            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+              <button
+                type="button"
+                onClick={() => onNavigate('competitions')}
+                className="group inline-flex items-center gap-2 h-11 px-5 rounded-md bg-blue-500 hover:bg-blue-400 text-slate-950 font-semibold text-[15px] shadow-[0_8px_24px_-10px_rgba(212,167,44,0.7)] transition-all duration-200 cursor-pointer"
+              >
+                Browse competitions
+                <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+              </button>
+              <button
+                type="button"
+                onClick={() => onNavigate('calendar')}
+                className="inline-flex items-center gap-1 text-[15px] font-medium text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer"
+              >
+                Open the calendar
+                <ChevronRight className="w-4 h-4" />
+              </button>
+            </div>
           </div>
 
+          {/* Stat panel */}
+          <dl className="grid grid-cols-2 rounded-lg border border-slate-200 dark:border-white/[0.09] bg-white/70 dark:bg-ink-raised/70 backdrop-blur-sm overflow-hidden">
+            {stats.map((s, i) => (
+              <div
+                key={s.label}
+                className={`p-5 ${i % 2 === 0 ? 'border-r' : ''} ${i < 2 ? 'border-b' : ''} border-slate-200 dark:border-white/[0.07]`}
+              >
+                <dt className="text-[13px] text-slate-500 dark:text-slate-400">{s.label}</dt>
+                <dd className="mt-2 font-mono tabular text-3xl font-semibold tracking-tight text-slate-900 dark:text-slate-50">
+                  {s.value}
+                </dd>
+                <dd className="mt-1 text-xs text-slate-400 dark:text-slate-500">{s.hint}</dd>
+              </div>
+            ))}
+            {nextDeadline && (
+              <button
+                type="button"
+                onClick={() => {
+                  const c = visibleCompetitions.find((x) => x.id === nextDeadline.competitionId);
+                  if (c) onSelectCompetition(c);
+                }}
+                className="col-span-2 flex items-center justify-between gap-3 px-5 py-3 border-t border-slate-200 dark:border-white/[0.07] bg-blue-50/60 dark:bg-blue-950/50 text-left hover:bg-blue-50 dark:hover:bg-blue-950/80 transition-colors cursor-pointer"
+              >
+                <span className="text-xs text-slate-600 dark:text-slate-400 truncate">
+                  Next up:{' '}
+                  <span className="font-semibold text-slate-900 dark:text-slate-100">
+                    {nextDeadline.abbreviation} {nextDeadline.type === 'Registration' ? 'registration' : 'memorial'}
+                  </span>
+                </span>
+                <span className="font-mono tabular text-xs font-semibold text-blue-700 dark:text-blue-400 shrink-0">
+                  {nextDeadline.daysRemaining === 0 ? 'today' : `in ${nextDeadline.daysRemaining}d`}
+                </span>
+              </button>
+            )}
+          </dl>
+        </div>
+      </section>
+
+      {/* Open opportunities */}
+      <section aria-labelledby="open-opportunities-heading">
+        <div className="flex items-end justify-between gap-4 mb-6">
+          <div>
+            <h2
+              id="open-opportunities-heading"
+              className="text-2xl font-bold text-slate-900 dark:text-slate-50"
+            >
+              Open for expressions of interest
+              <span className="ml-2 font-mono tabular text-base font-medium text-slate-400 dark:text-slate-500">
+                ({openOpportunities.length})
+              </span>
+            </h2>
+            <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+              Tell the Board you want to represent Uniuyo before these close.
+            </p>
+          </div>
           <button
+            type="button"
             onClick={() => onNavigate('competitions')}
-            className="text-xs font-bold text-brand-primary dark:text-blue-400 hover:text-brand-secondary dark:hover:text-blue-300 inline-flex items-center gap-1 hover:underline self-start sm:self-auto cursor-pointer"
+            className="hidden sm:inline-flex items-center gap-1 text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-blue-700 dark:hover:text-blue-400 transition-colors cursor-pointer shrink-0"
           >
-            <span>Browse All Competitions</span>
+            Browse competitions
             <ChevronRight className="w-4 h-4" />
           </button>
         </div>
 
         {openOpportunities.length === 0 ? (
-          <div className="py-8 text-center">
-            <p className="text-sm text-slate-600 dark:text-slate-300 font-medium">
-              There are currently no open opportunities. Check back soon.
+          <div className="rounded-lg border border-dashed border-slate-300 dark:border-white/[0.12] px-6 py-12 text-center">
+            <p className="text-base font-semibold text-slate-800 dark:text-slate-200">Nothing is open right now</p>
+            <p className="mt-1 text-sm text-slate-500 dark:text-slate-400 max-w-md mx-auto">
+              New calls for interest go up here as soon as the Board opens them. Meanwhile, you can read up on what's coming.
             </p>
+            <button
+              type="button"
+              onClick={() => onNavigate('competitions')}
+              className="mt-5 inline-flex items-center gap-1.5 h-9 px-4 rounded-md bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-sm font-semibold hover:bg-slate-800 dark:hover:bg-white transition-colors cursor-pointer"
+            >
+              Browse competitions
+            </button>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mt-4">
-            {openOpportunities.map((comp) => {
-              const countdownText = comp.eoiClosesAt
-                ? formatEoiCountdown(comp.eoiClosesAt, nowMs)
-                : null;
-              const lagosDeadlineTitle = comp.eoiClosesAt
-                ? formatLagosDeadlineDisplay(comp.eoiClosesAt)
-                : undefined;
-
-              return (
-                <a
-                  key={comp.id}
-                  href={`?competition=${encodeURIComponent(comp.id)}`}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onSelectCompetition(comp);
-                  }}
-                  className="p-4 rounded-xl border border-slate-200 dark:border-slate-700/80 bg-brand-surface/70 dark:bg-[#132342] hover:bg-white dark:hover:bg-[#172B52] hover:border-brand-primary/50 dark:hover:border-blue-500/70 hover:shadow-md transition-all flex flex-col justify-between gap-3 group"
-                >
-                  <div className="space-y-2.5">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono text-xs font-bold px-2 py-0.5 rounded bg-white dark:bg-[#0B1730] text-brand-primary dark:text-blue-300 border border-slate-200 dark:border-slate-700">
-                        {comp.abbreviation}
-                      </span>
-                      <span className="inline-flex items-center gap-1.5 text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/70">
-                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 dark:bg-emerald-400" />
-                        <span>EOI Open</span>
-                      </span>
-                    </div>
-
-                    <h3 className="text-sm font-bold text-slate-900 dark:text-white group-hover:text-brand-primary dark:group-hover:text-blue-300 transition-colors line-clamp-2 leading-snug">
-                      {comp.name}
-                    </h3>
-                  </div>
-
-                  <div className="pt-2.5 border-t border-slate-200/70 dark:border-slate-700/70 flex items-center justify-between gap-2 text-xs">
-                    {countdownText ? (
-                      <div
-                        className="flex items-center gap-1.5 text-slate-700 dark:text-slate-300 font-semibold truncate"
-                        title={lagosDeadlineTitle ? `Closes ${lagosDeadlineTitle}` : undefined}
-                      >
-                        <Clock className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400 shrink-0" />
-                        <span className="truncate">{countdownText}</span>
-                      </div>
-                    ) : (
-                      <div className="flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400 font-semibold truncate">
-                        <Clock className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
-                        <span className="truncate">EOI open</span>
-                      </div>
-                    )}
-
-                    <span className="font-bold text-brand-primary dark:text-blue-400 group-hover:underline inline-flex items-center gap-0.5 shrink-0">
-                      <span>Apply</span>
-                      <ChevronRight className="w-3.5 h-3.5" />
-                    </span>
-                  </div>
-                </a>
-              );
-            })}
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+            {openOpportunities.map((comp, i) => (
+              <CompetitionCard
+                key={comp.id}
+                index={i}
+                competition={comp}
+                nowMs={nowMs}
+                onSelect={onSelectCompetition}
+              />
+            ))}
           </div>
         )}
       </section>
 
-      {/* Main Content Grid: Upcoming Deadlines List & Registered Competitions Quick View */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        {/* Required: List of Upcoming Deadlines (2 cols on large screen) */}
-        <div className="lg:col-span-2 bg-white dark:bg-[#0E1B36] rounded-2xl border border-slate-200 dark:border-slate-700/80 p-6 shadow-xs">
-          <div className="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-800">
-            <div>
-              <div className="flex items-center gap-2">
-                <Clock className="w-5 h-5 text-brand-primary dark:text-blue-400" />
-                <h2 className="text-lg font-bold text-brand-primary dark:text-white">List of Upcoming Deadlines</h2>
-              </div>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                Chronological timeline of institutional registrations and legal brief submissions
-              </p>
-            </div>
+      {/* Deadlines + registrations */}
+      <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)] gap-12 lg:gap-14">
+        <section aria-labelledby="deadlines-heading">
+          <div className="flex items-end justify-between gap-4 pb-4 border-b border-slate-200 dark:border-white/[0.07]">
+            <h2 id="deadlines-heading" className="text-xl font-bold text-slate-900 dark:text-slate-50">
+              Upcoming deadlines
+            </h2>
             <button
+              type="button"
               onClick={() => onNavigate('calendar')}
-              className="text-xs font-bold text-brand-primary dark:text-blue-400 hover:text-brand-secondary dark:hover:text-blue-300 inline-flex items-center gap-1 hover:underline cursor-pointer"
+              className="inline-flex items-center gap-1 text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-blue-700 dark:hover:text-blue-400 transition-colors cursor-pointer"
             >
-              <span>View Full Calendar</span>
+              Open the calendar
               <ChevronRight className="w-4 h-4" />
             </button>
           </div>
 
-          <div className="divide-y divide-slate-100 dark:divide-slate-800 mt-3">
-            {upcomingDeadlines.slice(0, 7).map((item) => {
-              const matchedComp = visibleCompetitions.find((c) => c.id === item.competitionId);
-
-              // Countdown badge style
-              let urgencyColor = 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700';
-              if (item.daysRemaining <= 7) {
-                urgencyColor = 'bg-rose-50 dark:bg-rose-950/60 text-rose-800 dark:text-rose-300 border-rose-200 dark:border-rose-800/70 font-bold';
-              } else if (item.daysRemaining <= 21) {
-                urgencyColor = 'bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border-amber-200 dark:border-amber-800/70 font-bold';
-              } else {
-                urgencyColor = 'bg-blue-50 dark:bg-blue-950/60 text-blue-800 dark:text-blue-300 border-blue-200 dark:border-blue-800/70';
-              }
-
-              return (
-                <div
-                  key={item.id}
-                  onClick={() => matchedComp && onSelectCompetition(matchedComp)}
-                  className="py-3.5 px-3 hover:bg-slate-50/90 dark:hover:bg-[#152546] rounded-xl transition-all duration-150 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 cursor-pointer group"
-                >
-                  <div className="flex items-start gap-3.5">
-                    <div
-                      className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 border ${
-                        item.type === 'Registration'
-                          ? 'bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-400 border-amber-200 dark:border-amber-800/70'
-                          : 'bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-400 border-indigo-200 dark:border-indigo-800/70'
-                      }`}
+          {upcomingDeadlines.length === 0 ? (
+            <p className="py-10 text-sm text-slate-500 dark:text-slate-400">No upcoming deadlines are scheduled.</p>
+          ) : (
+            <ol className="divide-y divide-slate-200 dark:divide-white/[0.06]">
+              {upcomingDeadlines.slice(0, 7).map((item) => {
+                const matchedComp = visibleCompetitions.find((c) => c.id === item.competitionId);
+                const d = parseIsoLocalDate(item.deadlineIso);
+                const urgent = item.daysRemaining <= 7;
+                const near = item.daysRemaining <= 21;
+                return (
+                  <li key={item.id}>
+                    <button
+                      type="button"
+                      onClick={() => matchedComp && onSelectCompetition(matchedComp)}
+                      className="w-full flex items-center gap-4 py-4 text-left group cursor-pointer"
                     >
-                      {item.type === 'Registration' ? (
-                        <Calendar className="w-4.5 h-4.5" />
-                      ) : (
-                        <FileText className="w-4.5 h-4.5" />
-                      )}
-                    </div>
-
-                    <div>
-                      <div className="flex items-center gap-2 flex-wrap">
-                        <span className="text-sm font-bold text-slate-900 dark:text-white group-hover:text-brand-primary dark:group-hover:text-blue-300 transition-colors">
+                      <span className="w-12 shrink-0 text-center">
+                        <span className="block text-[10px] font-semibold uppercase tracking-[0.1em] text-slate-400 dark:text-slate-500">
+                          {d ? MONTHS[d.getMonth()] : '-'}
+                        </span>
+                        <span className="block font-mono tabular text-xl font-semibold text-slate-900 dark:text-slate-100 leading-tight">
+                          {d ? String(d.getDate()).padStart(2, '0') : '--'}
+                        </span>
+                      </span>
+                      <span className="flex-1 min-w-0">
+                        <span className="block text-[15px] font-medium text-slate-900 dark:text-slate-100 truncate group-hover:text-blue-700 dark:group-hover:text-blue-400 transition-colors">
                           {item.competitionName}
                         </span>
-                        <span className="text-[11px] font-semibold px-2 py-0.5 rounded bg-slate-100 dark:bg-[#152546] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
-                          {item.abbreviation}
+                        <span className="mt-0.5 flex items-center gap-2 text-[13px] text-slate-500 dark:text-slate-400">
+                          {item.type === 'Registration' ? 'Registration closes' : 'Memorial due'}
+                          <span className="font-mono text-xs text-slate-400 dark:text-slate-500">{item.abbreviation}</span>
                         </span>
-                      </div>
-                      <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 mt-1 flex-wrap">
-                        <span
-                          className={`font-semibold px-2 py-0.5 rounded text-[11px] ${
-                            item.type === 'Registration'
-                              ? 'bg-amber-100/70 dark:bg-amber-950/70 text-amber-900 dark:text-amber-300'
-                              : 'bg-indigo-100/70 dark:bg-indigo-950/70 text-indigo-900 dark:text-indigo-300'
-                          }`}
-                        >
-                          {item.type} Deadline
-                        </span>
-                        <span>•</span>
-                        <span className="font-medium text-slate-700 dark:text-slate-300">{item.deadlineText}</span>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="flex items-center gap-3 shrink-0 self-end sm:self-center">
-                    <span
-                      className={`text-xs px-2.5 py-1 rounded-full border inline-flex items-center gap-1 ${urgencyColor}`}
-                    >
-                      {item.daysRemaining === 0 ? (
-                        'Due Today'
-                      ) : (
-                        <>
-                          <span>In {item.daysRemaining} days</span>
-                        </>
-                      )}
-                    </span>
-                    <ChevronRight className="w-4 h-4 text-slate-400 group-hover:text-brand-primary dark:group-hover:text-blue-300 group-hover:translate-x-0.5 transition-all" />
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-
-          <div className="mt-4 pt-4 border-t border-slate-100 dark:border-slate-800 text-center">
-            <button
-              onClick={() => onNavigate('competitions')}
-              className="text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-brand-primary dark:hover:text-blue-300 transition-colors cursor-pointer"
-            >
-              Viewing {Math.min(7, upcomingDeadlines.length)} of {upcomingDeadlines.length} tracked deadlines
-            </button>
-          </div>
-        </div>
-
-        {/* Right Sidebar: Registered Competitions Quick View & Board Directives */}
-        <div className="space-y-6">
-          {/* Registered Competitions Roster Card */}
-          <div className="bg-white dark:bg-[#0E1B36] rounded-2xl border border-slate-200 dark:border-slate-700/80 p-6 shadow-xs">
-            <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800 mb-4">
-              <div className="flex items-center gap-2">
-                <CheckCircle className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
-                <h3 className="font-bold text-slate-900 dark:text-white text-base">Active Registrations</h3>
-              </div>
-              <span className="text-xs font-bold text-emerald-800 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60 px-2 py-0.5 rounded-full border border-emerald-200 dark:border-emerald-800/70">
-                {registeredCompetitions} of {totalCompetitions}
-              </span>
-            </div>
-
-            <p className="text-xs text-slate-500 dark:text-slate-400 mb-4">
-              Competitions where University of Uyo has formalized registration and assigned delegate rosters.
+                      </span>
+                      <span
+                        className={`shrink-0 font-mono tabular text-xs font-semibold px-2 py-1 rounded ${
+                          urgent
+                            ? 'bg-rose-50 text-rose-700 dark:bg-rose-950/60 dark:text-rose-400'
+                            : near
+                            ? 'bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-400'
+                            : 'text-slate-500 dark:text-slate-400'
+                        }`}
+                      >
+                        {item.daysRemaining === 0 ? 'Today' : `${item.daysRemaining}d`}
+                      </span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ol>
+          )}
+          {upcomingDeadlines.length > 7 && (
+            <p className="pt-3 text-xs text-slate-500 dark:text-slate-400">
+              Showing 7 of {upcomingDeadlines.length}.{' '}
+              <button
+                type="button"
+                onClick={() => onNavigate('calendar')}
+                className="font-medium text-blue-700 dark:text-blue-400 hover:underline cursor-pointer"
+              >
+                Open the calendar
+              </button>
             </p>
+          )}
+        </section>
 
-            <div className="space-y-3">
+        <aside aria-labelledby="registrations-heading">
+          <div className="flex items-end justify-between gap-4 pb-4 border-b border-slate-200 dark:border-white/[0.07]">
+            <h2 id="registrations-heading" className="text-xl font-bold text-slate-900 dark:text-slate-50">
+              Uniuyo is registered for
+            </h2>
+            <span className="font-mono tabular text-sm text-slate-400 dark:text-slate-500">
+              {registeredCompetitions}/{totalCompetitions}
+            </span>
+          </div>
+
+          {registeredCompetitions === 0 ? (
+            <p className="py-10 text-sm text-slate-500 dark:text-slate-400">
+              No registrations have been confirmed yet.
+            </p>
+          ) : (
+            <ul className="divide-y divide-slate-200 dark:divide-white/[0.06]">
               {visibleCompetitions
                 .filter((c) => c.registeredStatus)
                 .map((comp) => (
-                  <div
-                    key={comp.id}
-                    onClick={() => onSelectCompetition(comp)}
-                    className="p-3 rounded-xl border border-slate-100 dark:border-slate-700/80 bg-slate-50/70 dark:bg-[#132342] hover:bg-slate-100 dark:hover:bg-[#182C54] hover:border-slate-300 dark:hover:border-slate-600 transition-all cursor-pointer group"
-                  >
-                    <div className="flex items-start justify-between gap-2">
-                      <div>
-                        <h4 className="text-xs font-bold text-slate-900 dark:text-white group-hover:text-brand-primary dark:group-hover:text-blue-300 transition-colors">
-                          {comp.abbreviation}
-                        </h4>
-                        <p className="text-[11px] text-slate-600 dark:text-slate-300 line-clamp-1 mt-0.5 font-medium">
+                  <li key={comp.id}>
+                    <button
+                      type="button"
+                      onClick={() => onSelectCompetition(comp)}
+                      className="w-full py-3.5 flex items-center gap-3 text-left group cursor-pointer"
+                    >
+                      <span className="w-20 shrink-0 truncate font-mono text-xs font-semibold text-blue-700 dark:text-blue-400" title={comp.abbreviation}>
+                        {comp.abbreviation}
+                      </span>
+                      <span className="flex-1 min-w-0">
+                        <span className="block text-sm font-medium text-slate-900 dark:text-slate-100 truncate group-hover:text-blue-700 dark:group-hover:text-blue-400 transition-colors">
                           {comp.name}
-                        </p>
-                      </div>
-                      <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 shrink-0">
-                        Active
+                        </span>
+                        <span className="block text-xs text-slate-500 dark:text-slate-400 truncate">
+                          Finals: {comp.finalRoundsLocation.split(',')[0]}
+                        </span>
                       </span>
-                    </div>
-
-                    <div className="mt-2 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 pt-2 border-t border-slate-200/50 dark:border-slate-700/70">
-                      <span className="text-slate-600 dark:text-slate-300 font-medium truncate max-w-[170px]">
-                        Rounds: {comp.finalRoundsLocation.split(',')[0]}
-                      </span>
-                      <span className="text-brand-primary dark:text-blue-400 font-semibold group-hover:underline">
-                        Details &rarr;
-                      </span>
-                    </div>
-                  </div>
+                      <ChevronRight className="w-4 h-4 text-slate-300 dark:text-slate-600 group-hover:text-blue-600 group-hover:translate-x-0.5 transition-all" />
+                    </button>
+                  </li>
                 ))}
-            </div>
+            </ul>
+          )}
 
-            <button
-              onClick={() => onNavigate('competitions')}
-              className="mt-4 w-full py-2 px-3 text-xs font-semibold text-center rounded-lg bg-slate-100 dark:bg-[#152546] hover:bg-slate-200 dark:hover:bg-[#1B3058] text-slate-700 dark:text-slate-200 transition-colors cursor-pointer"
-            >
-              Browse Unregistered Opportunities ({totalCompetitions - registeredCompetitions})
-            </button>
-          </div>
-        </div>
+          <button
+            type="button"
+            onClick={() => onNavigate('competitions')}
+            className="mt-4 text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-blue-700 dark:hover:text-blue-400 transition-colors cursor-pointer"
+          >
+            Browse competitions
+          </button>
+        </aside>
       </div>
     </div>
   );

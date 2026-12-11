@@ -1,93 +1,69 @@
 import React from 'react';
 import { ViewMode } from '../types/competition';
-import { Trophy, School, MapPin } from 'lucide-react';
+import { Scale } from 'lucide-react';
 
 interface FooterProps {
   onNavigate: (view: ViewMode) => void;
 }
 
 export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
+  const link =
+    'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors cursor-pointer';
+
   return (
-    <footer className="bg-brand-primary dark:bg-[#09152B] text-slate-200 border-t border-brand-deep dark:border-slate-800 mt-16">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {/* Column 1: Institutional info */}
-          <div className="md:col-span-2 space-y-3">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-lg bg-white/10 flex items-center justify-center border border-white/20">
-                <School className="w-5 h-5 text-brand-gold" />
-              </div>
-              <div>
-                <h3 className="text-white font-bold text-base tracking-tight">
-                  Team Uniuyo Competitions Hub
-                </h3>
-                <p className="text-xs text-slate-300">
-                  Faculty of Law • University of Uyo
-                </p>
-              </div>
+    <footer className="mt-24 border-t border-slate-200 dark:border-white/[0.07] bg-white dark:bg-ink-sunken">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-10">
+        <div className="grid grid-cols-1 md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)] gap-10">
+          <div className="space-y-4">
+            <div className="flex items-center gap-2.5">
+              <span className="w-7 h-7 rounded-md bg-blue-500 flex items-center justify-center text-slate-950">
+                <Scale className="w-4 h-4" strokeWidth={2.25} />
+              </span>
+              <span className="text-[15px] font-semibold tracking-tight text-slate-900 dark:text-slate-100">
+                Team Uniuyo Competitions Hub
+              </span>
             </div>
-
-            <p className="text-sm text-slate-400 max-w-md leading-relaxed">
-              The official competitions portal for Faculty of Law students at the University of Uyo. Discover opportunities, express interest, and track moot court, arbitration, legal research, and other academic and advocacy competitions.
+            <p className="text-sm text-slate-500 dark:text-slate-400 max-w-[46ch] leading-relaxed">
+              Run by the Competitions Board, LAWSAN Uniuyo. Faculty of Law, Main Campus, University of Uyo, Akwa Ibom State.
             </p>
-
-            <div className="flex items-center gap-2 text-xs text-slate-400 pt-1">
-              <MapPin className="w-3.5 h-3.5 text-brand-gold shrink-0" />
-              <span>Main Campus, Faculty of Law, University of Uyo, Akwa Ibom State, Nigeria</span>
-            </div>
           </div>
 
-          {/* Column 2: Navigation Links */}
-          <div className="space-y-3">
-            <h4 className="text-white font-semibold text-xs tracking-wider uppercase border-b border-white/10 pb-2">
-              Navigation
-            </h4>
+          <nav aria-label="Footer" className="space-y-3">
+            <h3 className="text-[13px] font-semibold text-slate-900 dark:text-slate-200">Explore</h3>
             <ul className="space-y-2 text-sm">
               <li>
-                <button
-                  onClick={() => onNavigate('dashboard')}
-                  className="hover:text-brand-gold transition-colors text-slate-300 hover:underline cursor-pointer"
-                >
-                  Dashboard Overview
+                <button type="button" onClick={() => onNavigate('dashboard')} className={link}>
+                  Overview
                 </button>
               </li>
               <li>
-                <button
-                  onClick={() => onNavigate('competitions')}
-                  className="hover:text-brand-gold transition-colors text-slate-300 hover:underline cursor-pointer"
-                >
-                  All Competitions List
+                <button type="button" onClick={() => onNavigate('competitions')} className={link}>
+                  Competitions
                 </button>
               </li>
               <li>
-                <button
-                  onClick={() => onNavigate('calendar')}
-                  className="hover:text-brand-gold transition-colors text-slate-300 hover:underline cursor-pointer"
-                >
-                  Calendar & Deadlines
+                <button type="button" onClick={() => onNavigate('calendar')} className={link}>
+                  Calendar
+                </button>
+              </li>
+            </ul>
+          </nav>
+
+          <div className="space-y-3">
+            <h3 className="text-[13px] font-semibold text-slate-900 dark:text-slate-200">Board</h3>
+            <ul className="space-y-2 text-sm">
+              <li>
+                <button type="button" onClick={() => onNavigate('admin-login')} className={link}>
+                  Board administration
                 </button>
               </li>
             </ul>
           </div>
         </div>
 
-        <div className="mt-10 pt-6 border-t border-white/10 flex flex-col md:flex-row items-center justify-between text-xs text-slate-400 gap-4">
-          <p className="text-center md:text-left">
-            © 2026 Competitions Board, LAWSAN Uniuyo. All rights reserved.
-          </p>
-          <div className="flex flex-wrap items-center justify-center md:justify-end gap-x-3 gap-y-2 text-xs text-center md:text-right">
-            <span className="inline-flex items-center justify-center gap-1.5 text-slate-400">
-              <Trophy className="w-3 h-3 text-brand-gold shrink-0" />
-              <span>Building Practical Legal Skills, One Competition at a Time.</span>
-            </span>
-            <span className="hidden md:inline">•</span>
-            <button
-              onClick={() => onNavigate('admin-login')}
-              className="hover:text-brand-gold transition-colors text-slate-400 hover:underline cursor-pointer shrink-0"
-            >
-              Board Administration
-            </button>
-          </div>
+        <div className="mt-12 pt-6 border-t border-slate-200 dark:border-white/[0.07] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs text-slate-400 dark:text-slate-500">
+          <p>© 2026 Competitions Board, LAWSAN Uniuyo</p>
+          <p>Building practical legal skills, one competition at a time.</p>
         </div>
       </div>
     </footer>

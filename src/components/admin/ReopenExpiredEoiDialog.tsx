@@ -90,7 +90,7 @@ export const ReopenExpiredEoiDialog: React.FC<ReopenExpiredEoiDialogProps> = ({
       aria-modal="true"
       aria-labelledby="reopen-expired-eoi-title"
     >
-      <div className="bg-white dark:bg-[#0E1B36] rounded-2xl border border-amber-200 dark:border-amber-800/70 shadow-2xl max-w-md w-full overflow-hidden animate-scaleIn">
+      <div className="bg-white dark:bg-ink-raised rounded-2xl border border-amber-200 dark:border-amber-800/70 shadow-2xl max-w-md w-full overflow-hidden animate-scaleIn">
         {/* Header */}
         <div className="p-5 bg-amber-50 dark:bg-amber-950/40 border-b border-amber-100 dark:border-amber-900/60 flex items-start justify-between gap-3">
           <div className="flex items-center gap-3">
@@ -120,7 +120,7 @@ export const ReopenExpiredEoiDialog: React.FC<ReopenExpiredEoiDialogProps> = ({
 
         {/* Body */}
         <form onSubmit={handleSetNewDeadlineSubmit} className="p-6 space-y-4 text-xs text-slate-600 dark:text-slate-300">
-          <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-[#132342] border border-slate-200 dark:border-slate-700 space-y-1">
+          <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-ink-inset border border-slate-200 dark:border-slate-700 space-y-1">
             <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 block">
               Previous EOI Deadline Passed
             </span>
@@ -151,7 +151,7 @@ export const ReopenExpiredEoiDialog: React.FC<ReopenExpiredEoiDialogProps> = ({
                     setLocalError(null);
                   }}
                   disabled={isSubmitting}
-                  className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-[#091326] text-xs text-slate-900 dark:text-slate-100 dark:[color-scheme:dark] focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-500"
+                  className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-ink-sunken text-xs text-slate-900 dark:text-slate-100 dark:[color-scheme:dark] focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-500"
                 />
               </div>
               <div>
@@ -166,7 +166,7 @@ export const ReopenExpiredEoiDialog: React.FC<ReopenExpiredEoiDialogProps> = ({
                     setLocalError(null);
                   }}
                   disabled={isSubmitting}
-                  className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-[#091326] text-xs text-slate-900 dark:text-slate-100 dark:[color-scheme:dark] focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-500"
+                  className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-ink-sunken text-xs text-slate-900 dark:text-slate-100 dark:[color-scheme:dark] focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-blue-500"
                 />
               </div>
             </div>
@@ -206,7 +206,7 @@ export const ReopenExpiredEoiDialog: React.FC<ReopenExpiredEoiDialogProps> = ({
               type="button"
               onClick={handleClearAndReopen}
               disabled={isSubmitting}
-              className="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-brand-primary dark:bg-blue-700 hover:bg-brand-secondary dark:hover:bg-blue-600 text-white font-bold text-xs shadow-2xs transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-brand-primary dark:bg-blue-500 hover:bg-brand-secondary dark:hover:bg-blue-400 text-white dark:text-slate-950 font-bold text-xs shadow-2xs transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
             >
               <Trash2 className="w-3.5 h-3.5 text-brand-gold" />
               <Unlock className="w-3.5 h-3.5" />
